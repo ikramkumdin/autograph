@@ -72,77 +72,107 @@ body {
     0 10px 24px -12px rgba(44, 42, 38, 0.35);
 }
 
-/* ---- A closed hardcover autograph book ---- */
-.cbook {
-  perspective: 1400px;
+/* ---- An open kraft-paper journal spread (scrapbook) ---- */
+.journal {
+  perspective: 1600px;
 }
-.cbook-inner {
+.journal-spread {
   position: relative;
-  transform: rotate(-2deg);
-  transition: transform 0.35s ease;
-}
-.cbook:hover .cbook-inner {
-  transform: rotate(-1deg) translateY(-3px);
-}
-/* the page block, peeking out on the right + bottom */
-.cbook-pages {
-  position: absolute;
-  top: 8px;
-  bottom: -7px;
-  right: -10px;
-  left: 10px;
-  border-radius: 3px 6px 8px 3px;
-  background: repeating-linear-gradient(
-    to bottom,
-    #fffdf6 0 2px,
-    #d8cbac 2px 3px
-  );
-  box-shadow: 3px 4px 10px -2px rgba(0, 0, 0, 0.35);
-}
-.cbook-cover {
-  position: relative;
-  border-radius: 4px 12px 12px 4px;
-  /* glossy 90's trapper-keeper hardcover */
-  background:
-    radial-gradient(130% 120% at 78% -10%, rgba(255, 255, 255, 0.22), transparent 55%),
-    linear-gradient(135deg, #8a3fae 0%, #4a3fb0 46%, #1faaa0 100%);
-  box-shadow:
-    0 32px 55px -22px rgba(20, 16, 40, 0.6),
-    inset 0 0 0 2px rgba(255, 255, 255, 0.12),
-    inset 0 -18px 30px rgba(0, 0, 0, 0.2);
+  display: grid;
+  grid-template-columns: 1fr;
+  border-radius: 5px;
   overflow: hidden;
+  transform: rotate(-1deg);
+  /* kraft paper: warm tone + faint grain + soft vignette */
+  background-color: #cbac80;
+  background-image:
+    radial-gradient(120% 100% at 50% -10%, rgba(255, 248, 235, 0.35), transparent 55%),
+    radial-gradient(circle at 20% 30%, rgba(0, 0, 0, 0.04) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 70% 65%, rgba(0, 0, 0, 0.035) 0 1px, transparent 1.5px),
+    repeating-linear-gradient(48deg, rgba(0, 0, 0, 0.015) 0 3px, transparent 3px 6px);
+  background-size: 100% 100%, 24px 24px, 30px 30px, 100% 100%;
+  box-shadow:
+    0 34px 60px -24px rgba(60, 42, 18, 0.6),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.07),
+    inset 0 0 40px rgba(76, 53, 22, 0.18);
 }
-/* the bound spine on the left */
-.cbook-spine {
+@media (min-width: 768px) {
+  .journal-spread {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.journal-page {
+  position: relative;
+  padding: 1.4rem 1.3rem;
+}
+.journal-page + .journal-page {
+  box-shadow: inset 1px 0 0 rgba(0, 0, 0, 0.08);
+}
+/* center binding crease (desktop) */
+.journal-crease {
   position: absolute;
   top: 0;
   bottom: 0;
-  left: 0;
-  width: 26px;
+  left: 50%;
+  width: 34px;
+  display: none;
+  transform: translateX(-50%);
+  pointer-events: none;
   background: linear-gradient(
     to right,
-    rgba(0, 0, 0, 0.4) 0%,
-    rgba(0, 0, 0, 0.12) 45%,
-    rgba(255, 255, 255, 0.12) 62%,
-    transparent 100%
+    transparent,
+    rgba(0, 0, 0, 0.18) 50%,
+    transparent
   );
-  border-right: 1px solid rgba(255, 255, 255, 0.12);
 }
-.cbook-spine::before,
-.cbook-spine::after {
-  content: "";
-  position: absolute;
-  left: 5px;
-  width: 12px;
-  height: 3px;
+@media (min-width: 768px) {
+  .journal-crease {
+    display: block;
+  }
+}
+
+/* washi tape strips */
+.washi {
+  border-radius: 1px;
+  opacity: 0.9;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+.washi-pink {
+  background: repeating-linear-gradient(
+    45deg,
+    rgba(239, 111, 142, 0.9) 0 7px,
+    rgba(239, 111, 142, 0.55) 7px 14px
+  );
+}
+.washi-mint {
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(116, 205, 162, 0.9) 0 7px,
+    rgba(116, 205, 162, 0.55) 7px 14px
+  );
+}
+.washi-cream {
+  background: repeating-linear-gradient(
+    45deg,
+    rgba(255, 252, 244, 0.95) 0 6px,
+    rgba(255, 252, 244, 0.6) 6px 12px
+  );
+}
+
+/* taped polaroid photo */
+.polaroid {
+  background: #fffdf7;
+  padding: 0.4rem 0.4rem 1.1rem;
   border-radius: 2px;
-  background: rgba(0, 0, 0, 0.3);
+  box-shadow: 0 8px 16px -7px rgba(0, 0, 0, 0.5);
 }
-.cbook-spine::before {
-  top: 20px;
-}
-.cbook-spine::after {
-  bottom: 20px;
+
+/* scalloped lace ribbon */
+.lace {
+  height: 12px;
+  background: rgba(255, 252, 244, 0.92);
+  -webkit-mask: radial-gradient(circle 5px at 50% 0, #0000 96%, #000) 0 0 / 13px 100% repeat-x;
+  mask: radial-gradient(circle 5px at 50% 0, #0000 96%, #000) 0 0 / 13px 100% repeat-x;
 }
 
 /* ---- Stickers + gentle life ---- */

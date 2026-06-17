@@ -96,6 +96,77 @@ export function RainbowSticker({ className = "" }: Props) {
   );
 }
 
+// Elegant dried-flower / botanical sprig (line art) for the kraft journal look.
+export function BotanicalSprig({ className = "" }: Props) {
+  return (
+    <svg viewBox="0 0 100 100" className={className} aria-hidden>
+      <g
+        fill="none"
+        stroke="#7f8a55"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+      >
+        <path d="M50 96 C50 70 49 40 54 8" />
+        {[
+          [54, 8],
+          [50, 26],
+          [49, 44],
+          [49, 62],
+          [49, 78],
+        ].map(([x, y], i) => (
+          <g key={i}>
+            <path d={`M${x} ${y} q-16 -6 -22 -18`} />
+            <path d={`M${x} ${y} q16 -6 22 -18`} />
+          </g>
+        ))}
+      </g>
+      <g fill="#9aa86a">
+        {[
+          [27, -6],
+          [73, -6],
+          [31, 12],
+          [69, 12],
+          [32, 30],
+          [68, 30],
+        ].map(([cx, cy], i) => (
+          <ellipse
+            key={i}
+            cx={cx}
+            cy={cy + 14}
+            rx="7"
+            ry="11"
+            transform={`rotate(${cx < 50 ? -35 : 35} ${cx} ${cy + 14})`}
+          />
+        ))}
+      </g>
+      <circle cx="54" cy="8" r="6" fill="#ef6f8e" />
+    </svg>
+  );
+}
+
+// A warm faux "photo" for the polaroid (sunset + hill + heart).
+export function PhotoMemory({ className = "" }: Props) {
+  return (
+    <svg viewBox="0 0 100 80" className={className} aria-hidden preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#ffd9a8" />
+          <stop offset="1" stopColor="#f6b9a3" />
+        </linearGradient>
+      </defs>
+      <rect width="100" height="80" fill="url(#sky)" />
+      <circle cx="70" cy="26" r="13" fill="#f7c75a" />
+      <path d="M0 80 Q26 52 52 66 T100 58 V80 Z" fill="#c7a877" />
+      <path d="M0 80 Q34 66 64 74 T100 70 V80 Z" fill="#a98a5e" />
+      <path
+        d="M30 40 c-7 -6 -16 1 -10 9 c3 4 10 9 10 9 s7 -5 10 -9 c6 -8 -3 -15 -10 -9 z"
+        fill="#ef6f8e"
+        opacity="0.9"
+      />
+    </svg>
+  );
+}
+
 export function PeaceSticker({ className = "" }: Props) {
   return (
     <svg viewBox="0 0 100 100" className={className} aria-hidden>
