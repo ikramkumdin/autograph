@@ -1,26 +1,73 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@theme {
+  /* Keepsake palette — aged paper + highlighter accents. */
+  --color-paper: #f7ecd6;
+  --color-paper-2: #fffaf0;
+  --color-ink: #2c2a26;
+  --color-ink-soft: #6d675c;
+  --color-rose: #ef6f8e;
+  --color-sky: #57b6e6;
+  --color-sun: #f5c64c;
+  --color-mint: #74cda2;
+  --color-lilac: #b59be3;
+  --color-line: #cdddef;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   /* Latin first, then Ethiopic so Amharic (Geʼez) renders correctly. */
   --font-sans: var(--font-geist-sans), var(--font-ethiopic), system-ui, sans-serif;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  /* Handwriting for decorative Latin; falls back to Ethiopic for Amharic. */
+  --font-hand: var(--font-hand-caveat), var(--font-ethiopic), cursive;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  /* Warm paper with a soft vignette and faint speckle. */
+  background-color: var(--color-paper);
+  background-image:
+    radial-gradient(120% 80% at 50% -10%, var(--color-paper-2) 0%, transparent 55%),
+    radial-gradient(circle at 18% 28%, rgba(0, 0, 0, 0.025) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 72% 64%, rgba(0, 0, 0, 0.02) 0 1px, transparent 1.5px);
+  background-size: 100% 100%, 22px 22px, 28px 28px;
+  color: var(--color-ink);
   font-family: var(--font-sans);
+}
+
+/* Notebook page: ruled lines + a red margin rule, like the real thing. */
+.notebook {
+  background-color: var(--color-paper-2);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 33px,
+    var(--color-line) 33px,
+    var(--color-line) 34px
+  );
+}
+.notebook-margin {
+  border-left: 2px solid color-mix(in srgb, var(--color-rose) 55%, transparent);
+}
+
+/* A strip of washi tape pinning a card. */
+.tape::before {
+  content: "";
+  position: absolute;
+  top: -0.7rem;
+  left: 50%;
+  width: 5.5rem;
+  height: 1.6rem;
+  transform: translateX(-50%) rotate(-3deg);
+  background: repeating-linear-gradient(
+    45deg,
+    rgba(245, 198, 76, 0.55),
+    rgba(245, 198, 76, 0.55) 6px,
+    rgba(245, 198, 76, 0.38) 6px,
+    rgba(245, 198, 76, 0.38) 12px
+  );
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+/* Soft, slightly-lifted keepsake card shadow. */
+.card-lift {
+  box-shadow:
+    0 1px 1px rgba(0, 0, 0, 0.04),
+    0 10px 24px -12px rgba(44, 42, 38, 0.35);
 }

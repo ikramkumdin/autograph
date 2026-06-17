@@ -19,7 +19,7 @@ export default function LocaleSwitcher() {
 
   return (
     <div
-      className="inline-flex rounded-full border border-black/10 dark:border-white/15 p-0.5 text-sm"
+      className="card-lift inline-flex rotate-1 items-center rounded-full border border-black/10 bg-paper-2 p-1 text-sm"
       role="group"
       aria-label={t("language")}
     >
@@ -31,10 +31,10 @@ export default function LocaleSwitcher() {
             type="button"
             aria-pressed={isActive}
             onClick={() => router.replace(pathname, { locale: loc })}
-            className={`rounded-full px-3 py-1 transition-colors ${
+            className={`rounded-full px-3 py-1 font-medium transition-colors ${
               isActive
-                ? "bg-foreground text-background"
-                : "text-foreground/70 hover:text-foreground"
+                ? "bg-ink text-paper-2"
+                : "text-ink-soft hover:text-ink"
             }`}
           >
             {labels[loc]}

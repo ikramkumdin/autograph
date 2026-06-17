@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
-import { Geist, Noto_Sans_Ethiopic } from "next/font/google";
+import { Geist, Noto_Sans_Ethiopic, Caveat } from "next/font/google";
 import { routing } from "@/i18n/routing";
 import "../globals.css";
 
@@ -16,6 +16,13 @@ const notoEthiopic = Noto_Sans_Ethiopic({
   variable: "--font-ethiopic",
   subsets: ["ethiopic"],
   weight: ["400", "500", "700"],
+});
+
+// Handwriting accent (Latin only — used for the wordmark & decorative bits).
+const caveat = Caveat({
+  variable: "--font-hand-caveat",
+  subsets: ["latin"],
+  weight: ["400", "600", "700"],
 });
 
 export const metadata: Metadata = {
@@ -45,7 +52,7 @@ export default async function LocaleLayout({
   return (
     <html
       lang={locale}
-      className={`${geistSans.variable} ${notoEthiopic.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${notoEthiopic.variable} ${caveat.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <NextIntlClientProvider>{children}</NextIntlClientProvider>
