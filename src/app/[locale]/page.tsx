@@ -7,15 +7,15 @@ import {
   HeartSticker,
   FlowerSticker,
   LeafSprig,
-  CreatorPhoto,
+  Avatar,
   CoffeeCup,
 } from "@/components/Stickers";
 
-// The friends already signing the book (language-neutral nicknames).
+// The friends already signing the book — each with their own avatar.
 const friends = [
-  { name: "Mahi", Doodle: FlowerSticker, tilt: "-rotate-6", accent: "bg-rose/20", pin: "bg-rose" },
-  { name: "Bez", Doodle: StarSticker, tilt: "rotate-3", accent: "bg-sky/20", pin: "bg-sky" },
-  { name: "Abel", Doodle: HeartSticker, tilt: "-rotate-2", accent: "bg-mint/20", pin: "bg-mint" },
+  { name: "Mahi", avatar: "mahi", tilt: "-rotate-6", accent: "bg-rose/20", pin: "bg-rose" },
+  { name: "Bez", avatar: "bez", tilt: "rotate-3", accent: "bg-sky/20", pin: "bg-sky" },
+  { name: "Abel", avatar: "abel", tilt: "-rotate-2", accent: "bg-mint/20", pin: "bg-mint" },
 ];
 
 const stepAccents = ["bg-rose", "bg-sky", "bg-sun", "bg-mint"];
@@ -66,7 +66,7 @@ export default function Home({
                   <div className="washi washi-mint absolute -top-3 left-1/2 h-5 w-16 -translate-x-1/2 rotate-3" />
                   <div className="polaroid">
                     <div className="overflow-hidden rounded-[1px]">
-                      <CreatorPhoto className="h-24 w-full" />
+                      <Avatar name="maya" className="h-24 w-full" />
                     </div>
                     <p className="mt-1 text-center font-hand text-xl text-ink-soft">
                       {t("sampleCaption")} ♥
@@ -126,7 +126,7 @@ export default function Home({
 
         {/* Friends already signing */}
         <section className="mt-6 flex flex-wrap justify-center gap-6">
-          {friends.map(({ name, Doodle, tilt, accent, pin }) => (
+          {friends.map(({ name, avatar, tilt, accent, pin }) => (
             <div
               key={name}
               className={`card-lift ${tilt} ${accent} relative flex h-40 w-32 flex-col items-center justify-between rounded-sm border border-black/10 bg-paper-2 p-3 text-center transition-transform hover:rotate-0`}
@@ -134,8 +134,9 @@ export default function Home({
               <span
                 className={`${pin} absolute -top-2 left-1/2 h-4 w-4 -translate-x-1/2 rounded-full border-2 border-white shadow`}
               />
-              <Doodle className="sticker mt-3 h-12 w-12" />
-              <span className="h-px w-full bg-black/10" />
+              <span className="card-lift mt-3 h-16 w-16 overflow-hidden rounded-full border-2 border-white">
+                <Avatar name={avatar} className="h-full w-full" />
+              </span>
               <span className="font-hand text-2xl font-bold text-ink">
                 — {name}
               </span>

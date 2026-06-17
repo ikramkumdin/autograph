@@ -167,39 +167,101 @@ export function PhotoMemory({ className = "" }: Props) {
   );
 }
 
-// A cute Habesha girl (shoulders-up): brown skin, natural afro, gold hoops,
-// netela shawl with a tibeb stripe. `accent` colors the stripe + hair flower.
-function Girl({ x, accent = "#ef6f8e" }: { x: number; accent?: string }) {
-  const skin = "#a96b46";
-  const skinShade = "#8f5836";
-  const hair = "#241c18";
+// Distinct Habesha avatar looks — different skin, hair style, accent, background.
+type AvatarVariant = {
+  skin: string;
+  hair: string;
+  accent: string;
+  style: "afro" | "puffs" | "braids" | "wrap" | "short";
+  bg: [string, string];
+  male?: boolean;
+};
+
+const AVATARS: Record<string, AvatarVariant> = {
+  maya: { skin: "#b06a3f", hair: "#2a201a", accent: "#ef6f8e", style: "puffs", bg: ["#ffe9c9", "#ffc9b0"] },
+  mahi: { skin: "#9c5f37", hair: "#241c18", accent: "#57b6e6", style: "braids", bg: ["#dbeeff", "#bcdcf3"] },
+  bez: { skin: "#7c4d2d", hair: "#1f1712", accent: "#74cda2", style: "wrap", bg: ["#def5ea", "#c2e7d4"] },
+  abel: { skin: "#8a5230", hair: "#211a15", accent: "#f5c64c", style: "short", bg: ["#fff0cf", "#ffe0a8"], male: true },
+};
+
+// One avatar bust (shoulders-up), rendered per variant.
+function Girl({ x, v }: { x: number; v: AvatarVariant }) {
+  const { skin, hair, accent, style, male } = v;
   const eye = "#1f1712";
+  const bangs =
+    "M-12 -2 Q-11 -12 0 -12 Q11 -12 12 -2 Q6 -8 0 -7 Q-6 -8 -12 -2 Z";
   return (
     <g transform={`translate(${x} 42)`}>
-      {/* netela (white shawl) shoulders + tibeb stripe */}
-      <path d="M-23 40 Q-23 15 0 15 Q23 15 23 40 Z" fill="#f5efe1" />
-      <path d="M-18 24 Q0 33 18 24" fill="none" stroke={accent} strokeWidth="3" strokeLinecap="round" />
-      <path d="M-18 28 Q0 36 18 28" fill="none" stroke="#e0b343" strokeWidth="1.6" strokeLinecap="round" />
+      {/* clothing: netela (female) or tee (male) */}
+      {male ? (
+        <path d="M-23 40 Q-23 16 0 16 Q23 16 23 40 Z" fill={accent} />
+      ) : (
+        <>
+          <path d="M-23 40 Q-23 15 0 15 Q23 15 23 40 Z" fill="#f5efe1" />
+          <path d="M-18 24 Q0 33 18 24" fill="none" stroke={accent} strokeWidth="3" strokeLinecap="round" />
+          <path d="M-18 28 Q0 36 18 28" fill="none" stroke="#e0b343" strokeWidth="1.6" strokeLinecap="round" />
+        </>
+      )}
       {/* neck */}
-      <rect x="-4.5" y="7" width="9" height="11" rx="3" fill={skinShade} />
-      {/* afro */}
-      <g fill={hair}>
-        <circle cx="0" cy="-6" r="20" />
-        <circle cx="0" cy="-18" r="10" />
-        <circle cx="-12" cy="-14" r="9" />
-        <circle cx="12" cy="-14" r="9" />
-        <circle cx="-15" cy="-1" r="9" />
-        <circle cx="15" cy="-1" r="9" />
-        <circle cx="-10" cy="7" r="7" />
-        <circle cx="10" cy="7" r="7" />
-      </g>
+      <rect x="-4.5" y="7" width="9" height="11" rx="3" fill={skin} />
+      <rect x="-4.5" y="7" width="9" height="4.5" fill="rgba(0,0,0,0.12)" />
+
+      {/* hair (back layers) */}
+      {style === "afro" && (
+        <g fill={hair}>
+          <circle cx="0" cy="-6" r="20" /><circle cx="0" cy="-18" r="10" />
+          <circle cx="-12" cy="-14" r="9" /><circle cx="12" cy="-14" r="9" />
+          <circle cx="-15" cy="-1" r="9" /><circle cx="15" cy="-1" r="9" />
+          <circle cx="-10" cy="7" r="7" /><circle cx="10" cy="7" r="7" />
+        </g>
+      )}
+      {style === "puffs" && (
+        <g fill={hair}>
+          <ellipse cx="0" cy="-9" rx="13" ry="10" />
+          <circle cx="-12" cy="-15" r="8.5" /><circle cx="12" cy="-15" r="8.5" />
+        </g>
+      )}
+      {style === "braids" && (
+        <g>
+          <ellipse cx="0" cy="-8" rx="13.5" ry="11" fill={hair} />
+          <path d="M-11 -2 Q-17 12 -15 27" stroke={hair} strokeWidth="7" fill="none" strokeLinecap="round" />
+          <path d="M11 -2 Q17 12 15 27" stroke={hair} strokeWidth="7" fill="none" strokeLinecap="round" />
+          {[10, 18, 26].map((yy) => (
+            <g key={yy} fill={accent}>
+              <circle cx="-15.5" cy={yy} r="1.9" />
+              <circle cx="15.5" cy={yy} r="1.9" />
+            </g>
+          ))}
+        </g>
+      )}
+      {style === "wrap" && <ellipse cx="0" cy="-6" rx="18" ry="16.5" fill={accent} />}
+
       {/* face */}
       <ellipse cx="0" cy="2" rx="12.3" ry="14" fill={skin} />
-      {/* ears + gold hoops */}
-      <circle cx="-12" cy="4" r="2.4" fill={skin} />
-      <circle cx="12" cy="4" r="2.4" fill={skin} />
-      <circle cx="-12" cy="8.5" r="2" fill="none" stroke="#e7bb46" strokeWidth="1.5" />
-      <circle cx="12" cy="8.5" r="2" fill="none" stroke="#e7bb46" strokeWidth="1.5" />
+
+      {/* ears + gold hoops (female) */}
+      {!male && (
+        <>
+          <circle cx="-12" cy="4" r="2.4" fill={skin} />
+          <circle cx="12" cy="4" r="2.4" fill={skin} />
+          <circle cx="-12" cy="8.5" r="2" fill="none" stroke="#e7bb46" strokeWidth="1.5" />
+          <circle cx="12" cy="8.5" r="2" fill="none" stroke="#e7bb46" strokeWidth="1.5" />
+        </>
+      )}
+
+      {/* hair (front layers) */}
+      {(style === "puffs" || style === "braids") && <path d={bangs} fill={hair} />}
+      {style === "short" && (
+        <path d="M-13 1 Q-14 -16 0 -16 Q14 -16 13 1 Q12 -8 7 -9 Q3 -11 0 -10 Q-4 -11 -8 -9 Q-12 -8 -13 1 Z" fill={hair} />
+      )}
+      {style === "wrap" && (
+        <>
+          <path d="M-13 -1 Q-14 -17 0 -18 Q14 -17 13 -1 Q6 -9 0 -8 Q-6 -9 -13 -1 Z" fill={accent} />
+          <path d="M-12 -2 Q0 -8 12 -2" stroke="rgba(0,0,0,0.12)" strokeWidth="1.6" fill="none" />
+          <circle cx="11" cy="-15" r="3.4" fill={accent} stroke="rgba(0,0,0,0.1)" strokeWidth="0.6" />
+        </>
+      )}
+
       {/* eyes */}
       <ellipse cx="-5" cy="3" rx="2.7" ry="3.5" fill="#fff" />
       <circle cx="-5" cy="3.7" r="2.1" fill={eye} />
@@ -207,26 +269,36 @@ function Girl({ x, accent = "#ef6f8e" }: { x: number; accent?: string }) {
       <ellipse cx="5" cy="3" rx="2.7" ry="3.5" fill="#fff" />
       <circle cx="5" cy="3.7" r="2.1" fill={eye} />
       <circle cx="5.8" cy="2.7" r="0.7" fill="#fff" />
-      {/* brows */}
+      {/* brows + blush + smile */}
       <path d="M-8 -1 q3 -1.6 6 0" stroke={hair} strokeWidth="1" fill="none" strokeLinecap="round" />
       <path d="M2 -1 q3 -1.6 6 0" stroke={hair} strokeWidth="1" fill="none" strokeLinecap="round" />
-      {/* blush + smile */}
-      <ellipse cx="-7.5" cy="8.5" rx="2.6" ry="1.5" fill="#cf7a52" opacity="0.75" />
-      <ellipse cx="7.5" cy="8.5" rx="2.6" ry="1.5" fill="#cf7a52" opacity="0.75" />
+      <ellipse cx="-7.5" cy="8.5" rx="2.6" ry="1.5" fill="#cf7a52" opacity="0.7" />
+      <ellipse cx="7.5" cy="8.5" rx="2.6" ry="1.5" fill="#cf7a52" opacity="0.7" />
       <path d="M-3 10.5 q3 3 6 0" stroke="#5e3322" strokeWidth="1.2" fill="none" strokeLinecap="round" />
-      {/* hair flower */}
-      <g transform="translate(-12 -12)">
-        {[0, 72, 144, 216, 288].map((a) => (
-          <circle key={a} cx="0" cy="-2.4" r="1.9" fill={accent} transform={`rotate(${a})`} />
-        ))}
-        <circle r="1.6" fill="#f5c64c" />
-      </g>
+
+      {/* hair flower (afro/puffs only) */}
+      {!male && (style === "afro" || style === "puffs") && (
+        <g transform="translate(-12 -12)">
+          {[0, 72, 144, 216, 288].map((a) => (
+            <circle key={a} cx="0" cy="-2.4" r="1.9" fill={accent} transform={`rotate(${a})`} />
+          ))}
+          <circle r="1.6" fill="#f5c64c" />
+        </g>
+      )}
     </g>
   );
 }
 
-// Two best friends — the "us" photo inside the polaroid.
-export function TwoGirls({ className = "" }: Props) {
+// A named avatar (creator or friend). Placeholder for an uploaded photo.
+export function Avatar({
+  name,
+  className = "",
+}: {
+  name: string;
+  className?: string;
+}) {
+  const v = AVATARS[name] ?? AVATARS.maya;
+  const gid = `av-${name}`;
   return (
     <svg
       viewBox="0 0 100 80"
@@ -235,40 +307,15 @@ export function TwoGirls({ className = "" }: Props) {
       preserveAspectRatio="xMidYMid slice"
     >
       <defs>
-        <linearGradient id="tg-bg" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#ffe6ef" />
-          <stop offset="1" stopColor="#ffd2bb" />
+        <linearGradient id={gid} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor={v.bg[0]} />
+          <stop offset="1" stopColor={v.bg[1]} />
         </linearGradient>
       </defs>
-      <rect width="100" height="80" fill="url(#tg-bg)" />
-      <path d="M18 12 c-2 -2 -5 0 -5 2.4 c0 2.4 5 4.8 5 4.8 c0 0 5 -2.4 5 -4.8 c0 -2.4 -3 -4.4 -5 -2.4 z" fill="#fff" opacity="0.5" />
-      <path d="M84 16 c-1.6 -1.6 -4 0 -4 1.9 c0 1.9 4 3.8 4 3.8 c0 0 4 -1.9 4 -3.8 c0 -1.9 -2.4 -3.5 -4 -1.9 z" fill="#fff" opacity="0.5" />
-      <Girl x={36} accent="#ef6f8e" />
-      <Girl x={64} accent="#74cda2" />
-    </svg>
-  );
-}
-
-// The creator's own portrait — placeholder for their uploaded profile photo.
-export function CreatorPhoto({ className = "" }: Props) {
-  return (
-    <svg
-      viewBox="0 0 100 80"
-      className={className}
-      aria-hidden
-      preserveAspectRatio="xMidYMid slice"
-    >
-      <defs>
-        <linearGradient id="cp-bg" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#ffe9c9" />
-          <stop offset="1" stopColor="#ffc9b0" />
-        </linearGradient>
-      </defs>
-      <rect width="100" height="80" fill="url(#cp-bg)" />
-      <path d="M16 14 c-2 -2 -5 0 -5 2.4 c0 2.4 5 4.8 5 4.8 c0 0 5 -2.4 5 -4.8 c0 -2.4 -3 -4.4 -5 -2.4 z" fill="#fff" opacity="0.5" />
-      <path d="M86 18 c-1.6 -1.6 -4 0 -4 1.9 c0 1.9 4 3.8 4 3.8 c0 0 4 -1.9 4 -3.8 c0 -1.9 -2.4 -3.5 -4 -1.9 z" fill="#fff" opacity="0.5" />
-      <g transform="translate(50 40) scale(1.32) translate(-50 -40)">
-        <Girl x={50} accent="#ef6f8e" />
+      <rect width="100" height="80" fill={`url(#${gid})`} />
+      <path d="M16 14 c-2 -2 -5 0 -5 2.4 c0 2.4 5 4.8 5 4.8 c0 0 5 -2.4 5 -4.8 c0 -2.4 -3 -4.4 -5 -2.4 z" fill="#fff" opacity="0.45" />
+      <g transform="translate(50 40) scale(1.3) translate(-50 -40)">
+        <Girl x={50} v={v} />
       </g>
     </svg>
   );
