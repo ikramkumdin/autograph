@@ -89,7 +89,7 @@ export default function Home({
                 </p>
                 <div className="lace mt-auto w-full pt-4" />
                 <div className="mt-3 flex items-center justify-between">
-                  <span className="font-hand text-2xl text-ink-soft">— Mahi</span>
+                  <span className="font-hand text-2xl text-ink-soft">— Maya</span>
                   <HeartSticker className="sticker h-7 w-7" />
                 </div>
               </div>
