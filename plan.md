@@ -14,8 +14,15 @@ meet?", "what do you like about me?", "a memory of us", age, nickname) and
 decorating it with images, quotes, art, and stickers. The finished book is a
 momento you keep forever.
 
+**Book structure:** The book opens with the **owner's intro page** — an "About me"
+the creator writes about themselves ("Hi, I'm Maya, I'm this and that…", photo,
+a few favorites). After that, each **friend's filled-in page is a "chapter"** —
+the signed entries, in order. So: *page 1 = the owner; chapters = the friends.*
+
 **Locked decisions:**
 - **Ownership model:** One owner, many signers. Each person creates their own book.
+- **Intro page:** Owner writes their own About-me first page; it always renders
+  as the book's opening page, before any friend chapters.
 - **Signer auth:** No account needed — friends sign via a shared link. Owner
   moderates/approves entries. (Signers may *optionally* claim an entry later.)
 - **Per-friend invites:** Besides one common book, the owner can create a named
@@ -36,13 +43,16 @@ momento you keep forever.
 2. Create a book → pick a title, theme/skin, cover, and a set of **base** question
    prompts (from templates + custom questions). Questions can be authored in
    Amharic or English.
-3. Share it one of two ways:
+3. Write the **intro page** — their own About-me ("Hi, I'm Maya…", photo, a few
+   favorites). This becomes the book's opening page.
+4. Share it one of two ways:
    - **Common link/QR** — anyone with it answers the base questions.
    - **Personalized invites** — create a named invite ("For Sara"), add custom
      questions just for that person; they get their own unique link.
-4. Set book to open/closed; optional access code.
-5. Receive entries → review in a moderation queue → approve / hide / delete.
-6. Browse the finished book (flip-through / feed view). Export to PDF / share.
+5. Set book to open/closed; optional access code.
+6. Receive entries → review in a moderation queue → approve / hide / delete.
+7. Browse the finished book — intro page first, then friend chapters
+   (flip-through / feed view). Export to PDF / share.
 
 ### Signer (no account)
 1. Open shared link (or scan QR) on phone. Pick language (am/en) — remembered.
@@ -77,10 +87,11 @@ questions                       -- prompts; base (book) OR personalized (invite)
   type (text|long_text|date|choice), position, required,
   options jsonb (for choice; each option { en, am })
 
-entries                         -- one page = one signer's submission
+entries                         -- one page; a friend's submission OR the owner intro
   id, book_id -> books, invite_id -> invites (nullable),
+  is_intro boolean default false, -- true = the owner's opening About-me page
   signer_name, signer_nickname, signer_email (nullable),
-  locale (am|en),               -- language the signer used
+  locale (am|en),               -- language used
   status (pending|approved|hidden), theme_overrides (jsonb),
   created_at, claim_token
 
@@ -97,6 +108,10 @@ Notes:
   personalized link (`/i/{token}`). When a signer opens an invite, they see the
   book's base questions (invite_id = null) **plus** that invite's questions.
 - `claim_token` lets a signer edit their page without an account.
+- **Intro page** = an `entry` with `is_intro = true`, authored by the owner and
+  auto-`approved`. Reusing `entries` means the owner's About-me gets the same
+  page layout, photos, and stickers as friend chapters. The book view always
+  renders the intro first, then friend entries in order.
 - **i18n:** UI chrome is translated via message catalogs (see Architecture).
   User-generated content (question prompts, options) is stored bilingually as
   `jsonb { en, am }` and rendered in the viewer's chosen language, falling back
