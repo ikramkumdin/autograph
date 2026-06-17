@@ -71,3 +71,112 @@ body {
     0 1px 1px rgba(0, 0, 0, 0.04),
     0 10px 24px -12px rgba(44, 42, 38, 0.35);
 }
+
+/* ---- A real hardcover, open autograph book ---- */
+.book {
+  perspective: 1800px;
+}
+.book-cover {
+  position: absolute;
+  inset: -13px -11px -15px -11px;
+  border-radius: 12px 18px 18px 12px;
+  /* glossy 90s trapper-keeper cover */
+  background:
+    linear-gradient(135deg, #8a3fae 0%, #4a3fb0 42%, #1faaa0 100%);
+  box-shadow:
+    0 34px 60px -26px rgba(20, 16, 40, 0.65),
+    inset 0 0 0 2px rgba(255, 255, 255, 0.14),
+    inset 0 0 22px rgba(0, 0, 0, 0.18);
+}
+.book-spread {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  overflow: hidden;
+  border-radius: 4px 9px 9px 4px;
+  transform: rotateX(3deg);
+  /* page-stack thickness on the right edge */
+  box-shadow:
+    2px 0 0 #efe6d0,
+    4px 0 0 #e2d7bd,
+    6px 0 0 #efe6d0,
+    8px 0 0 #e2d7bd;
+}
+@media (min-width: 768px) {
+  .book-spread {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.book-page {
+  position: relative;
+  padding: 1.9rem 1.6rem;
+  background-color: var(--color-paper-2);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 33px,
+    var(--color-line) 33px,
+    var(--color-line) 34px
+  );
+}
+/* center binding shadow (desktop, between two pages) */
+.book-gutter {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 46px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(0, 0, 0, 0.04) 35%,
+    rgba(0, 0, 0, 0.18) 50%,
+    rgba(0, 0, 0, 0.04) 65%,
+    transparent
+  );
+}
+/* stitched spine on the left (mobile, single page) */
+.book-bind {
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  left: 7px;
+  border-left: 2px dashed rgba(0, 0, 0, 0.22);
+}
+
+/* ---- Stickers + gentle life ---- */
+.sticker {
+  filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.2));
+  will-change: transform;
+}
+@keyframes floaty {
+  from {
+    transform: translateY(2px) rotate(var(--r, 0deg));
+  }
+  to {
+    transform: translateY(-7px) rotate(var(--r, 0deg));
+  }
+}
+@keyframes wiggly {
+  0%,
+  100% {
+    transform: rotate(calc(var(--r, 0deg) - 5deg));
+  }
+  50% {
+    transform: rotate(calc(var(--r, 0deg) + 5deg));
+  }
+}
+.anim-float {
+  animation: floaty 3.6s ease-in-out infinite alternate;
+}
+.anim-wiggle {
+  animation: wiggly 4.2s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .anim-float,
+  .anim-wiggle {
+    animation: none;
+  }
+}

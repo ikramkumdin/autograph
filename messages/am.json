@@ -1,12 +1,13 @@
 {
   "Common": {
-    "appName": "Autograph",
+    "appName": "አutograph",
     "language": "ቋንቋ",
     "english": "English",
     "amharic": "አማርኛ"
   },
   "Landing": {
     "salutation": "ውድ ጓደኛዬ፣",
+    "scrapbook": "ትዝታዎችና ሥዕሎች",
     "tagline": "ከመለያየታችሁ በፊት ጓደኞችዎ የሚፈርሙበት የመታሰቢያ መጽሐፍ።",
     "description": "መጽሐፍዎን ይፍጠሩ፣ አገናኝ ያጋሩ፣ ከልብ የመነጩ ገጾችን ይሰብስቡ — መልሶች፣ ፎቶዎች፣ ጥቅሶችና ሥዕሎች። ትዝታዎቹን ለዘላለም ያስቀምጡ።",
     "createCta": "መጽሐፍዎን ይፍጠሩ",
