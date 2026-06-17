@@ -8,6 +8,7 @@ import {
   FlowerSticker,
   LeafSprig,
   CreatorPhoto,
+  CoffeeCup,
 } from "@/components/Stickers";
 
 // The friends already signing the book (language-neutral nicknames).
@@ -71,6 +72,14 @@ export default function Home({
                       {t("sampleCaption")} ♥
                     </p>
                   </div>
+                </div>
+
+                {/* coffee + a little quote under the photo */}
+                <div className="mt-3 flex items-center justify-center gap-2">
+                  <CoffeeCup className="sticker anim-wiggle h-10 w-10 -rotate-6" />
+                  <span className="font-hand text-xl text-ink-soft">
+                    {t("sampleQuote")}
+                  </span>
                 </div>
 
                 <LeafSprig className="sticker absolute -bottom-1 right-1 h-16 w-16 rotate-6" />

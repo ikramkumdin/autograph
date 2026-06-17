@@ -317,6 +317,36 @@ export function LeafSprig({ className = "" }: Props) {
   );
 }
 
+// A cute cup of coffee (die-cut sticker with steam) — Maya runs on it.
+export function CoffeeCup({ className = "" }: Props) {
+  return (
+    <svg viewBox="0 0 100 100" className={className} aria-hidden>
+      {/* steam */}
+      <g fill="none" stroke="#cdbba6" strokeWidth="3" strokeLinecap="round" opacity="0.85">
+        <path d="M38 36 q-5 -6 0 -12 q5 -6 0 -12" />
+        <path d="M50 34 q-5 -6 0 -12 q5 -6 0 -12" />
+      </g>
+      {/* saucer */}
+      <ellipse cx="46" cy="86" rx="31" ry="6.5" fill="#f3e6cf" stroke="#fff" strokeWidth="6" paintOrder="stroke" />
+      {/* handle */}
+      <path d="M62 54 q17 1 16 15 q-1 12 -16 10" fill="none" stroke="#fff" strokeWidth="11" strokeLinecap="round" />
+      <path d="M62 54 q17 1 16 15 q-1 12 -16 10" fill="none" stroke="#ef6f8e" strokeWidth="6" strokeLinecap="round" />
+      {/* cup */}
+      <path
+        d="M25 46 L63 46 L59 79 Q58 83 52 83 L36 83 Q30 83 29 79 Z"
+        fill="#ef6f8e"
+        stroke="#fff"
+        strokeWidth="6"
+        strokeLinejoin="round"
+        paintOrder="stroke"
+      />
+      {/* coffee */}
+      <ellipse cx="44" cy="47" rx="17" ry="4.4" fill="#4e3326" />
+      <ellipse cx="44" cy="47" rx="17" ry="4.4" fill="none" stroke="#ffd6df" strokeWidth="1.4" />
+    </svg>
+  );
+}
+
 export function PeaceSticker({ className = "" }: Props) {
   return (
     <svg viewBox="0 0 100 100" className={className} aria-hidden>
