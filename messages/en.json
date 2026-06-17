@@ -1,0 +1,18 @@
+{
+  "Common": {
+    "appName": "Autograph",
+    "language": "Language",
+    "english": "English",
+    "amharic": "አማርኛ"
+  },
+  "Landing": {
+    "tagline": "A keepsake book your friends sign before you part ways.",
+    "description": "Create your book, share a link, and collect heartfelt pages — answers, photos, quotes, and doodles. Keep the memories forever.",
+    "createCta": "Create your book",
+    "howItWorks": "How it works",
+    "step1": "Create a book and choose your questions",
+    "step2": "Share a link or QR code with your friends",
+    "step3": "They sign a page — no account needed",
+    "step4": "Approve the pages and keep your memories"
+  }
+}
