@@ -76,7 +76,7 @@ export default function Home({
 
                 {/* coffee + a little quote under the photo */}
                 <div className="mt-3 flex items-center justify-center gap-2">
-                  <CoffeeCup className="sticker anim-wiggle h-10 w-10 -rotate-6" />
+                  <CoffeeCup className="sticker anim-wiggle h-14 w-14 -rotate-6" />
                   <span className="font-hand text-xl text-ink-soft">
                     {t("sampleQuote")}
                   </span>

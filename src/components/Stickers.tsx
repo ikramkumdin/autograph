@@ -317,32 +317,65 @@ export function LeafSprig({ className = "" }: Props) {
   );
 }
 
-// A cute cup of coffee (die-cut sticker with steam) — Maya runs on it.
+// A latte in a fluted cup on a wooden saucer with a leaf — die-cut sticker.
 export function CoffeeCup({ className = "" }: Props) {
   return (
     <svg viewBox="0 0 100 100" className={className} aria-hidden>
-      {/* steam */}
-      <g fill="none" stroke="#cdbba6" strokeWidth="3" strokeLinecap="round" opacity="0.85">
-        <path d="M38 36 q-5 -6 0 -12 q5 -6 0 -12" />
-        <path d="M50 34 q-5 -6 0 -12 q5 -6 0 -12" />
+      {/* leaf peeking from behind */}
+      <g>
+        <path
+          d="M22 72 Q6 64 10 49 Q25 55 27 68 Q27 73 22 72 Z"
+          fill="#6f9a4d"
+          stroke="#fff"
+          strokeWidth="4"
+          paintOrder="stroke"
+        />
+        <path d="M12 52 Q20 62 25 70" stroke="#4f7536" strokeWidth="1" fill="none" />
       </g>
-      {/* saucer */}
-      <ellipse cx="46" cy="86" rx="31" ry="6.5" fill="#f3e6cf" stroke="#fff" strokeWidth="6" paintOrder="stroke" />
+
+      {/* wooden saucer */}
+      <ellipse cx="48" cy="83" rx="40" ry="11" fill="#5d3a22" stroke="#fff" strokeWidth="5" paintOrder="stroke" />
+      <ellipse cx="48" cy="81" rx="40" ry="11" fill="#7d4e2e" />
+      <ellipse cx="48" cy="80.5" rx="22" ry="6" fill="#6a4327" />
+      <path d="M16 80 q32 11 64 0" stroke="#69411f" strokeWidth="1" fill="none" opacity="0.5" />
+
+      {/* steam */}
+      <g fill="none" stroke="#d9cdbb" strokeWidth="2.6" strokeLinecap="round" opacity="0.8">
+        <path d="M40 34 q-5 -6 0 -11 q5 -6 0 -11" />
+        <path d="M52 32 q-5 -6 0 -11 q5 -6 0 -11" />
+      </g>
+
       {/* handle */}
-      <path d="M62 54 q17 1 16 15 q-1 12 -16 10" fill="none" stroke="#fff" strokeWidth="11" strokeLinecap="round" />
-      <path d="M62 54 q17 1 16 15 q-1 12 -16 10" fill="none" stroke="#ef6f8e" strokeWidth="6" strokeLinecap="round" />
+      <path d="M66 49 q16 1 16 13 q0 13 -16 12" fill="none" stroke="#fff" strokeWidth="11" strokeLinecap="round" />
+      <path d="M66 49 q16 1 16 13 q0 13 -16 12" fill="none" stroke="#fbf3e6" strokeWidth="6.5" strokeLinecap="round" />
+
       {/* cup */}
       <path
-        d="M25 46 L63 46 L59 79 Q58 83 52 83 L36 83 Q30 83 29 79 Z"
-        fill="#ef6f8e"
+        d="M24 46 Q24 41 29 41 L63 41 Q68 41 68 46 Q68 67 55 74 Q50 77 46 77 Q42 77 37 74 Q24 67 24 46 Z"
+        fill="#fbf3e6"
         stroke="#fff"
-        strokeWidth="6"
+        strokeWidth="5"
         strokeLinejoin="round"
         paintOrder="stroke"
       />
-      {/* coffee */}
-      <ellipse cx="44" cy="47" rx="17" ry="4.4" fill="#4e3326" />
-      <ellipse cx="44" cy="47" rx="17" ry="4.4" fill="none" stroke="#ffd6df" strokeWidth="1.4" />
+      {/* flutes + left shading */}
+      <g stroke="#ecdcc4" strokeWidth="1.3" fill="none" opacity="0.8" strokeLinecap="round">
+        <path d="M34 45 Q33 61 40 72" />
+        <path d="M46 45 L46 77" />
+        <path d="M58 45 Q59 61 52 72" />
+      </g>
+      <path d="M28 47 Q28 64 38 73" stroke="#e7d6bd" strokeWidth="3" fill="none" opacity="0.6" strokeLinecap="round" />
+
+      {/* latte + swirl art */}
+      <ellipse cx="46" cy="45.5" rx="20.5" ry="5.7" fill="#8a5a37" />
+      <ellipse cx="46" cy="45.5" rx="20.5" ry="5.7" fill="none" stroke="#a3744a" strokeWidth="1.4" />
+      <path
+        d="M39 45 q3 -4 7 -2 q4 2 1 5 q-4 3 -8 -1 q-4 -5 4 -7"
+        fill="none"
+        stroke="#f1e2c9"
+        strokeWidth="1.7"
+        strokeLinecap="round"
+      />
     </svg>
   );
 }
