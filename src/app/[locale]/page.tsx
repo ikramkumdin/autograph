@@ -7,7 +7,7 @@ import {
   HeartSticker,
   FlowerSticker,
   LeafSprig,
-  TwoGirls,
+  CreatorPhoto,
 } from "@/components/Stickers";
 
 // The friends already signing the book (language-neutral nicknames).
@@ -65,7 +65,7 @@ export default function Home({
                   <div className="washi washi-mint absolute -top-3 left-1/2 h-5 w-16 -translate-x-1/2 rotate-3" />
                   <div className="polaroid">
                     <div className="overflow-hidden rounded-[1px]">
-                      <TwoGirls className="h-24 w-full" />
+                      <CreatorPhoto className="h-24 w-full" />
                     </div>
                     <p className="mt-1 text-center font-hand text-xl text-ink-soft">
                       {t("sampleCaption")} ♥

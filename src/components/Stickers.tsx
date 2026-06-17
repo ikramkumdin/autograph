@@ -245,6 +245,31 @@ export function TwoGirls({ className = "" }: Props) {
   );
 }
 
+// The creator's own portrait — placeholder for their uploaded profile photo.
+export function CreatorPhoto({ className = "" }: Props) {
+  return (
+    <svg
+      viewBox="0 0 100 80"
+      className={className}
+      aria-hidden
+      preserveAspectRatio="xMidYMid slice"
+    >
+      <defs>
+        <linearGradient id="cp-bg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#ffe9c9" />
+          <stop offset="1" stopColor="#ffc9b0" />
+        </linearGradient>
+      </defs>
+      <rect width="100" height="80" fill="url(#cp-bg)" />
+      <path d="M16 14 c-2 -2 -5 0 -5 2.4 c0 2.4 5 4.8 5 4.8 c0 0 5 -2.4 5 -4.8 c0 -2.4 -3 -4.4 -5 -2.4 z" fill="#fff" opacity="0.5" />
+      <path d="M86 18 c-1.6 -1.6 -4 0 -4 1.9 c0 1.9 4 3.8 4 3.8 c0 0 4 -1.9 4 -3.8 c0 -1.9 -2.4 -3.5 -4 -1.9 z" fill="#fff" opacity="0.5" />
+      <g transform="translate(50 40) scale(1.32) translate(-50 -40)">
+        <Girl x={50} hair="#3f3a44" top="#ef6f8e" bow />
+      </g>
+    </svg>
+  );
+}
+
 // A realistic-looking leaf sprig (blade + midrib + veins on a stem).
 export function LeafSprig({ className = "" }: Props) {
   const leaf = (tf: string) => (
