@@ -72,78 +72,77 @@ body {
     0 10px 24px -12px rgba(44, 42, 38, 0.35);
 }
 
-/* ---- A real hardcover, open autograph book ---- */
-.book {
-  perspective: 1800px;
+/* ---- A closed hardcover autograph book ---- */
+.cbook {
+  perspective: 1400px;
 }
-.book-cover {
+.cbook-inner {
+  position: relative;
+  transform: rotate(-2deg);
+  transition: transform 0.35s ease;
+}
+.cbook:hover .cbook-inner {
+  transform: rotate(-1deg) translateY(-3px);
+}
+/* the page block, peeking out on the right + bottom */
+.cbook-pages {
   position: absolute;
-  inset: -13px -11px -15px -11px;
-  border-radius: 12px 18px 18px 12px;
-  /* glossy 90s trapper-keeper cover */
-  background:
-    linear-gradient(135deg, #8a3fae 0%, #4a3fb0 42%, #1faaa0 100%);
-  box-shadow:
-    0 34px 60px -26px rgba(20, 16, 40, 0.65),
-    inset 0 0 0 2px rgba(255, 255, 255, 0.14),
-    inset 0 0 22px rgba(0, 0, 0, 0.18);
-}
-.book-spread {
-  position: relative;
-  display: grid;
-  grid-template-columns: 1fr;
-  overflow: hidden;
-  border-radius: 4px 9px 9px 4px;
-  transform: rotateX(3deg);
-  /* page-stack thickness on the right edge */
-  box-shadow:
-    2px 0 0 #efe6d0,
-    4px 0 0 #e2d7bd,
-    6px 0 0 #efe6d0,
-    8px 0 0 #e2d7bd;
-}
-@media (min-width: 768px) {
-  .book-spread {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-.book-page {
-  position: relative;
-  padding: 1.9rem 1.6rem;
-  background-color: var(--color-paper-2);
-  background-image: repeating-linear-gradient(
+  top: 8px;
+  bottom: -7px;
+  right: -10px;
+  left: 10px;
+  border-radius: 3px 6px 8px 3px;
+  background: repeating-linear-gradient(
     to bottom,
-    transparent 0,
-    transparent 33px,
-    var(--color-line) 33px,
-    var(--color-line) 34px
+    #fffdf6 0 2px,
+    #d8cbac 2px 3px
   );
+  box-shadow: 3px 4px 10px -2px rgba(0, 0, 0, 0.35);
 }
-/* center binding shadow (desktop, between two pages) */
-.book-gutter {
+.cbook-cover {
+  position: relative;
+  border-radius: 4px 12px 12px 4px;
+  /* glossy 90's trapper-keeper hardcover */
+  background:
+    radial-gradient(130% 120% at 78% -10%, rgba(255, 255, 255, 0.22), transparent 55%),
+    linear-gradient(135deg, #8a3fae 0%, #4a3fb0 46%, #1faaa0 100%);
+  box-shadow:
+    0 32px 55px -22px rgba(20, 16, 40, 0.6),
+    inset 0 0 0 2px rgba(255, 255, 255, 0.12),
+    inset 0 -18px 30px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+}
+/* the bound spine on the left */
+.cbook-spine {
   position: absolute;
   top: 0;
   bottom: 0;
-  left: 50%;
-  width: 46px;
-  transform: translateX(-50%);
-  pointer-events: none;
+  left: 0;
+  width: 26px;
   background: linear-gradient(
     to right,
-    transparent,
-    rgba(0, 0, 0, 0.04) 35%,
-    rgba(0, 0, 0, 0.18) 50%,
-    rgba(0, 0, 0, 0.04) 65%,
-    transparent
+    rgba(0, 0, 0, 0.4) 0%,
+    rgba(0, 0, 0, 0.12) 45%,
+    rgba(255, 255, 255, 0.12) 62%,
+    transparent 100%
   );
+  border-right: 1px solid rgba(255, 255, 255, 0.12);
 }
-/* stitched spine on the left (mobile, single page) */
-.book-bind {
+.cbook-spine::before,
+.cbook-spine::after {
+  content: "";
   position: absolute;
-  top: 10px;
-  bottom: 10px;
-  left: 7px;
-  border-left: 2px dashed rgba(0, 0, 0, 0.22);
+  left: 5px;
+  width: 12px;
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(0, 0, 0, 0.3);
+}
+.cbook-spine::before {
+  top: 20px;
+}
+.cbook-spine::after {
+  bottom: 20px;
 }
 
 /* ---- Stickers + gentle life ---- */
