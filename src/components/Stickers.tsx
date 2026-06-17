@@ -167,6 +167,127 @@ export function PhotoMemory({ className = "" }: Props) {
   );
 }
 
+// One cute anime-style girl (shoulders-up). Used by <TwoGirls/>.
+function Girl({
+  x,
+  hair,
+  top,
+  bow,
+}: {
+  x: number;
+  hair: string;
+  top: string;
+  bow?: boolean;
+}) {
+  const eye = "#3a2f2a";
+  const skin = "#f4cda9";
+  return (
+    <g transform={`translate(${x} 42)`}>
+      {/* shoulders */}
+      <path d="M-22 38 Q-22 14 0 14 Q22 14 22 38 Z" fill={top} />
+      <rect x="-4.5" y="6" width="9" height="10" rx="3" fill={skin} />
+      {/* hair back + face */}
+      <ellipse cx="0" cy="-2" rx="17" ry="18" fill={hair} />
+      <ellipse cx="0" cy="0" rx="13" ry="15" fill={skin} />
+      {/* side strands + bangs */}
+      <path d="M-13 22 Q-17 6 -13 -3 L-9 -2 Q-12 8 -9 20 Z" fill={hair} />
+      <path d="M13 22 Q17 6 13 -3 L9 -2 Q12 8 9 20 Z" fill={hair} />
+      <path d="M-13 -3 Q-11 -16 0 -16 Q11 -16 13 -3 Q6 -10 0 -9 Q-6 -10 -13 -3 Z" fill={hair} />
+      {/* eyes */}
+      <ellipse cx="-5" cy="2" rx="2.6" ry="3.4" fill="#fff" />
+      <circle cx="-5" cy="2.6" r="2" fill={eye} />
+      <circle cx="-4.2" cy="1.6" r="0.7" fill="#fff" />
+      <ellipse cx="5" cy="2" rx="2.6" ry="3.4" fill="#fff" />
+      <circle cx="5" cy="2.6" r="2" fill={eye} />
+      <circle cx="5.8" cy="1.6" r="0.7" fill="#fff" />
+      {/* brows */}
+      <path d="M-8 -3 q3 -1.6 6 0" stroke={hair} strokeWidth="0.9" fill="none" strokeLinecap="round" />
+      <path d="M2 -3 q3 -1.6 6 0" stroke={hair} strokeWidth="0.9" fill="none" strokeLinecap="round" />
+      {/* blush + smile */}
+      <ellipse cx="-8" cy="7" rx="2.6" ry="1.5" fill="#f2899b" opacity="0.6" />
+      <ellipse cx="8" cy="7" rx="2.6" ry="1.5" fill="#f2899b" opacity="0.6" />
+      <path d="M-2.5 9 q2.5 2.6 5 0" stroke="#bd5e70" strokeWidth="1" fill="none" strokeLinecap="round" />
+      {/* hair accessory */}
+      {bow ? (
+        <g transform="translate(-9 -12)">
+          <path d="M-5 0 L0 -2.6 L0 2.6 Z" fill="#ef6f8e" />
+          <path d="M5 0 L0 -2.6 L0 2.6 Z" fill="#ef6f8e" />
+          <circle r="1.5" fill="#d65676" />
+        </g>
+      ) : (
+        <circle cx="9" cy="-12" r="3" fill="#f5c64c" stroke="#fff" strokeWidth="1" />
+      )}
+    </g>
+  );
+}
+
+// Two best friends — the "us" photo inside the polaroid.
+export function TwoGirls({ className = "" }: Props) {
+  return (
+    <svg
+      viewBox="0 0 100 80"
+      className={className}
+      aria-hidden
+      preserveAspectRatio="xMidYMid slice"
+    >
+      <defs>
+        <linearGradient id="tg-bg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#ffe6ef" />
+          <stop offset="1" stopColor="#ffd2bb" />
+        </linearGradient>
+      </defs>
+      <rect width="100" height="80" fill="url(#tg-bg)" />
+      <path d="M18 12 c-2 -2 -5 0 -5 2.4 c0 2.4 5 4.8 5 4.8 c0 0 5 -2.4 5 -4.8 c0 -2.4 -3 -4.4 -5 -2.4 z" fill="#fff" opacity="0.5" />
+      <path d="M84 16 c-1.6 -1.6 -4 0 -4 1.9 c0 1.9 4 3.8 4 3.8 c0 0 4 -1.9 4 -3.8 c0 -1.9 -2.4 -3.5 -4 -1.9 z" fill="#fff" opacity="0.5" />
+      <Girl x={36} hair="#3f3a44" top="#ef6f8e" bow />
+      <Girl x={64} hair="#7b4a2c" top="#74cda2" />
+    </svg>
+  );
+}
+
+// A realistic-looking leaf sprig (blade + midrib + veins on a stem).
+export function LeafSprig({ className = "" }: Props) {
+  const leaf = (tf: string) => (
+    <g transform={tf}>
+      <path
+        d="M0 0 C-9 -7 -9 -23 0 -32 C9 -23 9 -7 0 0 Z"
+        fill="url(#leaf-grad)"
+        stroke="#3f6128"
+        strokeWidth="1"
+      />
+      <path d="M0 -1 L0 -29" stroke="#3f6128" strokeWidth="1" fill="none" />
+      <path
+        d="M0 -8 q-5 -2 -7 -6 M0 -14 q-5 -2 -7 -6 M0 -20 q-4 -1.5 -6 -5 M0 -8 q5 -2 7 -6 M0 -14 q5 -2 7 -6 M0 -20 q4 -1.5 6 -5"
+        stroke="#3f6128"
+        strokeWidth="0.7"
+        fill="none"
+        opacity="0.7"
+      />
+    </g>
+  );
+  return (
+    <svg viewBox="0 0 100 100" className={className} aria-hidden>
+      <defs>
+        <linearGradient id="leaf-grad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#9ac45f" />
+          <stop offset="1" stopColor="#4e7d33" />
+        </linearGradient>
+      </defs>
+      <path
+        d="M54 98 C51 74 48 44 58 10"
+        stroke="#5c7a3a"
+        strokeWidth="2.6"
+        fill="none"
+        strokeLinecap="round"
+      />
+      {leaf("translate(58 12) rotate(10) scale(0.8)")}
+      {leaf("translate(50 40) rotate(-44) scale(0.98)")}
+      {leaf("translate(52 64) rotate(42) scale(0.9)")}
+      {leaf("translate(50 86) rotate(-30) scale(0.78)")}
+    </svg>
+  );
+}
+
 export function PeaceSticker({ className = "" }: Props) {
   return (
     <svg viewBox="0 0 100 100" className={className} aria-hidden>

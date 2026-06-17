@@ -6,8 +6,8 @@ import {
   StarSticker,
   HeartSticker,
   FlowerSticker,
-  BotanicalSprig,
-  PhotoMemory,
+  LeafSprig,
+  TwoGirls,
 } from "@/components/Stickers";
 
 // The friends already signing the book (language-neutral nicknames).
@@ -46,7 +46,7 @@ export default function Home({
         {/* Hero: an open kraft-paper journal spread + the welcome */}
         <section className="relative grid items-center gap-12 py-8 md:grid-cols-[1.15fr_1fr]">
           {/* a few soft botanical/sticker accents */}
-          <BotanicalSprig className="sticker anim-float pointer-events-none absolute -left-2 top-0 z-20 h-16 w-16 -rotate-12" />
+          <LeafSprig className="sticker anim-float pointer-events-none absolute -left-2 top-0 z-20 h-16 w-16 -rotate-12" />
           <HeartSticker className="sticker anim-wiggle pointer-events-none absolute right-1 top-2 z-20 h-9 w-9 rotate-12" />
 
           {/* The open journal */}
@@ -65,7 +65,7 @@ export default function Home({
                   <div className="washi washi-mint absolute -top-3 left-1/2 h-5 w-16 -translate-x-1/2 rotate-3" />
                   <div className="polaroid">
                     <div className="overflow-hidden rounded-[1px]">
-                      <PhotoMemory className="h-24 w-full" />
+                      <TwoGirls className="h-24 w-full" />
                     </div>
                     <p className="mt-1 text-center font-hand text-xl text-ink-soft">
                       {t("sampleCaption")} ♥
@@ -73,26 +73,22 @@ export default function Home({
                   </div>
                 </div>
 
-                <BotanicalSprig className="sticker absolute -bottom-1 right-1 h-16 w-16 rotate-6" />
+                <LeafSprig className="sticker absolute -bottom-1 right-1 h-16 w-16 rotate-6" />
               </div>
 
-              {/* Right page: a "filled" sample with handwriting lines */}
-              <div className="journal-page">
+              {/* Right page: a "filled" sample — a sweet, funny handwritten note */}
+              <div className="journal-page flex flex-col">
                 <div className="flex items-center gap-2">
                   <FlowerSticker className="sticker h-7 w-7" />
-                  <span className="h-3 w-24 rounded-full bg-ink/25" />
+                  <span className="font-hand text-2xl font-bold text-ink">
+                    {t("sampleTitle")}
+                  </span>
                 </div>
-                <div className="mt-4 space-y-2.5">
-                  {["88%", "70%", "94%", "60%", "80%"].map((w, i) => (
-                    <span
-                      key={i}
-                      className="block h-2.5 rounded-full bg-ink/15"
-                      style={{ width: w }}
-                    />
-                  ))}
-                </div>
-                <div className="lace mt-5 w-full" />
-                <div className="mt-4 flex items-center justify-between">
+                <p className="mt-3 font-hand text-2xl leading-snug text-ink">
+                  {t("sampleNote")}
+                </p>
+                <div className="lace mt-auto w-full pt-4" />
+                <div className="mt-3 flex items-center justify-between">
                   <span className="font-hand text-2xl text-ink-soft">— Mahi</span>
                   <HeartSticker className="sticker h-7 w-7" />
                 </div>
