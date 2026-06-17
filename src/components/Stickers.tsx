@@ -167,56 +167,60 @@ export function PhotoMemory({ className = "" }: Props) {
   );
 }
 
-// One cute anime-style girl (shoulders-up). Used by <TwoGirls/>.
-function Girl({
-  x,
-  hair,
-  top,
-  bow,
-}: {
-  x: number;
-  hair: string;
-  top: string;
-  bow?: boolean;
-}) {
-  const eye = "#3a2f2a";
-  const skin = "#f4cda9";
+// A cute Habesha girl (shoulders-up): brown skin, natural afro, gold hoops,
+// netela shawl with a tibeb stripe. `accent` colors the stripe + hair flower.
+function Girl({ x, accent = "#ef6f8e" }: { x: number; accent?: string }) {
+  const skin = "#a96b46";
+  const skinShade = "#8f5836";
+  const hair = "#241c18";
+  const eye = "#1f1712";
   return (
     <g transform={`translate(${x} 42)`}>
-      {/* shoulders */}
-      <path d="M-22 38 Q-22 14 0 14 Q22 14 22 38 Z" fill={top} />
-      <rect x="-4.5" y="6" width="9" height="10" rx="3" fill={skin} />
-      {/* hair back + face */}
-      <ellipse cx="0" cy="-2" rx="17" ry="18" fill={hair} />
-      <ellipse cx="0" cy="0" rx="13" ry="15" fill={skin} />
-      {/* side strands + bangs */}
-      <path d="M-13 22 Q-17 6 -13 -3 L-9 -2 Q-12 8 -9 20 Z" fill={hair} />
-      <path d="M13 22 Q17 6 13 -3 L9 -2 Q12 8 9 20 Z" fill={hair} />
-      <path d="M-13 -3 Q-11 -16 0 -16 Q11 -16 13 -3 Q6 -10 0 -9 Q-6 -10 -13 -3 Z" fill={hair} />
+      {/* netela (white shawl) shoulders + tibeb stripe */}
+      <path d="M-23 40 Q-23 15 0 15 Q23 15 23 40 Z" fill="#f5efe1" />
+      <path d="M-18 24 Q0 33 18 24" fill="none" stroke={accent} strokeWidth="3" strokeLinecap="round" />
+      <path d="M-18 28 Q0 36 18 28" fill="none" stroke="#e0b343" strokeWidth="1.6" strokeLinecap="round" />
+      {/* neck */}
+      <rect x="-4.5" y="7" width="9" height="11" rx="3" fill={skinShade} />
+      {/* afro */}
+      <g fill={hair}>
+        <circle cx="0" cy="-6" r="20" />
+        <circle cx="0" cy="-18" r="10" />
+        <circle cx="-12" cy="-14" r="9" />
+        <circle cx="12" cy="-14" r="9" />
+        <circle cx="-15" cy="-1" r="9" />
+        <circle cx="15" cy="-1" r="9" />
+        <circle cx="-10" cy="7" r="7" />
+        <circle cx="10" cy="7" r="7" />
+      </g>
+      {/* face */}
+      <ellipse cx="0" cy="2" rx="12.3" ry="14" fill={skin} />
+      {/* ears + gold hoops */}
+      <circle cx="-12" cy="4" r="2.4" fill={skin} />
+      <circle cx="12" cy="4" r="2.4" fill={skin} />
+      <circle cx="-12" cy="8.5" r="2" fill="none" stroke="#e7bb46" strokeWidth="1.5" />
+      <circle cx="12" cy="8.5" r="2" fill="none" stroke="#e7bb46" strokeWidth="1.5" />
       {/* eyes */}
-      <ellipse cx="-5" cy="2" rx="2.6" ry="3.4" fill="#fff" />
-      <circle cx="-5" cy="2.6" r="2" fill={eye} />
-      <circle cx="-4.2" cy="1.6" r="0.7" fill="#fff" />
-      <ellipse cx="5" cy="2" rx="2.6" ry="3.4" fill="#fff" />
-      <circle cx="5" cy="2.6" r="2" fill={eye} />
-      <circle cx="5.8" cy="1.6" r="0.7" fill="#fff" />
+      <ellipse cx="-5" cy="3" rx="2.7" ry="3.5" fill="#fff" />
+      <circle cx="-5" cy="3.7" r="2.1" fill={eye} />
+      <circle cx="-4.2" cy="2.7" r="0.7" fill="#fff" />
+      <ellipse cx="5" cy="3" rx="2.7" ry="3.5" fill="#fff" />
+      <circle cx="5" cy="3.7" r="2.1" fill={eye} />
+      <circle cx="5.8" cy="2.7" r="0.7" fill="#fff" />
       {/* brows */}
-      <path d="M-8 -3 q3 -1.6 6 0" stroke={hair} strokeWidth="0.9" fill="none" strokeLinecap="round" />
-      <path d="M2 -3 q3 -1.6 6 0" stroke={hair} strokeWidth="0.9" fill="none" strokeLinecap="round" />
+      <path d="M-8 -1 q3 -1.6 6 0" stroke={hair} strokeWidth="1" fill="none" strokeLinecap="round" />
+      <path d="M2 -1 q3 -1.6 6 0" stroke={hair} strokeWidth="1" fill="none" strokeLinecap="round" />
       {/* blush + smile */}
-      <ellipse cx="-8" cy="7" rx="2.6" ry="1.5" fill="#f2899b" opacity="0.6" />
-      <ellipse cx="8" cy="7" rx="2.6" ry="1.5" fill="#f2899b" opacity="0.6" />
-      <path d="M-2.5 9 q2.5 2.6 5 0" stroke="#bd5e70" strokeWidth="1" fill="none" strokeLinecap="round" />
-      {/* hair accessory */}
-      {bow ? (
-        <g transform="translate(-9 -12)">
-          <path d="M-5 0 L0 -2.6 L0 2.6 Z" fill="#ef6f8e" />
-          <path d="M5 0 L0 -2.6 L0 2.6 Z" fill="#ef6f8e" />
-          <circle r="1.5" fill="#d65676" />
-        </g>
-      ) : (
-        <circle cx="9" cy="-12" r="3" fill="#f5c64c" stroke="#fff" strokeWidth="1" />
-      )}
+      <ellipse cx="-7.5" cy="8.5" rx="2.6" ry="1.5" fill="#cf7a52" opacity="0.75" />
+      <ellipse cx="7.5" cy="8.5" rx="2.6" ry="1.5" fill="#cf7a52" opacity="0.75" />
+      <path d="M-3 10.5 q3 3 6 0" stroke="#5e3322" strokeWidth="1.2" fill="none" strokeLinecap="round" />
+      {/* hair flower */}
+      <g transform="translate(-12 -12)">
+        {[0, 72, 144, 216, 288].map((a) => (
+          <circle key={a} cx="0" cy="-2.4" r="1.9" fill={accent} transform={`rotate(${a})`} />
+        ))}
+        <circle r="1.6" fill="#f5c64c" />
+      </g>
     </g>
   );
 }
@@ -239,8 +243,8 @@ export function TwoGirls({ className = "" }: Props) {
       <rect width="100" height="80" fill="url(#tg-bg)" />
       <path d="M18 12 c-2 -2 -5 0 -5 2.4 c0 2.4 5 4.8 5 4.8 c0 0 5 -2.4 5 -4.8 c0 -2.4 -3 -4.4 -5 -2.4 z" fill="#fff" opacity="0.5" />
       <path d="M84 16 c-1.6 -1.6 -4 0 -4 1.9 c0 1.9 4 3.8 4 3.8 c0 0 4 -1.9 4 -3.8 c0 -1.9 -2.4 -3.5 -4 -1.9 z" fill="#fff" opacity="0.5" />
-      <Girl x={36} hair="#3f3a44" top="#ef6f8e" bow />
-      <Girl x={64} hair="#7b4a2c" top="#74cda2" />
+      <Girl x={36} accent="#ef6f8e" />
+      <Girl x={64} accent="#74cda2" />
     </svg>
   );
 }
@@ -264,7 +268,7 @@ export function CreatorPhoto({ className = "" }: Props) {
       <path d="M16 14 c-2 -2 -5 0 -5 2.4 c0 2.4 5 4.8 5 4.8 c0 0 5 -2.4 5 -4.8 c0 -2.4 -3 -4.4 -5 -2.4 z" fill="#fff" opacity="0.5" />
       <path d="M86 18 c-1.6 -1.6 -4 0 -4 1.9 c0 1.9 4 3.8 4 3.8 c0 0 4 -1.9 4 -3.8 c0 -1.9 -2.4 -3.5 -4 -1.9 z" fill="#fff" opacity="0.5" />
       <g transform="translate(50 40) scale(1.32) translate(-50 -40)">
-        <Girl x={50} hair="#3f3a44" top="#ef6f8e" bow />
+        <Girl x={50} accent="#ef6f8e" />
       </g>
     </svg>
   );
