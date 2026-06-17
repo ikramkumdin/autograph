@@ -21,8 +21,10 @@ the signed entries, in order. So: *page 1 = the owner; chapters = the friends.*
 
 **Locked decisions:**
 - **Ownership model:** One owner, many signers. Each person creates their own book.
-- **Intro page:** Owner writes their own About-me first page; it always renders
-  as the book's opening page, before any friend chapters.
+- **Intro page:** Owner writes their own About-me first page using a small fixed
+  set of **self-intro prompts** (name, age, about me, favorites, motto + photo —
+  see default-questions.md). First-person, so the Amharic is gender-neutral. It
+  always renders as the book's opening page, before any friend chapters.
 - **Signer auth:** No account needed — friends sign via a shared link. Owner
   moderates/approves entries. (Signers may *optionally* claim an entry later.)
 - **Per-friend invites:** Besides one common book, the owner can create a named

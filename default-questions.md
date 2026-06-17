@@ -52,3 +52,29 @@ questions cover that ground — re-add if you want them back.
   { "type": "text",      "required": false, "prompt": { "en": "Your signature / a little doodle",                          "am": "ፊርማህ/ፊርማሽ ወይም ትንሽ ሥዕል" } }
 ]
 ```
+
+---
+
+# Owner Intro Prompts (the book's first page)
+
+The creator's **About-me** page (page 1). These are *self*-intro prompts (first
+person), so the Amharic is **gender-neutral** — no masculine/feminine split. Plus
+a profile photo (handled as media on the intro entry).
+
+| # | type | English | አማርኛ | required |
+|---|---|---|---|---|
+| 1 | text | My name | ስሜ | ✅ |
+| 2 | text | Age | ዕድሜ | — |
+| 3 | long_text | A little about me | ስለ እኔ በጥቂቱ | — |
+| 4 | long_text | My favorite things (music, food, places…) | የምወዳቸው ነገሮች (ሙዚቃ፣ ምግብ፣ ስፍራ…) | — |
+| 5 | text | My motto | መሪ ቃሌ | — |
+
+```json
+[
+  { "type": "text",      "required": true,  "prompt": { "en": "My name",                                  "am": "ስሜ" } },
+  { "type": "text",      "required": false, "prompt": { "en": "Age",                                      "am": "ዕድሜ" } },
+  { "type": "long_text", "required": false, "prompt": { "en": "A little about me",                         "am": "ስለ እኔ በጥቂቱ" } },
+  { "type": "long_text", "required": false, "prompt": { "en": "My favorite things (music, food, places…)", "am": "የምወዳቸው ነገሮች (ሙዚቃ፣ ምግብ፣ ስፍራ…)" } },
+  { "type": "text",      "required": false, "prompt": { "en": "My motto",                                  "am": "መሪ ቃሌ" } }
+]
+```
