@@ -3,7 +3,16 @@
     "appName": "አutograph",
     "language": "Language",
     "english": "English",
-    "amharic": "አማርኛ"
+    "amharic": "አማርኛ",
+    "save": "Save",
+    "saved": "Saved",
+    "saving": "Saving…",
+    "cancel": "Cancel",
+    "back": "Back",
+    "copy": "Copy",
+    "copied": "Copied!",
+    "logout": "Log out",
+    "loading": "Loading…"
   },
   "Landing": {
     "salutation": "Dear friend,",
@@ -21,5 +30,65 @@
     "step2": "Share a link or QR code with your friends",
     "step3": "They sign a page — no account needed",
     "step4": "Approve the pages and keep your memories"
+  },
+  "Auth": {
+    "title": "Sign in",
+    "subtitle": "We'll email you a magic link — no password to remember.",
+    "emailLabel": "Email",
+    "emailPlaceholder": "you@email.com",
+    "send": "Send magic link",
+    "sending": "Sending…",
+    "sentTitle": "Check your inbox!",
+    "sentBody": "We sent a magic link to {email}. Open it on this device to sign in.",
+    "error": "Hmm, that didn't work. Please try again.",
+    "invalidEmail": "Please enter a valid email."
+  },
+  "Dashboard": {
+    "title": "My books",
+    "subtitle": "Your keepsakes — create one and share it with friends.",
+    "newBook": "New book",
+    "empty": "No books yet. Create your first keepsake!",
+    "pagesCount": "{count, plural, =0 {no pages yet} =1 {1 page} other {# pages}}",
+    "statusDraft": "Draft",
+    "statusOpen": "Open",
+    "statusClosed": "Closed",
+    "open": "Open"
+  },
+  "NewBook": {
+    "title": "Create a book",
+    "nameLabel": "Book title",
+    "namePlaceholder": "Maya's Autograph Book",
+    "langLabel": "Default language",
+    "create": "Create book",
+    "creating": "Creating…"
+  },
+  "Editor": {
+    "backToBooks": "All books",
+    "titleLabel": "Book title",
+    "sectionShare": "Share",
+    "sectionStatus": "Status",
+    "sectionIntro": "Your intro page",
+    "sectionQuestions": "Friend questions",
+    "sectionInvites": "Personalized invites",
+    "shareHint": "Anyone with this link can sign your book.",
+    "shareLink": "Share link",
+    "qrAlt": "QR code for your book",
+    "statusHint": "Open lets friends sign. Closed stops new pages.",
+    "introHint": "Page 1 — tell your friends about yourself.",
+    "introEdit": "Edit intro page",
+    "questionsHint": "These are the prompts each friend answers.",
+    "invitesHint": "Make a personal link for one friend, with extra questions.",
+    "newInvite": "New invite",
+    "inviteLabelPlaceholder": "For Sara",
+    "addInvite": "Add invite",
+    "revoke": "Revoke",
+    "revoked": "Revoked",
+    "noInvites": "No personalized invites yet.",
+    "copyLink": "Copy link",
+    "introTitle": "Your intro page",
+    "photoLabel": "Your photo",
+    "uploadPhoto": "Upload photo",
+    "saveIntro": "Save intro",
+    "required": "required"
   }
 }

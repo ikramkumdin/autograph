@@ -3,7 +3,16 @@
     "appName": "አutograph",
     "language": "ቋንቋ",
     "english": "English",
-    "amharic": "አማርኛ"
+    "amharic": "አማርኛ",
+    "save": "አስቀምጥ",
+    "saved": "ተቀምጧል",
+    "saving": "በማስቀመጥ ላይ…",
+    "cancel": "ይቅር",
+    "back": "ተመለስ",
+    "copy": "ቅዳ",
+    "copied": "ተቀድቷል!",
+    "logout": "ውጣ",
+    "loading": "በመጫን ላይ…"
   },
   "Landing": {
     "salutation": "ውድ ጓደኛዬ፣",
@@ -21,5 +30,65 @@
     "step2": "ለጓደኞችዎ አገናኝ ወይም QR ኮድ ያጋሩ",
     "step3": "ገጽ ይፈርማሉ — መለያ አያስፈልግም",
     "step4": "ገጾቹን ያጽድቁ፣ ትዝታዎችዎን ያስቀምጡ"
+  },
+  "Auth": {
+    "title": "ግባ",
+    "subtitle": "የይለፍ ቃል አያስፈልግም — አስማታዊ አገናኝ በኢሜል እንልክልዎታለን።",
+    "emailLabel": "ኢሜል",
+    "emailPlaceholder": "you@email.com",
+    "send": "አስማታዊ አገናኝ ላክ",
+    "sending": "በመላክ ላይ…",
+    "sentTitle": "ኢሜልዎን ይመልከቱ!",
+    "sentBody": "አስማታዊ አገናኝ ወደ {email} ልከናል። ለመግባት በዚህ መሣሪያ ላይ ይክፈቱት።",
+    "error": "አልተሳካም። እባክዎ እንደገና ይሞክሩ።",
+    "invalidEmail": "እባክዎ ትክክለኛ ኢሜል ያስገቡ።"
+  },
+  "Dashboard": {
+    "title": "የእኔ መጽሐፍት",
+    "subtitle": "የመታሰቢያ መጽሐፍዎ — ይፍጠሩና ለጓደኞችዎ ያጋሩ።",
+    "newBook": "አዲስ መጽሐፍ",
+    "empty": "እስካሁን መጽሐፍ የለም። የመጀመሪያ መታሰቢያዎን ይፍጠሩ!",
+    "pagesCount": "{count, plural, =0 {ገጽ የለም} =1 {1 ገጽ} other {# ገጽ}}",
+    "statusDraft": "ረቂቅ",
+    "statusOpen": "ክፍት",
+    "statusClosed": "ዝግ",
+    "open": "ክፈት"
+  },
+  "NewBook": {
+    "title": "መጽሐፍ ይፍጠሩ",
+    "nameLabel": "የመጽሐፍ ርዕስ",
+    "namePlaceholder": "የማያ ኦቶግራፍ መጽሐፍ",
+    "langLabel": "ነባሪ ቋንቋ",
+    "create": "መጽሐፍ ፍጠር",
+    "creating": "በመፍጠር ላይ…"
+  },
+  "Editor": {
+    "backToBooks": "ሁሉም መጽሐፍት",
+    "titleLabel": "የመጽሐፍ ርዕስ",
+    "sectionShare": "አጋራ",
+    "sectionStatus": "ሁኔታ",
+    "sectionIntro": "የእርስዎ መግቢያ ገጽ",
+    "sectionQuestions": "የጓደኛ ጥያቄዎች",
+    "sectionInvites": "የግል ግብዣዎች",
+    "shareHint": "ይህ አገናኝ ያለው ሁሉ መጽሐፍዎን መፈረም ይችላል።",
+    "shareLink": "የማጋሪያ አገናኝ",
+    "qrAlt": "የመጽሐፍዎ QR ኮድ",
+    "statusHint": "ክፍት ጓደኞች እንዲፈርሙ ይፈቅዳል። ዝግ አዲስ ገጽ ያቆማል።",
+    "introHint": "ገጽ 1 — ስለ ራስዎ ለጓደኞችዎ ይንገሩ።",
+    "introEdit": "መግቢያ ገጽ አርትዕ",
+    "questionsHint": "እነዚህ እያንዳንዱ ጓደኛ የሚመልሳቸው ጥያቄዎች ናቸው።",
+    "invitesHint": "ለአንድ ጓደኛ ተጨማሪ ጥያቄ ያለው የግል አገናኝ ይፍጠሩ።",
+    "newInvite": "አዲስ ግብዣ",
+    "inviteLabelPlaceholder": "ለሳራ",
+    "addInvite": "ግብዣ ጨምር",
+    "revoke": "ሰርዝ",
+    "revoked": "ተሰርዟል",
+    "noInvites": "እስካሁን የግል ግብዣ የለም።",
+    "copyLink": "አገናኝ ቅዳ",
+    "introTitle": "የእርስዎ መግቢያ ገጽ",
+    "photoLabel": "የእርስዎ ፎቶ",
+    "uploadPhoto": "ፎቶ ስቀል",
+    "saveIntro": "መግቢያ አስቀምጥ",
+    "required": "ያስፈልጋል"
   }
 }
