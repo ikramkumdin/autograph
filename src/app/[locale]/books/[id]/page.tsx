@@ -45,20 +45,50 @@ export default async function BookEditor({
 
   if (!book || book.owner_id !== user.id) notFound();
 
-  const [{ data: questions }, { data: invites }] = await Promise.all([
-    supabase
-      .from("questions")
-      .select("id, prompt, required")
-      .eq("book_id", id)
-      .eq("is_intro", false)
-      .order("position"),
-    supabase
-      .from("invites")
-      .select("id, label, token, status")
-      .eq("book_id", id)
-      .eq("status", "active")
-      .order("created_at"),
-  ]);
+  const [{ data: questions }, { data: invites }, { data: introEntry }, { data: introQs }] =
+    await Promise.all([
+      supabase
+        .from("questions")
+        .select("id, prompt, required")
+        .eq("book_id", id)
+        .eq("is_intro", false)
+        .order("position"),
+      supabase
+        .from("invites")
+        .select("id, label, token, status")
+        .eq("book_id", id)
+        .eq("status", "active")
+        .order("created_at"),
+      supabase
+        .from("entries")
+        .select("id, signer_name, answers(question_id, value), media(kind, storage_path)")
+        .eq("book_id", id)
+        .eq("is_intro", true)
+        .maybeSingle(),
+      supabase
+        .from("questions")
+        .select("id, prompt")
+        .eq("book_id", id)
+        .eq("is_intro", true)
+        .order("position"),
+    ]);
+
+  const introAnswers = new Map<string, string>(
+    (introEntry?.answers ?? []).map((a: { question_id: string; value: string }) => [
+      a.question_id,
+      typeof a.value === "string" ? a.value : "",
+    ]),
+  );
+  const introPhoto = (introEntry?.media ?? []).find(
+    (m: { kind: string }) => m.kind === "photo",
+  )?.storage_path as string | undefined;
+  const introFilled = (introQs ?? [])
+    .map((q: { id: string; prompt: Loc }) => ({
+      prompt: q.prompt,
+      answer: introAnswers.get(q.id) ?? "",
+    }))
+    .filter((r) => r.answer.length > 0);
+  const hasIntro = Boolean(introEntry && (introFilled.length > 0 || introPhoto));
 
   const t = await getTranslations("Editor");
   const c = await getTranslations("Common");
@@ -161,13 +191,48 @@ export default async function BookEditor({
           <h2 className="font-hand text-2xl font-bold text-ink">
             {t("sectionIntro")}
           </h2>
-          <p className="mb-2 text-sm text-ink-soft">{t("introHint")}</p>
-          <Link
-            href={`/books/${book.id}/intro`}
-            className="card-lift inline-flex rounded-full border border-black/15 bg-paper-2 px-4 py-2 text-sm font-medium text-ink hover:bg-ink hover:text-paper-2"
-          >
-            {t("introEdit")} →
-          </Link>
+          <p className="mb-3 text-sm text-ink-soft">{t("introHint")}</p>
+
+          {hasIntro ? (
+            <div className="rounded-2xl border border-black/10 bg-paper-2 p-5 card-lift">
+              <div className="flex items-center gap-3">
+                {introPhoto && (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={introPhoto}
+                    alt=""
+                    className="h-14 w-14 rounded-full border-2 border-white object-cover"
+                  />
+                )}
+                <span className="font-hand text-2xl font-bold text-ink">
+                  {introEntry!.signer_name}
+                </span>
+                <Link
+                  href={`/books/${book.id}/intro`}
+                  className="ml-auto rounded-full border border-black/15 px-4 py-1.5 text-sm font-medium text-ink-soft hover:text-ink"
+                >
+                  {t("introEdit")}
+                </Link>
+              </div>
+              {introFilled.length > 0 && (
+                <dl className="mt-3 space-y-2">
+                  {introFilled.map((r, i) => (
+                    <div key={i}>
+                      <dt className="text-xs text-ink-soft">{text(r.prompt)}</dt>
+                      <dd className="text-ink">{r.answer}</dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
+            </div>
+          ) : (
+            <Link
+              href={`/books/${book.id}/intro`}
+              className="card-lift inline-flex rounded-full border border-black/15 bg-paper-2 px-4 py-2 text-sm font-medium text-ink hover:bg-ink hover:text-paper-2"
+            >
+              {t("introEdit")} →
+            </Link>
+          )}
         </section>
 
         {/* Friend questions */}
