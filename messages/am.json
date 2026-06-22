@@ -89,6 +89,12 @@
     "photoLabel": "የእርስዎ ፎቶ",
     "uploadPhoto": "ፎቶ ስቀል",
     "saveIntro": "መግቢያ አስቀምጥ",
-    "required": "ያስፈልጋል"
+    "required": "ያስፈልጋል",
+    "setupTitle": "መጽሐፍዎን ያዘጋጁ",
+    "ready": "መጽሐፍዎ ለማጋራት ዝግጁ ነው!",
+    "tabIntro": "መግቢያ",
+    "tabQuestions": "ጥያቄዎች",
+    "tabInvites": "ግብዣ",
+    "tabShare": "አጋራ"
   }
 }

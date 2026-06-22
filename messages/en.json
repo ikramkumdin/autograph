@@ -89,6 +89,12 @@
     "photoLabel": "Your photo",
     "uploadPhoto": "Upload photo",
     "saveIntro": "Save intro",
-    "required": "required"
+    "required": "required",
+    "setupTitle": "Set up your book",
+    "ready": "Your book is ready to share!",
+    "tabIntro": "Intro",
+    "tabQuestions": "Questions",
+    "tabInvites": "Invites",
+    "tabShare": "Share"
   }
 }
