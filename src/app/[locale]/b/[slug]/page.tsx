@@ -1,0 +1,57 @@
+import { notFound } from "next/navigation";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import SignForm, { type SignQuestion } from "@/components/SignForm";
+import SignShell from "@/components/SignShell";
+import { createClient } from "@/lib/supabase/server";
+import { buildSignQuestions } from "@/lib/signQuestions";
+
+export default async function SignBySlug({
+  params,
+}: {
+  params: Promise<{ locale: string; slug: string }>;
+}) {
+  const { locale, slug } = await params;
+  setRequestLocale(locale);
+
+  const supabase = await createClient();
+  const { data: book } = await supabase
+    .from("books")
+    .select("id, title, status")
+    .eq("share_slug", slug)
+    .maybeSingle();
+  if (!book) notFound();
+
+  const t = await getTranslations("Sign");
+  const open = book.status === "open";
+
+  let questions: SignQuestion[] = [];
+  if (open) {
+    const { data } = await supabase
+      .from("questions")
+      .select("id, prompt, type, required, options")
+      .eq("book_id", book.id)
+      .eq("is_intro", false)
+      .order("position");
+    questions = buildSignQuestions(data, locale);
+  }
+
+  return (
+    <SignShell title={book.title} subtitle={t("greeting")}>
+      {open ? (
+        <SignForm
+          bookId={book.id}
+          inviteId={null}
+          locale={locale}
+          questions={questions}
+        />
+      ) : (
+        <div className="rounded-2xl border border-black/10 bg-paper-2 p-8 text-center card-lift">
+          <p className="font-hand text-3xl font-bold text-ink">
+            {t("notOpenTitle")}
+          </p>
+          <p className="mt-2 text-ink-soft">{t("notOpenBody")}</p>
+        </div>
+      )}
+    </SignShell>
+  );
+}

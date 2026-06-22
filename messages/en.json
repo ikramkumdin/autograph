@@ -107,5 +107,22 @@
     "qRequired": "Required",
     "qAdd": "Add question",
     "qDelete": "Delete"
+  },
+  "Sign": {
+    "heading": "Sign this book",
+    "greeting": "Leave a page they'll keep forever — no account needed.",
+    "inviteFor": "A page for {label}",
+    "nameLabel": "Your name",
+    "namePlaceholder": "Your name",
+    "submit": "Add my page",
+    "submitting": "Sending…",
+    "sentTitle": "Thank you!",
+    "sentBody": "Your page has been added and is waiting for the owner to approve it.",
+    "notOpenTitle": "Not open yet",
+    "notOpenBody": "This book isn't open for signing right now. Check back soon!",
+    "required": "required",
+    "chooseOne": "Choose one",
+    "errName": "Please enter your name.",
+    "errSubmit": "Couldn't add your page — the book may be closed."
   }
 }

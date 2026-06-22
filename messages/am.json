@@ -107,5 +107,22 @@
     "qRequired": "ያስፈልጋል",
     "qAdd": "ጥያቄ ጨምር",
     "qDelete": "ሰርዝ"
+  },
+  "Sign": {
+    "heading": "መጽሐፉን ይፈርሙ",
+    "greeting": "ለዘላለም የሚያስቀምጡት ገጽ ይተዉ — መለያ አያስፈልግም።",
+    "inviteFor": "ለ{label} የተዘጋጀ ገጽ",
+    "nameLabel": "ስምዎ",
+    "namePlaceholder": "ስምዎ",
+    "submit": "ገጼን ጨምር",
+    "submitting": "በመላክ ላይ…",
+    "sentTitle": "አመሰግናለሁ!",
+    "sentBody": "ገጽዎ ታክሏል፤ ባለቤቱ እስኪያጸድቀው እየጠበቀ ነው።",
+    "notOpenTitle": "ገና አልተከፈተም",
+    "notOpenBody": "ይህ መጽሐፍ አሁን ለመፈረም ክፍት አይደለም። በቅርቡ ይመለሱ!",
+    "required": "ያስፈልጋል",
+    "chooseOne": "አንዱን ይምረጡ",
+    "errName": "እባክዎ ስምዎን ያስገቡ።",
+    "errSubmit": "ገጽዎን ማከል አልተቻለም — መጽሐፉ ተዘግቶ ሊሆን ይችላል።"
   }
 }
