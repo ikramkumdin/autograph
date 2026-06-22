@@ -73,6 +73,107 @@ export async function createInvite(
   revalidatePath(`/${locale}/books/${bookId}`);
 }
 
+export async function saveIntro(
+  locale: string,
+  bookId: string,
+  formData: FormData,
+) {
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) redirect({ href: "/login", locale });
+
+  // Display name for the intro entry's signer_name.
+  const { data: profile } = await supabase
+    .from("profiles")
+    .select("display_name")
+    .eq("id", user!.id)
+    .single();
+  const signerName =
+    String(formData.get("name") ?? "").trim() ||
+    profile?.display_name ||
+    "Me";
+
+  // Find or create the single intro entry for this book.
+  const { data: existing } = await supabase
+    .from("entries")
+    .select("id")
+    .eq("book_id", bookId)
+    .eq("is_intro", true)
+    .maybeSingle();
+
+  let entryId = existing?.id as string | undefined;
+  if (!entryId) {
+    const { data: created, error } = await supabase
+      .from("entries")
+      .insert({
+        book_id: bookId,
+        is_intro: true,
+        status: "approved",
+        signer_name: signerName,
+        locale,
+      })
+      .select("id")
+      .single();
+    if (error || !created) throw new Error(error?.message ?? "intro insert");
+    entryId = created.id;
+  } else {
+    await supabase
+      .from("entries")
+      .update({ signer_name: signerName })
+      .eq("id", entryId);
+  }
+
+  // Replace the answers to the intro questions.
+  const { data: introQs } = await supabase
+    .from("questions")
+    .select("id")
+    .eq("book_id", bookId)
+    .eq("is_intro", true);
+  const qIds = (introQs ?? []).map((q) => q.id as string);
+
+  if (qIds.length) {
+    await supabase.from("answers").delete().eq("entry_id", entryId).in(
+      "question_id",
+      qIds,
+    );
+    const rows = qIds
+      .map((qid) => ({
+        entry_id: entryId!,
+        question_id: qid,
+        value: String(formData.get(`q_${qid}`) ?? "").trim(),
+      }))
+      .filter((r) => r.value.length > 0);
+    if (rows.length) await supabase.from("answers").insert(rows);
+  }
+
+  // Optional photo upload.
+  const photo = formData.get("photo");
+  if (photo instanceof File && photo.size > 0) {
+    const ext = (photo.type.split("/")[1] ?? "jpg").replace("jpeg", "jpg");
+    const path = `${bookId}/intro-${entryId}.${ext}`;
+    const { error: upErr } = await supabase.storage
+      .from("media")
+      .upload(path, photo, { upsert: true, contentType: photo.type });
+    if (!upErr) {
+      const { data: pub } = supabase.storage.from("media").getPublicUrl(path);
+      await supabase.from("media").delete().eq("entry_id", entryId).eq(
+        "kind",
+        "photo",
+      );
+      await supabase.from("media").insert({
+        entry_id: entryId,
+        kind: "photo",
+        storage_path: pub.publicUrl,
+      });
+    }
+  }
+
+  revalidatePath(`/${locale}/books/${bookId}/intro`);
+  redirect({ href: `/books/${bookId}`, locale });
+}
+
 export async function revokeInvite(
   locale: string,
   bookId: string,
