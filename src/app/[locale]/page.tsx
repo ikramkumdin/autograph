@@ -93,7 +93,11 @@ export default function Home({
                     {t("sampleTitle")}
                   </span>
                 </div>
-                <p className="mt-3 font-hand text-2xl leading-snug text-ink">
+                <p
+                  className={`mt-3 font-hand leading-snug text-ink ${
+                    locale === "am" ? "text-lg" : "text-2xl"
+                  }`}
+                >
                   {t("sampleNote")}
                 </p>
                 <div className="lace mt-auto w-full pt-4" />
