@@ -95,6 +95,17 @@
     "tabIntro": "መግቢያ",
     "tabQuestions": "ጥያቄዎች",
     "tabInvites": "ግብዣ",
-    "tabShare": "አጋራ"
+    "tabShare": "አጋራ",
+    "qNew": "ጥያቄ ጨምር",
+    "qPrompt": "ጥያቄ",
+    "qType": "የመልስ ዓይነት",
+    "qTypeText": "አጭር መልስ",
+    "qTypeLong": "አንቀጽ",
+    "qTypeDate": "ቀን",
+    "qTypeChoice": "ምርጫ",
+    "qOptions": "አማራጮች (በየመስመሩ አንድ)",
+    "qRequired": "ያስፈልጋል",
+    "qAdd": "ጥያቄ ጨምር",
+    "qDelete": "ሰርዝ"
   }
 }

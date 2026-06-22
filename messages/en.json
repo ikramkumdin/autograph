@@ -95,6 +95,17 @@
     "tabIntro": "Intro",
     "tabQuestions": "Questions",
     "tabInvites": "Invites",
-    "tabShare": "Share"
+    "tabShare": "Share",
+    "qNew": "Add a question",
+    "qPrompt": "Question",
+    "qType": "Answer type",
+    "qTypeText": "Short answer",
+    "qTypeLong": "Paragraph",
+    "qTypeDate": "Date",
+    "qTypeChoice": "Multiple choice",
+    "qOptions": "Options (one per line)",
+    "qRequired": "Required",
+    "qAdd": "Add question",
+    "qDelete": "Delete"
   }
 }

@@ -51,7 +51,7 @@ export default function EditorTabs({
                 className="flex flex-1 flex-col items-center gap-1.5 px-2"
               >
                 <span
-                  className={`flex h-12 w-12 items-center justify-center rounded-full border-2 transition-transform ${
+                  className={`flex aspect-square h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 transition-transform ${
                     isActive ? "scale-110" : ""
                   } ${
                     tb.done

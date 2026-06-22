@@ -73,6 +73,70 @@ export async function createInvite(
   revalidatePath(`/${locale}/books/${bookId}`);
 }
 
+const QUESTION_TYPES = ["text", "long_text", "date", "choice"] as const;
+
+export async function addQuestion(
+  locale: string,
+  bookId: string,
+  defaultLocale: string,
+  formData: FormData,
+) {
+  const supabase = await createClient();
+  const prompt = String(formData.get("prompt") ?? "").trim();
+  if (!prompt) return;
+
+  const rawType = String(formData.get("type") ?? "text");
+  const type = (QUESTION_TYPES as readonly string[]).includes(rawType)
+    ? rawType
+    : "text";
+  const required = formData.get("required") === "on";
+
+  const key = defaultLocale === "am" ? "am" : "en";
+  const promptJson: Record<string, string> = { [key]: prompt };
+
+  let options: { [k: string]: string }[] | null = null;
+  if (type === "choice") {
+    options = String(formData.get("options") ?? "")
+      .split("\n")
+      .map((o) => o.trim())
+      .filter(Boolean)
+      .map((o) => ({ [key]: o }));
+    if (options.length === 0) options = null;
+  }
+
+  // Append after the last friend question.
+  const { count } = await supabase
+    .from("questions")
+    .select("*", { count: "exact", head: true })
+    .eq("book_id", bookId)
+    .eq("is_intro", false);
+
+  await supabase.from("questions").insert({
+    book_id: bookId,
+    prompt: promptJson,
+    type,
+    required,
+    options,
+    is_intro: false,
+    position: count ?? 0,
+  });
+  revalidatePath(`/${locale}/books/${bookId}`);
+}
+
+export async function deleteQuestion(
+  locale: string,
+  bookId: string,
+  questionId: string,
+) {
+  const supabase = await createClient();
+  await supabase
+    .from("questions")
+    .delete()
+    .eq("id", questionId)
+    .eq("book_id", bookId);
+  revalidatePath(`/${locale}/books/${bookId}`);
+}
+
 export async function saveIntro(
   locale: string,
   bookId: string,
