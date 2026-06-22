@@ -9,43 +9,118 @@ type Tab = { id: string; label: string; done: boolean };
 const VEHICLE_KEYS: VehicleKey[] = ["train", "bus", "car", "plane"];
 const STORAGE_KEY = "autograph:vehicle";
 
+// A little fluffy cloud (a few overlapping blobs).
+function Cloud({ className = "" }: { className?: string }) {
+  return (
+    <span className={`absolute ${className}`} aria-hidden>
+      <span className="absolute bottom-0 left-0 h-2.5 w-2.5 rounded-full bg-white/85" />
+      <span className="absolute bottom-0 left-2 h-3.5 w-3.5 rounded-full bg-white/90" />
+      <span className="absolute bottom-0 left-5 h-2.5 w-2.5 rounded-full bg-white/85" />
+      <span className="absolute bottom-0 left-1 h-2 w-6 rounded-full bg-white/85" />
+    </span>
+  );
+}
+
 // Route styling per vehicle: rails, road, racetrack, or sky path.
 function Route({ vehicle }: { vehicle: VehicleKey }) {
   if (vehicle === "train") {
     return (
-      <div className="relative h-3">
+      <div className="relative h-4">
+        {/* wooden ties */}
         <div
-          className="absolute inset-x-0 top-1/2 h-2 -translate-y-1/2"
+          className="absolute inset-x-0 top-1/2 h-4 -translate-y-1/2"
           style={{
             background:
-              "repeating-linear-gradient(90deg,#9b7b4a 0 3px,transparent 3px 13px)",
+              "repeating-linear-gradient(90deg,#9b7b4a 0 3px,transparent 3px 14px)",
           }}
         />
-        <div className="absolute inset-x-0 top-1/2 h-[3px] -translate-y-1/2 rounded bg-[#777]" />
+        {/* two steel rails */}
+        <div className="absolute inset-x-0 top-[3px] h-[2px] rounded bg-[#8a8a8a]" />
+        <div className="absolute inset-x-0 bottom-[3px] h-[2px] rounded bg-[#8a8a8a]" />
       </div>
     );
   }
   if (vehicle === "plane") {
     return (
-      <div className="relative h-3">
-        <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 border-t-2 border-dashed border-sky" />
-        <div className="absolute left-[22%] top-0 h-2.5 w-6 rounded-full bg-white/85" />
-        <div className="absolute left-[64%] top-1 h-2 w-5 rounded-full bg-white/70" />
+      <div className="relative h-4">
+        <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 border-t-2 border-dotted border-sky" />
+        <Cloud className="left-[16%] top-[-6px]" />
+        <Cloud className="left-[46%] top-[2px] scale-75" />
+        <Cloud className="left-[78%] top-[-4px] scale-90" />
       </div>
     );
   }
-  // bus + car share a road, car gets darker asphalt + white dashes
-  const asphalt = vehicle === "car" ? "bg-[#3a3d42]" : "bg-[#5b5f66]";
-  const dash = vehicle === "car" ? "border-white/80" : "border-[#f5c64c]";
+  if (vehicle === "car") {
+    return (
+      <div className="relative h-5">
+        {/* red/white kerbs */}
+        <div
+          className="absolute inset-x-0 top-0 h-1"
+          style={{
+            background:
+              "repeating-linear-gradient(90deg,#ef5d5d 0 7px,#fff 7px 14px)",
+          }}
+        />
+        <div
+          className="absolute inset-x-0 bottom-0 h-1"
+          style={{
+            background:
+              "repeating-linear-gradient(90deg,#ef5d5d 0 7px,#fff 7px 14px)",
+          }}
+        />
+        {/* asphalt + center dashes */}
+        <div className="absolute inset-x-0 top-1/2 h-2.5 -translate-y-1/2 bg-[#3a3d42]" />
+        <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 border-t-2 border-dashed border-white/85" />
+      </div>
+    );
+  }
+  // bus: plain road with yellow center dashes + grey curbs
   return (
-    <div className="relative h-3">
-      <div
-        className={`absolute inset-x-0 top-1/2 h-2.5 -translate-y-1/2 rounded-full ${asphalt}`}
-      />
-      <div
-        className={`absolute inset-x-0 top-1/2 -translate-y-1/2 border-t-2 border-dashed ${dash}`}
-      />
+    <div className="relative h-4">
+      <div className="absolute inset-x-0 top-1/2 h-3 -translate-y-1/2 rounded-full bg-[#5b5f66]" />
+      <div className="absolute inset-x-0 top-[2px] h-[2px] bg-black/15" />
+      <div className="absolute inset-x-0 bottom-[2px] h-[2px] bg-black/15" />
+      <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 border-t-2 border-dashed border-sun" />
     </div>
+  );
+}
+
+// Trailing exhaust behind the moving vehicle, themed per ride.
+function Trail({ vehicle }: { vehicle: VehicleKey }) {
+  const dot =
+    vehicle === "plane"
+      ? "bg-white/80"
+      : vehicle === "train"
+        ? "bg-[#cdbba6]"
+        : "bg-black/15";
+  return (
+    <span className="mb-1.5 flex items-end gap-0.5">
+      <span className={`h-1 w-1 rounded-full ${dot} opacity-50`} />
+      <span className={`h-1.5 w-1.5 rounded-full ${dot} opacity-70`} />
+      <span className={`h-2 w-2 rounded-full ${dot}`} />
+    </span>
+  );
+}
+
+// Checkered finish flag at the destination.
+function FinishFlag({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 28" className={className} aria-hidden>
+      <line x1="3" y1="2" x2="3" y2="27" stroke="#3f3a44" strokeWidth="2" strokeLinecap="round" />
+      <g>
+        <rect x="4" y="2" width="16" height="12" fill="#fff" />
+        <g fill="#2c2a26">
+          <rect x="4" y="2" width="4" height="3" />
+          <rect x="12" y="2" width="4" height="3" />
+          <rect x="8" y="5" width="4" height="3" />
+          <rect x="16" y="5" width="4" height="3" />
+          <rect x="4" y="8" width="4" height="3" />
+          <rect x="12" y="8" width="4" height="3" />
+          <rect x="8" y="11" width="4" height="3" />
+          <rect x="16" y="11" width="4" height="3" />
+        </g>
+      </g>
+    </svg>
   );
 }
 
@@ -122,15 +197,21 @@ export default function EditorTabs({
 
       {/* the route */}
       <div className="relative mb-6 mt-9">
-        {/* moving vehicle */}
+        {/* finish flag at the destination */}
+        <div className="pointer-events-none absolute right-0 top-1 z-10 -translate-y-full">
+          <FinishFlag className="h-7 w-6" />
+        </div>
+
+        {/* moving vehicle + trail */}
         <div
-          className="absolute -top-7 z-10 transition-all duration-700 ease-out"
+          className="absolute -top-7 z-10 flex items-end transition-all duration-700 ease-out"
           style={{ left: `${vehicleLeft}%`, transform: "translateX(-50%)" }}
         >
+          <Trail vehicle={vehicle} />
           <Vehicle className="h-9 w-auto drop-shadow-[0_3px_3px_rgba(0,0,0,0.2)]" />
         </div>
 
-        {/* route line behind the stations */}
+        {/* route behind the stations */}
         <div className="pointer-events-none absolute inset-x-0 top-6 z-0">
           <Route vehicle={vehicle} />
         </div>
