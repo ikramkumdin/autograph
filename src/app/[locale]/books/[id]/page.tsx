@@ -6,11 +6,11 @@ import AppHeader from "@/components/AppHeader";
 import CopyButton from "@/components/CopyButton";
 import EditorTabs from "@/components/EditorTabs";
 import QuestionBuilder from "@/components/QuestionBuilder";
+import QuestionList from "@/components/QuestionList";
 import { requireUser } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import {
   createInvite,
-  deleteQuestion,
   revokeInvite,
   setBookStatus,
   updateBookTitle,
@@ -156,42 +156,29 @@ export default async function BookEditor({
     choice: t("qTypeChoice"),
   };
 
+  const questionItems = (questions ?? []).map((q: Question) => ({
+    id: q.id,
+    label: text(q.prompt),
+    typeLabel: typeLabel[q.type],
+    required: q.required,
+  }));
+
   const questionsPanel = (
     <section>
       <p className="mb-3 text-sm text-ink-soft">{t("questionsHint")}</p>
-      <ol className="space-y-2">
-        {(questions ?? []).map((q: Question, i) => (
-          <li
-            key={q.id}
-            className="flex items-center gap-3 rounded-lg border border-black/10 bg-paper-2 px-4 py-2.5"
-          >
-            <span className="font-hand text-xl text-ink-soft">{i + 1}.</span>
-            <span className="text-ink">{text(q.prompt)}</span>
-            <span className="ml-auto rounded-full bg-ink/5 px-2 py-0.5 text-xs text-ink-soft">
-              {typeLabel[q.type]}
-            </span>
-            {q.required && (
-              <span className="rounded-full bg-rose/20 px-2 py-0.5 text-xs text-ink-soft">
-                {t("required")}
-              </span>
-            )}
-            <form action={deleteQuestion.bind(null, locale, book.id, q.id)}>
-              <button
-                aria-label={t("qDelete")}
-                title={t("qDelete")}
-                className="rounded-full border border-black/15 px-2 py-0.5 text-sm text-ink-soft hover:text-rose"
-              >
-                ✕
-              </button>
-            </form>
-          </li>
-        ))}
-      </ol>
       <QuestionBuilder
         locale={locale}
         bookId={book.id}
         defaultLocale={book.default_locale}
       />
+      <div className="mt-4">
+        <QuestionList
+          key={questionItems.map((q) => q.id).join("|")}
+          locale={locale}
+          bookId={book.id}
+          items={questionItems}
+        />
+      </div>
     </section>
   );
 

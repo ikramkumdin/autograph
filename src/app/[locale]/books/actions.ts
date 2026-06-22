@@ -123,6 +123,24 @@ export async function addQuestion(
   revalidatePath(`/${locale}/books/${bookId}`);
 }
 
+export async function reorderQuestions(
+  locale: string,
+  bookId: string,
+  orderedIds: string[],
+) {
+  const supabase = await createClient();
+  await Promise.all(
+    orderedIds.map((qid, i) =>
+      supabase
+        .from("questions")
+        .update({ position: i })
+        .eq("id", qid)
+        .eq("book_id", bookId),
+    ),
+  );
+  revalidatePath(`/${locale}/books/${bookId}`);
+}
+
 export async function deleteQuestion(
   locale: string,
   bookId: string,
