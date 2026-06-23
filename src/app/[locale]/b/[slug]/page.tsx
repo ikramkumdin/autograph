@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import SignForm, { type SignQuestion } from "@/components/SignForm";
+import SignBook from "@/components/SignBook";
+import type { SignQuestion } from "@/components/SignForm";
 import SignShell from "@/components/SignShell";
 import { createClient } from "@/lib/supabase/server";
 import { buildSignQuestions } from "@/lib/signQuestions";
@@ -36,12 +37,13 @@ export default async function SignBySlug({
   }
 
   return (
-    <SignShell title={book.title} subtitle={t("greeting")}>
+    <SignShell title={open ? undefined : book.title}>
       {open ? (
-        <SignForm
+        <SignBook
           bookId={book.id}
           inviteId={null}
           locale={locale}
+          title={book.title}
           questions={questions}
         />
       ) : (

@@ -123,6 +123,20 @@
     "required": "required",
     "chooseOne": "Choose one",
     "errName": "Please enter your name.",
-    "errSubmit": "Couldn't add your page — the book may be closed."
+    "errSubmit": "Couldn't add your page — the book may be closed.",
+    "introTitle": "Welcome!",
+    "introBody": "This is {title}. Flip through and fill your page — write a note, add a photo, stickers and a quote on each page. Ready?",
+    "start": "Start filling",
+    "pageOf": "Page {n} of {total}",
+    "writeHere": "Write your note…",
+    "addPhoto": "Add photo",
+    "addSticker": "Stickers",
+    "addQuote": "Add a quote",
+    "quotePlaceholder": "A quote for them…",
+    "back": "Back",
+    "next": "Next",
+    "signTitle": "Sign your name",
+    "signBody": "Last page! Leave your name so they know it's you.",
+    "finish": "Add my page to the book"
   }
 }

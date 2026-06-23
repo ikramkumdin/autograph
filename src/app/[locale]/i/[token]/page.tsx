@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import SignForm, { type SignQuestion } from "@/components/SignForm";
+import SignBook from "@/components/SignBook";
+import type { SignQuestion } from "@/components/SignForm";
 import SignShell from "@/components/SignShell";
 import { createClient } from "@/lib/supabase/server";
 import { buildSignQuestions } from "@/lib/signQuestions";
@@ -43,15 +44,12 @@ export default async function SignByInvite({
   const questions: SignQuestion[] = buildSignQuestions(data, locale);
 
   return (
-    <SignShell
-      title={book.title}
-      subtitle={t("greeting")}
-      badge={t("inviteFor", { label: invite.label })}
-    >
-      <SignForm
+    <SignShell badge={t("inviteFor", { label: invite.label })}>
+      <SignBook
         bookId={book.id}
         inviteId={invite.id}
         locale={locale}
+        title={book.title}
         questions={questions}
       />
     </SignShell>

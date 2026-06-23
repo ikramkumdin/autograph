@@ -10,8 +10,8 @@ export default async function SignShell({
   badge,
   children,
 }: {
-  title: string;
-  subtitle: string;
+  title?: string;
+  subtitle?: string;
   badge?: string;
   children: ReactNode;
 }) {
@@ -25,17 +25,21 @@ export default async function SignShell({
         <LocaleSwitcher />
       </header>
       <main className="mx-auto w-full max-w-xl flex-1 px-5 pb-24">
-        <div className="mb-6 text-center">
-          {badge && (
-            <p className="mb-2 inline-block -rotate-1 rounded-full bg-sun/40 px-3 py-1 font-hand text-lg text-ink">
-              {badge}
-            </p>
-          )}
-          <h1 className="font-hand text-4xl font-bold leading-tight text-ink">
-            {title}
-          </h1>
-          <p className="mt-2 text-ink-soft">{subtitle}</p>
-        </div>
+        {(title || badge) && (
+          <div className="mb-6 text-center">
+            {badge && (
+              <p className="mb-2 inline-block -rotate-1 rounded-full bg-sun/40 px-3 py-1 font-hand text-lg text-ink">
+                {badge}
+              </p>
+            )}
+            {title && (
+              <h1 className="font-hand text-4xl font-bold leading-tight text-ink">
+                {title}
+              </h1>
+            )}
+            {subtitle && <p className="mt-2 text-ink-soft">{subtitle}</p>}
+          </div>
+        )}
         {children}
       </main>
     </div>
