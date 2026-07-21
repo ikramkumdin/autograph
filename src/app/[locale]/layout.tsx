@@ -2,36 +2,50 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
-import { Poppins, Playfair_Display, Caveat, Noto_Sans_Ethiopic } from "next/font/google";
+import localFont from "next/font/local";
 import { routing } from "@/i18n/routing";
 import "../globals.css";
 
-// Clean body sans.
-const poppins = Poppins({
+// Fonts are self-hosted (src/fonts) so builds never need network access.
+const poppins = localFont({
   variable: "--font-poppins",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  display: "swap",
+  src: [
+    { path: "../../fonts/poppins-400.woff2", weight: "400", style: "normal" },
+    { path: "../../fonts/poppins-500.woff2", weight: "500", style: "normal" },
+    { path: "../../fonts/poppins-600.woff2", weight: "600", style: "normal" },
+    { path: "../../fonts/poppins-700.woff2", weight: "700", style: "normal" },
+  ],
 });
 
-// Elegant serif for display headings.
-const playfair = Playfair_Display({
+const playfair = localFont({
   variable: "--font-playfair",
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  display: "swap",
+  src: [
+    { path: "../../fonts/playfair-500.woff2", weight: "500", style: "normal" },
+    { path: "../../fonts/playfair-600.woff2", weight: "600", style: "normal" },
+    { path: "../../fonts/playfair-700.woff2", weight: "700", style: "normal" },
+  ],
 });
 
-// Script for keepsake touches (wordmark, cover, signatures) — matches the design.
-const caveat = Caveat({
+const caveat = localFont({
   variable: "--font-script",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  display: "swap",
+  src: [
+    { path: "../../fonts/caveat-400.woff2", weight: "400", style: "normal" },
+    { path: "../../fonts/caveat-600.woff2", weight: "600", style: "normal" },
+    { path: "../../fonts/caveat-700.woff2", weight: "700", style: "normal" },
+  ],
 });
 
-// Geʼez/Ethiopic script support for Amharic.
-const notoEthiopic = Noto_Sans_Ethiopic({
+const notoEthiopic = localFont({
   variable: "--font-ethiopic",
-  subsets: ["ethiopic"],
-  weight: ["400", "500", "700"],
+  display: "swap",
+  src: [
+    { path: "../../fonts/noto-ethiopic-400.woff2", weight: "400", style: "normal" },
+    { path: "../../fonts/noto-ethiopic-500.woff2", weight: "500", style: "normal" },
+    { path: "../../fonts/noto-ethiopic-700.woff2", weight: "700", style: "normal" },
+  ],
 });
 
 export const metadata: Metadata = {
