@@ -23,5 +23,5 @@ export default async function Home({
   const { locale } = await params;
   setRequestLocale(locale);
   const html = await landingHtml();
-  return <DesignLanding html={html} />;
+  return <DesignLanding html={html} locale={locale} />;
 }

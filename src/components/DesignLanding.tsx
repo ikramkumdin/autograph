@@ -1,19 +1,32 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { useRouter } from "@/i18n/navigation";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { Link, useRouter, usePathname } from "@/i18n/navigation";
+import { routing } from "@/i18n/routing";
 
 // Renders the exact design export (fixed 1600px-wide HTML/CSS) scaled to fit,
-// with Maya's photo dropped into the hero slot. Any click starts the sign-in.
+// with Maya's photo in the hero slot and real clickable hotspots on top.
 const NATIVE_W = 1600;
 const NATIVE_H = 1995;
-// hero polaroid slot within the 1600×1995 frame
-const SLOT = { x: 681, y: 370, w: 206, h: 168 };
+const SLOT = { x: 681, y: 370, w: 206, h: 168 }; // hero polaroid
+const HOT = {
+  lang: { x: 1298, y: 16, w: 135, h: 50 },
+  signin: { x: 1443, y: 18, w: 103, h: 47 },
+  create: { x: 54, y: 595, w: 243, h: 61 },
+  start: { x: 1337, y: 1533, w: 184, h: 51 },
+};
 
-export default function DesignLanding({ html }: { html: string }) {
+export default function DesignLanding({
+  html,
+  locale,
+}: {
+  html: string;
+  locale: string;
+}) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(0);
   const router = useRouter();
+  const pathname = usePathname();
 
   useEffect(() => {
     const el = wrapRef.current;
@@ -25,12 +38,20 @@ export default function DesignLanding({ html }: { html: string }) {
     return () => ro.disconnect();
   }, []);
 
+  const box = (b: { x: number; y: number; w: number; h: number }): CSSProperties => ({
+    position: "absolute",
+    left: b.x,
+    top: b.y,
+    width: b.w,
+    height: b.h,
+  });
+  const other = routing.locales.find((l) => l !== locale) ?? "am";
+
   return (
     <div
       ref={wrapRef}
-      className="w-full cursor-pointer overflow-hidden"
+      className="w-full overflow-hidden"
       style={{ height: scale ? NATIVE_H * scale : undefined }}
-      onClick={() => router.push("/login" as never)}
     >
       <div
         style={{
@@ -48,16 +69,19 @@ export default function DesignLanding({ html }: { html: string }) {
         <img
           src="/design/maya.png"
           alt="Maya"
-          style={{
-            position: "absolute",
-            left: SLOT.x,
-            top: SLOT.y,
-            width: SLOT.w,
-            height: SLOT.h,
-            objectFit: "cover",
-            transform: "rotate(-1deg)",
-          }}
+          style={{ ...box(SLOT), objectFit: "cover", transform: "rotate(-1deg)" }}
         />
+
+        {/* functional hotspots over the design */}
+        <button
+          type="button"
+          aria-label="Switch language"
+          onClick={() => router.replace(pathname, { locale: other })}
+          style={{ ...box(HOT.lang), cursor: "pointer" }}
+        />
+        <Link href="/login" aria-label="Sign in" style={box(HOT.signin)} />
+        <Link href="/login" aria-label="Create your book" style={box(HOT.create)} />
+        <Link href="/login" aria-label="Start my book" style={box(HOT.start)} />
       </div>
     </div>
   );
