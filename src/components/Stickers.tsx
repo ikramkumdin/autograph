@@ -11,7 +11,7 @@ export function StarSticker({ className = "" }: Props) {
     <svg viewBox="0 0 100 100" className={className} aria-hidden>
       <path
         d="M50 6 L62 38 L96 39 L69 60 L79 94 L50 74 L21 94 L31 60 L4 39 L38 38 Z"
-        fill="#f5c64c"
+        fill="#c9a24a"
         strokeLinejoin="round"
         {...OUTLINE}
       />
@@ -24,7 +24,7 @@ export function HeartSticker({ className = "" }: Props) {
     <svg viewBox="0 0 100 100" className={className} aria-hidden>
       <path
         d="M50 86 C14 60 10 34 28 23 C40 16 50 25 50 33 C50 25 60 16 72 23 C90 34 86 60 50 86 Z"
-        fill="#ef6f8e"
+        fill="#cf9296"
         strokeLinejoin="round"
         {...OUTLINE}
       />
@@ -35,7 +35,7 @@ export function HeartSticker({ className = "" }: Props) {
 export function SmileySticker({ className = "" }: Props) {
   return (
     <svg viewBox="0 0 100 100" className={className} aria-hidden>
-      <circle cx="50" cy="50" r="40" fill="#f5c64c" {...OUTLINE} />
+      <circle cx="50" cy="50" r="40" fill="#c9a24a" {...OUTLINE} />
       <circle cx="37" cy="43" r="5" fill="#2c2a26" />
       <circle cx="63" cy="43" r="5" fill="#2c2a26" />
       <path
@@ -54,7 +54,7 @@ export function BoltSticker({ className = "" }: Props) {
     <svg viewBox="0 0 100 100" className={className} aria-hidden>
       <path
         d="M58 4 L24 56 L45 56 L38 96 L78 40 L55 40 Z"
-        fill="#57b6e6"
+        fill="#8ba7bd"
         strokeLinejoin="round"
         {...OUTLINE}
       />
@@ -72,13 +72,13 @@ export function FlowerSticker({ className = "" }: Props) {
           cy="27"
           rx="12"
           ry="19"
-          fill="#b59be3"
+          fill="#b39ab9"
           transform={`rotate(${a} 50 50)`}
           {...OUTLINE}
           strokeWidth={6}
         />
       ))}
-      <circle cx="50" cy="50" r="13" fill="#f5c64c" {...OUTLINE} strokeWidth={6} />
+      <circle cx="50" cy="50" r="13" fill="#c9a24a" {...OUTLINE} strokeWidth={6} />
     </svg>
   );
 }
@@ -88,9 +88,9 @@ export function RainbowSticker({ className = "" }: Props) {
     <svg viewBox="0 0 100 100" className={className} aria-hidden>
       <g fill="none" strokeLinecap="round">
         <path d="M12 82 A38 38 0 0 1 88 82" stroke="#fff" strokeWidth="38" />
-        <path d="M12 82 A38 38 0 0 1 88 82" stroke="#ef6f8e" strokeWidth="9" />
-        <path d="M24 82 A26 26 0 0 1 76 82" stroke="#f5c64c" strokeWidth="9" />
-        <path d="M36 82 A14 14 0 0 1 64 82" stroke="#57b6e6" strokeWidth="9" />
+        <path d="M12 82 A38 38 0 0 1 88 82" stroke="#cf9296" strokeWidth="9" />
+        <path d="M24 82 A26 26 0 0 1 76 82" stroke="#c9a24a" strokeWidth="9" />
+        <path d="M36 82 A14 14 0 0 1 64 82" stroke="#8ba7bd" strokeWidth="9" />
       </g>
     </svg>
   );
@@ -139,7 +139,7 @@ export function BotanicalSprig({ className = "" }: Props) {
           />
         ))}
       </g>
-      <circle cx="54" cy="8" r="6" fill="#ef6f8e" />
+      <circle cx="54" cy="8" r="6" fill="#cf9296" />
     </svg>
   );
 }
@@ -160,7 +160,7 @@ export function PhotoMemory({ className = "" }: Props) {
       <path d="M0 80 Q34 66 64 74 T100 70 V80 Z" fill="#a98a5e" />
       <path
         d="M30 40 c-7 -6 -16 1 -10 9 c3 4 10 9 10 9 s7 -5 10 -9 c6 -8 -3 -15 -10 -9 z"
-        fill="#ef6f8e"
+        fill="#cf9296"
         opacity="0.9"
       />
     </svg>
@@ -178,10 +178,10 @@ type AvatarVariant = {
 };
 
 const AVATARS: Record<string, AvatarVariant> = {
-  maya: { skin: "#b06a3f", hair: "#2a201a", accent: "#ef6f8e", style: "puffs", bg: ["#ffe9c9", "#ffc9b0"] },
-  mahi: { skin: "#9c5f37", hair: "#241c18", accent: "#57b6e6", style: "braids", bg: ["#dbeeff", "#bcdcf3"] },
-  bez: { skin: "#7c4d2d", hair: "#1f1712", accent: "#74cda2", style: "wrap", bg: ["#def5ea", "#c2e7d4"] },
-  abel: { skin: "#8a5230", hair: "#211a15", accent: "#f5c64c", style: "short", bg: ["#fff0cf", "#ffe0a8"], male: true },
+  maya: { skin: "#b06a3f", hair: "#2a201a", accent: "#cf9296", style: "puffs", bg: ["#ffe9c9", "#ffc9b0"] },
+  mahi: { skin: "#9c5f37", hair: "#241c18", accent: "#8ba7bd", style: "braids", bg: ["#dbeeff", "#bcdcf3"] },
+  bez: { skin: "#7c4d2d", hair: "#1f1712", accent: "#8b9a6b", style: "wrap", bg: ["#def5ea", "#c2e7d4"] },
+  abel: { skin: "#8a5230", hair: "#211a15", accent: "#c9a24a", style: "short", bg: ["#fff0cf", "#ffe0a8"], male: true },
 };
 
 // One avatar bust (shoulders-up), rendered per variant.
@@ -282,7 +282,7 @@ function Girl({ x, v }: { x: number; v: AvatarVariant }) {
           {[0, 72, 144, 216, 288].map((a) => (
             <circle key={a} cx="0" cy="-2.4" r="1.9" fill={accent} transform={`rotate(${a})`} />
           ))}
-          <circle r="1.6" fill="#f5c64c" />
+          <circle r="1.6" fill="#c9a24a" />
         </g>
       )}
     </g>
@@ -430,7 +430,7 @@ export function CoffeeCup({ className = "" }: Props) {
 export function PeaceSticker({ className = "" }: Props) {
   return (
     <svg viewBox="0 0 100 100" className={className} aria-hidden>
-      <circle cx="50" cy="50" r="40" fill="#74cda2" {...OUTLINE} />
+      <circle cx="50" cy="50" r="40" fill="#8b9a6b" {...OUTLINE} />
       <g stroke="#fff" strokeWidth="7" strokeLinecap="round">
         <line x1="50" y1="14" x2="50" y2="86" />
         <line x1="50" y1="50" x2="24" y2="74" />

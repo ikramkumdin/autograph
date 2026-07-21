@@ -58,14 +58,14 @@ function Route({ vehicle }: { vehicle: VehicleKey }) {
           className="absolute inset-x-0 top-0 h-1"
           style={{
             background:
-              "repeating-linear-gradient(90deg,#ef5d5d 0 7px,#fff 7px 14px)",
+              "repeating-linear-gradient(90deg,#c07a6a 0 7px,#fff 7px 14px)",
           }}
         />
         <div
           className="absolute inset-x-0 bottom-0 h-1"
           style={{
             background:
-              "repeating-linear-gradient(90deg,#ef5d5d 0 7px,#fff 7px 14px)",
+              "repeating-linear-gradient(90deg,#c07a6a 0 7px,#fff 7px 14px)",
           }}
         />
         {/* asphalt + center dashes */}

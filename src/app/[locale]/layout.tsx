@@ -2,13 +2,29 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
-import { Geist, Noto_Sans_Ethiopic, Caveat } from "next/font/google";
+import { Poppins, Playfair_Display, Dancing_Script, Noto_Sans_Ethiopic } from "next/font/google";
 import { routing } from "@/i18n/routing";
 import "../globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+// Clean body sans.
+const poppins = Poppins({
+  variable: "--font-poppins",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+});
+
+// Elegant serif for display headings.
+const playfair = Playfair_Display({
+  variable: "--font-playfair",
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+});
+
+// Refined script for keepsake touches (wordmark, cover, signatures).
+const dancing = Dancing_Script({
+  variable: "--font-script",
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
 });
 
 // Geʼez/Ethiopic script support for Amharic.
@@ -16,13 +32,6 @@ const notoEthiopic = Noto_Sans_Ethiopic({
   variable: "--font-ethiopic",
   subsets: ["ethiopic"],
   weight: ["400", "500", "700"],
-});
-
-// Handwriting accent (Latin only — used for the wordmark & decorative bits).
-const caveat = Caveat({
-  variable: "--font-hand-caveat",
-  subsets: ["latin"],
-  weight: ["400", "600", "700"],
 });
 
 export const metadata: Metadata = {
@@ -52,7 +61,7 @@ export default async function LocaleLayout({
   return (
     <html
       lang={locale}
-      className={`${geistSans.variable} ${notoEthiopic.variable} ${caveat.variable} h-full antialiased`}
+      className={`${poppins.variable} ${playfair.variable} ${dancing.variable} ${notoEthiopic.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <NextIntlClientProvider>{children}</NextIntlClientProvider>

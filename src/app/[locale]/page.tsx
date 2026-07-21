@@ -112,7 +112,7 @@ export default function Home({
           {/* The welcome */}
           <div className="relative z-10">
             <p className="font-hand text-3xl text-ink-soft">{t("salutation")}</p>
-            <h1 className="mt-1 text-4xl font-semibold leading-tight tracking-tight text-ink sm:text-5xl">
+            <h1 className="mt-1 font-display text-4xl font-semibold leading-tight tracking-tight text-ink sm:text-5xl">
               {t("tagline")}
             </h1>
             <p className="mt-4 max-w-md text-base leading-7 text-ink-soft">
@@ -150,7 +150,7 @@ export default function Home({
 
         {/* How it works */}
         <section className="mt-14">
-          <h2 className="mb-6 inline-flex items-center gap-2 -rotate-1 rounded-full bg-sun/40 px-4 py-1 font-hand text-2xl font-bold text-ink">
+          <h2 className="mb-6 inline-flex items-center gap-2 font-display text-3xl font-semibold text-ink">
             {t("howItWorks")}
             <StarSticker className="sticker h-6 w-6" />
           </h2>
