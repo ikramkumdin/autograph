@@ -7,6 +7,7 @@ import CopyButton from "@/components/CopyButton";
 import EditorTabs from "@/components/EditorTabs";
 import QuestionBuilder from "@/components/QuestionBuilder";
 import QuestionList from "@/components/QuestionList";
+import ThemedSurface from "@/components/ThemedSurface";
 import { requireUser } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import {
@@ -27,6 +28,7 @@ type Book = {
   status: "draft" | "open" | "closed";
   share_slug: string;
   default_locale: "en" | "am";
+  theme: string | null;
 };
 
 const STATUSES = ["draft", "open", "closed"] as const;
@@ -43,7 +45,7 @@ export default async function BookEditor({
   const supabase = await createClient();
   const { data: book } = await supabase
     .from("books")
-    .select("id, owner_id, title, status, share_slug, default_locale")
+    .select("id, owner_id, title, status, share_slug, default_locale, theme")
     .eq("id", id)
     .single<Book>();
 
@@ -289,12 +291,20 @@ export default async function BookEditor({
   ];
 
   return (
-    <div className="flex flex-1 flex-col">
+    <ThemedSurface themeId={book.theme} className="flex flex-1 flex-col bg-paper text-ink">
       <AppHeader locale={locale} />
       <main className="mx-auto w-full max-w-3xl px-5 pb-24">
-        <Link href="/dashboard" className="text-sm text-ink-soft hover:text-ink">
-          ← {t("backToBooks")}
-        </Link>
+        <div className="flex items-center justify-between">
+          <Link href="/dashboard" className="text-sm text-ink-soft hover:text-ink">
+            ← {t("backToBooks")}
+          </Link>
+          <Link
+            href={`/books/${book.id}/theme`}
+            className="rounded-full border border-black/15 px-3 py-1.5 text-sm text-ink-soft hover:text-ink"
+          >
+            {t("changeTheme")}
+          </Link>
+        </div>
 
         {/* Title (always editable) */}
         <form
@@ -329,6 +339,6 @@ export default async function BookEditor({
           }}
         />
       </main>
-    </div>
+    </ThemedSurface>
   );
 }

@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import SignBook from "@/components/SignBook";
 import type { SignQuestion } from "@/components/SignForm";
 import SignShell from "@/components/SignShell";
+import ThemedSurface from "@/components/ThemedSurface";
 import { createClient } from "@/lib/supabase/server";
 import { buildSignQuestions } from "@/lib/signQuestions";
 
@@ -17,7 +18,7 @@ export default async function SignBySlug({
   const supabase = await createClient();
   const { data: book } = await supabase
     .from("books")
-    .select("id, title, status")
+    .select("id, title, status, theme")
     .eq("share_slug", slug)
     .maybeSingle();
   if (!book) notFound();
@@ -37,6 +38,10 @@ export default async function SignBySlug({
   }
 
   return (
+    <ThemedSurface
+      themeId={book.theme}
+      className="flex flex-1 flex-col bg-paper text-ink"
+    >
     <SignShell title={open ? undefined : book.title}>
       {open ? (
         <SignBook
@@ -55,5 +60,6 @@ export default async function SignBySlug({
         </div>
       )}
     </SignShell>
+    </ThemedSurface>
   );
 }

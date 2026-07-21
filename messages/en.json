@@ -60,7 +60,10 @@
     "namePlaceholder": "Maya's Autograph Book",
     "langLabel": "Default language",
     "create": "Create book",
-    "creating": "Creating…"
+    "creating": "Creating…",
+    "themeHeading": "Choose your book's theme",
+    "themeSub": "Pick a style that matches the vibe you love — you can change it anytime.",
+    "start": "Start My Book"
   },
   "Editor": {
     "backToBooks": "All books",
@@ -96,6 +99,7 @@
     "tabQuestions": "Questions",
     "tabInvites": "Invites",
     "tabShare": "Share",
+    "changeTheme": "Change theme",
     "qNew": "Add a question",
     "qPrompt": "Question",
     "qType": "Answer type",

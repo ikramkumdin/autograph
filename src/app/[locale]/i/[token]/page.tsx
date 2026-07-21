@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import SignBook from "@/components/SignBook";
 import type { SignQuestion } from "@/components/SignForm";
 import SignShell from "@/components/SignShell";
+import ThemedSurface from "@/components/ThemedSurface";
 import { createClient } from "@/lib/supabase/server";
 import { buildSignQuestions } from "@/lib/signQuestions";
 
@@ -26,7 +27,7 @@ export default async function SignByInvite({
 
   const { data: book } = await supabase
     .from("books")
-    .select("id, title")
+    .select("id, title, theme")
     .eq("id", invite.book_id)
     .maybeSingle();
   if (!book) notFound();
@@ -44,14 +45,19 @@ export default async function SignByInvite({
   const questions: SignQuestion[] = buildSignQuestions(data, locale);
 
   return (
-    <SignShell badge={t("inviteFor", { label: invite.label })}>
-      <SignBook
-        bookId={book.id}
-        inviteId={invite.id}
-        locale={locale}
-        title={book.title}
-        questions={questions}
-      />
-    </SignShell>
+    <ThemedSurface
+      themeId={book.theme}
+      className="flex flex-1 flex-col bg-paper text-ink"
+    >
+      <SignShell badge={t("inviteFor", { label: invite.label })}>
+        <SignBook
+          bookId={book.id}
+          inviteId={invite.id}
+          locale={locale}
+          title={book.title}
+          questions={questions}
+        />
+      </SignShell>
+    </ThemedSurface>
   );
 }

@@ -60,7 +60,10 @@
     "namePlaceholder": "የማያ ኦቶግራፍ መጽሐፍ",
     "langLabel": "ነባሪ ቋንቋ",
     "create": "መጽሐፍ ፍጠር",
-    "creating": "በመፍጠር ላይ…"
+    "creating": "በመፍጠር ላይ…",
+    "themeHeading": "የመጽሐፍዎን ገጽታ ይምረጡ",
+    "themeSub": "የሚወዱትን ስሜት የሚመስል ዘይቤ ይምረጡ — በማንኛውም ጊዜ መቀየር ይችላሉ።",
+    "start": "መጽሐፌን ጀምር"
   },
   "Editor": {
     "backToBooks": "ሁሉም መጽሐፍት",
@@ -96,6 +99,7 @@
     "tabQuestions": "ጥያቄዎች",
     "tabInvites": "ግብዣ",
     "tabShare": "አጋራ",
+    "changeTheme": "ገጽታ ቀይር",
     "qNew": "ጥያቄ ጨምር",
     "qPrompt": "ጥያቄ",
     "qType": "የመልስ ዓይነት",

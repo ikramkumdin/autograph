@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "@/i18n/navigation";
 import { createClient } from "@/lib/supabase/server";
+import { DEFAULT_THEME, THEME_IDS } from "@/lib/themes";
 
 function randomToken(len = 8) {
   return crypto.randomUUID().replace(/-/g, "").slice(0, len);
@@ -18,12 +19,15 @@ export async function createBook(locale: string, formData: FormData) {
   const title = String(formData.get("title") ?? "").trim() || "Autograph Book";
   const defaultLocale =
     String(formData.get("locale") ?? locale) === "am" ? "am" : "en";
+  const rawTheme = String(formData.get("theme") ?? "");
+  const theme = THEME_IDS.includes(rawTheme) ? rawTheme : DEFAULT_THEME;
 
   const { data, error } = await supabase
     .from("books")
     .insert({
       owner_id: user!.id,
       title,
+      theme,
       default_locale: defaultLocale,
       share_slug: randomToken(8),
     })
@@ -47,6 +51,19 @@ export async function updateBookTitle(
     await supabase.from("books").update({ title }).eq("id", bookId);
   }
   revalidatePath(`/${locale}/books/${bookId}`);
+}
+
+export async function setBookTheme(
+  locale: string,
+  bookId: string,
+  formData: FormData,
+) {
+  const theme = String(formData.get("theme") ?? "");
+  if (THEME_IDS.includes(theme)) {
+    const supabase = await createClient();
+    await supabase.from("books").update({ theme }).eq("id", bookId);
+  }
+  redirect({ href: `/books/${bookId}`, locale });
 }
 
 export async function setBookStatus(
