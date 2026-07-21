@@ -42,7 +42,7 @@ export default function LoginForm({ locale }: { locale: string }) {
       <button
         type="submit"
         disabled={pending}
-        className="card-lift mt-1 inline-flex items-center justify-center rounded-full bg-ink px-6 py-3 font-hand text-xl font-bold text-paper-2 transition-transform hover:scale-105 disabled:opacity-60"
+        className="card-lift mt-1 inline-flex items-center justify-center rounded-full bg-rose px-6 py-3 text-lg font-semibold text-white transition-transform hover:scale-105 disabled:opacity-60"
       >
         {pending ? t("sending") : t("send")}
       </button>

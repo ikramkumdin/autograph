@@ -19,16 +19,20 @@ export default function LoginPage({
   return (
     <div className="flex flex-1 flex-col">
       <header className="mx-auto flex w-full max-w-5xl items-center justify-between px-5 py-5">
-        <Link href="/" className="font-hand text-3xl font-bold text-ink">
+        <Link
+          href="/"
+          className="flex items-center gap-1.5 font-hand text-3xl font-bold text-ink"
+        >
           {c("appName")}
+          <HeartSticker className="h-5 w-5" />
         </Link>
         <LocaleSwitcher />
       </header>
 
       <main className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center px-5 pb-24">
         <div className="mb-6 text-center">
-          <HeartSticker className="sticker mx-auto h-10 w-10" />
-          <h1 className="mt-3 text-3xl font-semibold tracking-tight text-ink">
+          <span className="text-4xl">📖</span>
+          <h1 className="mt-2 font-display text-4xl font-semibold tracking-tight text-ink">
             {t("title")}
           </h1>
           <p className="mt-2 text-ink-soft">{t("subtitle")}</p>
