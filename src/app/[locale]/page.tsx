@@ -3,7 +3,7 @@ import { setRequestLocale } from "next-intl/server";
 import { use } from "react";
 import { Link } from "@/i18n/navigation";
 import LocaleSwitcher from "@/components/LocaleSwitcher";
-import { Avatar, LeafSprig, HeartSticker } from "@/components/Stickers";
+import { LeafSprig, HeartSticker } from "@/components/Stickers";
 import {
   ShareIcon,
   CollectIcon,
@@ -100,42 +100,81 @@ export default function Home({
           </Link>
         </div>
 
-        {/* Open book */}
-        <div className="relative">
-          <LeafSprig className="pointer-events-none absolute -right-3 -top-4 z-10 h-16 w-16 rotate-12" />
+        {/* Open hardcover book */}
+        <div className="relative mx-auto w-full max-w-lg">
+          <LeafSprig className="pointer-events-none absolute -right-2 -top-5 z-20 h-16 w-16 rotate-12" />
+          {/* hardcover */}
           <div
-            className="grid grid-cols-2 overflow-hidden rounded-xl shadow-[0_30px_60px_-24px_rgba(60,42,18,0.5)]"
-            style={{ transform: "rotate(-0.5deg)" }}
+            className="relative rounded-[16px] p-3 shadow-[0_40px_70px_-28px_rgba(60,42,18,0.7)]"
+            style={{
+              background:
+                "linear-gradient(150deg,#7c5432 0%,#5f3f24 55%,#4c3119 100%)",
+              transform: "rotate(-0.6deg)",
+            }}
           >
-            {/* left page */}
-            <div className="relative bg-[#faf4ea] p-6">
-              <span className="absolute left-6 top-3 h-5 w-16 -rotate-6 rounded-sm bg-[#e6d6bf]/80" />
-              <p className="mt-4 font-hand text-xl text-ink-soft">
-                {t("bookBelongs")}
-              </p>
-              <p className="font-hand text-4xl font-bold text-rose">
-                Maya <span className="align-middle text-xl">♥</span>
-              </p>
-              <div className="mt-3 w-32 -rotate-3 bg-white p-1.5 pb-4 shadow-md">
-                <div className="overflow-hidden">
-                  <Avatar name="maya" className="h-24 w-full" />
+            {/* pages */}
+            <div className="relative grid grid-cols-2 overflow-hidden rounded-[6px]">
+              {/* center gutter crease */}
+              <div
+                className="pointer-events-none absolute inset-y-0 left-1/2 z-10 w-10 -translate-x-1/2"
+                style={{
+                  background:
+                    "linear-gradient(to right,transparent,rgba(74,48,24,.32) 48%,rgba(74,48,24,.32) 52%,transparent)",
+                }}
+              />
+              {/* left page */}
+              <div
+                className="relative bg-[#f4ead6] p-6"
+                style={{
+                  backgroundImage:
+                    "repeating-linear-gradient(to bottom,transparent 0 29px,rgba(90,60,30,.07) 29px 30px)",
+                }}
+              >
+                <span className="absolute left-8 top-2 h-5 w-20 -rotate-6 rounded-[1px] bg-[#e6d6bf]/80" />
+                <p className="mt-3 font-hand text-xl text-ink-soft">
+                  {t("bookBelongs")}
+                </p>
+                <p className="font-hand text-4xl font-bold text-rose">
+                  Ekram <span className="align-middle text-xl">♡</span>
+                </p>
+                {/* taped photo placeholder */}
+                <div className="relative mt-3 w-36 -rotate-3 bg-white p-2 pb-6 shadow-md">
+                  <span className="absolute -top-2 left-1/2 h-4 w-14 -translate-x-1/2 rotate-2 bg-[#e6d6bf]/80" />
+                  <div className="flex h-24 items-center justify-center rounded-[1px] bg-[#ece2d1]">
+                    <span className="font-hand text-lg text-ink-soft/70">
+                      your photo
+                    </span>
+                  </div>
+                </div>
+                <LeafSprig className="absolute -bottom-1 right-0 h-12 w-12" />
+              </div>
+              {/* right page */}
+              <div
+                className="relative bg-[#f1e7d2] p-6 pl-8"
+                style={{
+                  backgroundImage:
+                    "repeating-linear-gradient(to bottom,transparent 0 29px,rgba(90,60,30,.07) 29px 30px)",
+                }}
+              >
+                <p className="mt-3 font-hand text-2xl leading-snug text-ink">
+                  {t("heroNote")}
+                  <span className="align-middle text-lg text-rose"> ♡</span>
+                </p>
+                <div className="mt-6 w-40 rotate-2 bg-blush p-3 shadow-sm">
+                  <p className="font-hand text-2xl leading-tight text-ink">
+                    {t("heroSticky")}
+                  </p>
                 </div>
               </div>
-              <LeafSprig className="absolute bottom-1 right-1 h-14 w-14" />
             </div>
-            {/* right page */}
-            <div className="relative bg-[#f7efe1] p-6">
-              <span className="absolute right-5 top-3 h-5 w-16 rotate-6 rounded-sm bg-rose/40" />
-              <p className="mt-4 font-hand text-2xl leading-snug text-ink">
-                {t("heroNote")}
-                <span className="align-middle text-lg text-rose"> ♥</span>
-              </p>
-              <div className="mt-5 w-40 rotate-2 rounded-sm bg-rose/25 p-3 shadow-sm">
-                <p className="font-hand text-2xl leading-tight text-ink">
-                  {t("heroSticky")}
-                </p>
-              </div>
-            </div>
+            {/* red ribbon bookmark */}
+            <div
+              className="absolute -bottom-6 right-12 z-0 h-16 w-4"
+              style={{
+                background: "linear-gradient(#c0453e,#a83a34)",
+                clipPath: "polygon(0 0,100% 0,100% 100%,50% 80%,0 100%)",
+              }}
+            />
           </div>
         </div>
       </section>
@@ -159,11 +198,6 @@ export default function Home({
               className="group w-52 shrink-0 snap-start"
             >
               <div className="relative">
-                {th.popular && (
-                  <span className="absolute -left-1 top-2 z-10 rounded-full bg-rose px-2.5 py-0.5 text-xs font-semibold text-white shadow">
-                    {t("popular")}
-                  </span>
-                )}
                 {/* book cover */}
                 <div
                   className="relative aspect-[3/4] overflow-hidden rounded-lg shadow-[0_16px_30px_-14px_rgba(60,42,18,0.5)] transition-transform group-hover:-translate-y-1"
