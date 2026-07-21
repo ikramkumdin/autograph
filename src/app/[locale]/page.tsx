@@ -3,7 +3,7 @@ import { setRequestLocale } from "next-intl/server";
 import { use } from "react";
 import { Link } from "@/i18n/navigation";
 import LocaleSwitcher from "@/components/LocaleSwitcher";
-import { LeafSprig, HeartSticker } from "@/components/Stickers";
+import { HeartSticker } from "@/components/Stickers";
 import {
   ShareIcon,
   CollectIcon,
@@ -13,7 +13,6 @@ import {
   ControlIcon,
   DownloadIcon,
 } from "@/components/Icons";
-import { THEMES } from "@/lib/themes";
 
 export default function Home({
   params,
@@ -100,82 +99,14 @@ export default function Home({
           </Link>
         </div>
 
-        {/* Open hardcover book */}
-        <div className="relative mx-auto w-full max-w-lg">
-          <LeafSprig className="pointer-events-none absolute -right-2 -top-5 z-20 h-16 w-16 rotate-12" />
-          {/* hardcover */}
-          <div
-            className="relative rounded-[16px] p-3 shadow-[0_40px_70px_-28px_rgba(60,42,18,0.7)]"
-            style={{
-              background:
-                "linear-gradient(150deg,#7c5432 0%,#5f3f24 55%,#4c3119 100%)",
-              transform: "rotate(-0.6deg)",
-            }}
-          >
-            {/* pages */}
-            <div className="relative grid grid-cols-2 overflow-hidden rounded-[6px]">
-              {/* center gutter crease */}
-              <div
-                className="pointer-events-none absolute inset-y-0 left-1/2 z-10 w-10 -translate-x-1/2"
-                style={{
-                  background:
-                    "linear-gradient(to right,transparent,rgba(74,48,24,.32) 48%,rgba(74,48,24,.32) 52%,transparent)",
-                }}
-              />
-              {/* left page */}
-              <div
-                className="relative bg-[#f4ead6] p-6"
-                style={{
-                  backgroundImage:
-                    "repeating-linear-gradient(to bottom,transparent 0 29px,rgba(90,60,30,.07) 29px 30px)",
-                }}
-              >
-                <span className="absolute left-8 top-2 h-5 w-20 -rotate-6 rounded-[1px] bg-[#e6d6bf]/80" />
-                <p className="mt-3 font-hand text-xl text-ink-soft">
-                  {t("bookBelongs")}
-                </p>
-                <p className="font-hand text-4xl font-bold text-rose">
-                  Ekram <span className="align-middle text-xl">♡</span>
-                </p>
-                {/* taped photo placeholder */}
-                <div className="relative mt-3 w-36 -rotate-3 bg-white p-2 pb-6 shadow-md">
-                  <span className="absolute -top-2 left-1/2 h-4 w-14 -translate-x-1/2 rotate-2 bg-[#e6d6bf]/80" />
-                  <div className="flex h-24 items-center justify-center rounded-[1px] bg-[#ece2d1]">
-                    <span className="font-hand text-lg text-ink-soft/70">
-                      your photo
-                    </span>
-                  </div>
-                </div>
-                <LeafSprig className="absolute -bottom-1 right-0 h-12 w-12" />
-              </div>
-              {/* right page */}
-              <div
-                className="relative bg-[#f1e7d2] p-6 pl-8"
-                style={{
-                  backgroundImage:
-                    "repeating-linear-gradient(to bottom,transparent 0 29px,rgba(90,60,30,.07) 29px 30px)",
-                }}
-              >
-                <p className="mt-3 font-hand text-2xl leading-snug text-ink">
-                  {t("heroNote")}
-                  <span className="align-middle text-lg text-rose"> ♡</span>
-                </p>
-                <div className="mt-6 w-40 rotate-2 bg-blush p-3 shadow-sm">
-                  <p className="font-hand text-2xl leading-tight text-ink">
-                    {t("heroSticky")}
-                  </p>
-                </div>
-              </div>
-            </div>
-            {/* red ribbon bookmark */}
-            <div
-              className="absolute -bottom-6 right-12 z-0 h-16 w-4"
-              style={{
-                background: "linear-gradient(#c0453e,#a83a34)",
-                clipPath: "polygon(0 0,100% 0,100% 100%,50% 80%,0 100%)",
-              }}
-            />
-          </div>
+        {/* Open hardcover book (design artwork) */}
+        <div className="relative mx-auto w-full max-w-xl">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/design/hero-book.png"
+            alt="An open autograph book belonging to Maya"
+            className="w-full drop-shadow-[0_30px_50px_-24px_rgba(60,42,18,0.5)]"
+          />
         </div>
       </section>
 
@@ -190,48 +121,15 @@ export default function Home({
           <p className="mt-1 text-ink-soft">{t("chooseStyleSub")}</p>
         </div>
 
-        <div className="mt-8 flex snap-x gap-5 overflow-x-auto pb-4">
-          {THEMES.map((th) => (
-            <Link
-              key={th.id}
-              href="/login"
-              className="group w-52 shrink-0 snap-start"
-            >
-              <div className="relative">
-                {/* book cover */}
-                <div
-                  className="relative aspect-[3/4] overflow-hidden rounded-lg shadow-[0_16px_30px_-14px_rgba(60,42,18,0.5)] transition-transform group-hover:-translate-y-1"
-                  style={{ background: th.coverBg }}
-                >
-                  <span className="absolute inset-y-0 left-0 w-2.5 bg-black/15" />
-                  <span
-                    className="absolute inset-0 flex items-center justify-center px-4 text-center font-hand text-2xl leading-tight"
-                    style={{ color: th.coverInk }}
-                  >
-                    {th.name}
-                  </span>
-                  <span
-                    className="absolute bottom-4 left-1/2 -translate-x-1/2 text-lg"
-                    style={{ color: th.coverInk }}
-                  >
-                    ♥
-                  </span>
-                </div>
-              </div>
-              <div className="mt-2 flex gap-1">
-                {th.swatches.map((s, i) => (
-                  <span
-                    key={i}
-                    className="h-3.5 w-3.5 rounded-full ring-1 ring-black/10"
-                    style={{ background: s }}
-                  />
-                ))}
-              </div>
-              <p className="mt-1.5 text-center text-sm text-ink-soft">
-                {th.desc}
-              </p>
-            </Link>
-          ))}
+        <div className="mt-8 overflow-x-auto pb-2">
+          <Link href="/login" className="block w-max">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/design/covers-row.png"
+              alt="Book styles: Blush Bloom, Sage Garden, Vintage Journal, Midnight Stars, Dreamy Pastel, Memories Unfold"
+              className="h-[300px] w-auto max-w-none sm:h-[360px]"
+            />
+          </Link>
         </div>
       </section>
 
