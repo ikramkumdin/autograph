@@ -1,20 +1,21 @@
 @import "tailwindcss";
 
 @theme {
-  /* Elegant keepsake palette — cream, dusty rose, tan, sage, deep navy. */
-  --color-paper: #f2e9db;
-  --color-paper-2: #faf4ea;
-  --color-ink: #2e3a40;
-  --color-ink-soft: #7a736a;
-  --color-rose: #d7a3a6;
-  --color-sky: #9db2c3;
-  --color-sun: #d8b48c;
-  --color-mint: #97a578;
-  --color-lilac: #c2a9c9;
-  --color-navy: #33475b;
-  --color-sage: #8b9a6b;
-  --color-sand: #d8b48c;
-  --color-line: #ddd0ba;
+  /* Palette taken from the Autograph design export — warm cream + terracotta. */
+  --color-paper: #faf6f1;
+  --color-paper-2: #fdfaf5;
+  --color-ink: #2e2a26;
+  --color-ink-soft: #8a8177;
+  --color-rose: #c0685e;
+  --color-rose-deep: #b45f55;
+  --color-sky: #5b7a94;
+  --color-sun: #c9a53c;
+  --color-mint: #b7c49a;
+  --color-lilac: #b9a0c0;
+  --color-blush: #f6ddd6;
+  --color-sage: #b7c49a;
+  --color-sand: #e2d7c6;
+  --color-line: #e2d7c6;
 
   /* Poppins body, Playfair Display headings, an elegant script for keepsake
      touches — each falls back to Ethiopic so Amharic (Geʼez) renders. */

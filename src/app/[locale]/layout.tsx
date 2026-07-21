@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
-import { Poppins, Playfair_Display, Dancing_Script, Noto_Sans_Ethiopic } from "next/font/google";
+import { Poppins, Playfair_Display, Caveat, Noto_Sans_Ethiopic } from "next/font/google";
 import { routing } from "@/i18n/routing";
 import "../globals.css";
 
@@ -20,11 +20,11 @@ const playfair = Playfair_Display({
   weight: ["500", "600", "700"],
 });
 
-// Refined script for keepsake touches (wordmark, cover, signatures).
-const dancing = Dancing_Script({
+// Script for keepsake touches (wordmark, cover, signatures) — matches the design.
+const caveat = Caveat({
   variable: "--font-script",
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: ["400", "500", "600", "700"],
 });
 
 // Geʼez/Ethiopic script support for Amharic.
@@ -61,7 +61,7 @@ export default async function LocaleLayout({
   return (
     <html
       lang={locale}
-      className={`${poppins.variable} ${playfair.variable} ${dancing.variable} ${notoEthiopic.variable} h-full antialiased`}
+      className={`${poppins.variable} ${playfair.variable} ${caveat.variable} ${notoEthiopic.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <NextIntlClientProvider>{children}</NextIntlClientProvider>
