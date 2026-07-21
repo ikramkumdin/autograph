@@ -1,5 +1,20 @@
 @import "tailwindcss";
 
+/* Named font faces so embedded design markup (which references these families
+   literally) renders with our self-hosted files. */
+@font-face { font-family: "Poppins"; font-weight: 400; font-display: swap; src: url("/fonts/poppins-400.woff2") format("woff2"); }
+@font-face { font-family: "Poppins"; font-weight: 500; font-display: swap; src: url("/fonts/poppins-500.woff2") format("woff2"); }
+@font-face { font-family: "Poppins"; font-weight: 600; font-display: swap; src: url("/fonts/poppins-600.woff2") format("woff2"); }
+@font-face { font-family: "Poppins"; font-weight: 700; font-display: swap; src: url("/fonts/poppins-700.woff2") format("woff2"); }
+@font-face { font-family: "Playfair Display"; font-weight: 500; font-display: swap; src: url("/fonts/playfair-500.woff2") format("woff2"); }
+@font-face { font-family: "Playfair Display"; font-weight: 600; font-display: swap; src: url("/fonts/playfair-600.woff2") format("woff2"); }
+@font-face { font-family: "Playfair Display"; font-weight: 700; font-display: swap; src: url("/fonts/playfair-700.woff2") format("woff2"); }
+@font-face { font-family: "Caveat"; font-weight: 400; font-display: swap; src: url("/fonts/caveat-400.woff2") format("woff2"); }
+@font-face { font-family: "Caveat"; font-weight: 600; font-display: swap; src: url("/fonts/caveat-600.woff2") format("woff2"); }
+@font-face { font-family: "Caveat"; font-weight: 700; font-display: swap; src: url("/fonts/caveat-700.woff2") format("woff2"); }
+@font-face { font-family: "Noto Sans Ethiopic"; font-weight: 400; font-display: swap; src: url("/fonts/noto-ethiopic-400.woff2") format("woff2"); }
+@font-face { font-family: "Noto Sans Ethiopic"; font-weight: 700; font-display: swap; src: url("/fonts/noto-ethiopic-700.woff2") format("woff2"); }
+
 @theme {
   /* Palette taken from the Autograph design export — warm cream + terracotta. */
   --color-paper: #faf6f1;
