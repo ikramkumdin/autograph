@@ -1,13 +1,15 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import AppHeader from "@/components/AppHeader";
+import AppNav from "@/components/AppNav";
 import { requireUser } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
+import { getTheme } from "@/lib/themes";
 
 type BookRow = {
   id: string;
   title: string;
   status: "draft" | "open" | "closed";
+  theme: string | null;
   entries: { count: number }[];
 };
 
@@ -17,11 +19,12 @@ const STATUS_KEY = {
   closed: "statusClosed",
 } as const;
 
-const STATUS_COLOR = {
-  draft: "bg-ink/10 text-ink-soft",
-  open: "bg-mint/30 text-ink",
-  closed: "bg-sun/30 text-ink",
-} as const;
+// The badge on each cover thumb; open uses the design's sage default.
+const BADGE_STYLE: Record<BookRow["status"], React.CSSProperties> = {
+  open: {},
+  draft: { background: "#ece1d2", color: "#8a7a5c" },
+  closed: { background: "var(--rose-tint)", color: "#a05c4a" },
+};
 
 export default async function Dashboard({
   params,
@@ -35,63 +38,97 @@ export default async function Dashboard({
   const supabase = await createClient();
   const { data } = await supabase
     .from("books")
-    .select("id, title, status, entries(count)")
+    .select("id, title, status, theme, entries(count)")
     .order("created_at", { ascending: false });
   const books = (data ?? []) as BookRow[];
 
   const t = await getTranslations("Dashboard");
 
   return (
-    <div className="flex flex-1 flex-col">
-      <AppHeader locale={locale} />
-      <main className="mx-auto w-full max-w-5xl px-5 pb-20">
-        <div className="mb-6 flex items-end justify-between gap-4">
+    <>
+      <AppNav locale={locale} />
+      <main className="page-bg" style={{ padding: "40px 48px 56px" }}>
+        <div className="books-head">
           <div>
-            <h1 className="text-3xl font-semibold tracking-tight text-ink">
-              {t("title")}
-            </h1>
-            <p className="mt-1 text-ink-soft">{t("subtitle")}</p>
+            <div className="script-lead">{t("lead")} ♡</div>
+            <h1>{t("title")}</h1>
+            <p>{t("tagline")}</p>
           </div>
-          <Link
-            href="/books/new"
-            className="card-lift shrink-0 rounded-full bg-ink px-5 py-2.5 font-hand text-xl font-bold text-paper-2 transition-transform hover:scale-105"
-          >
+          <Link href="/books/new" className="btn-dark">
             + {t("newBook")}
           </Link>
         </div>
 
-        {books.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-black/20 bg-paper-2/60 p-12 text-center text-ink-soft">
-            {t("empty")}
-          </div>
-        ) : (
-          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {books.map((b) => {
-              const pages = b.entries?.[0]?.count ?? 0;
-              return (
-                <li key={b.id}>
-                  <Link
-                    href={`/books/${b.id}`}
-                    className="card-lift block h-full -rotate-1 rounded-md border border-black/10 bg-paper-2 p-5 transition-transform hover:rotate-0"
-                  >
-                    <span
-                      className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-medium ${STATUS_COLOR[b.status]}`}
+        <div className="books-grid">
+          {books.map((b) => {
+            const th = getTheme(b.theme);
+            const pages = b.entries?.[0]?.count ?? 0;
+            return (
+              <article key={b.id} className="book-card">
+                <div
+                  className="book-cover-thumb"
+                  style={{ background: th.coverBg }}
+                >
+                  <span className="badge-open" style={BADGE_STYLE[b.status]}>
+                    {t(STATUS_KEY[b.status])}
+                  </span>
+                  <div className="title" style={{ color: th.coverInk }}>
+                    {b.title}
+                  </div>
+                  <div style={{ fontSize: 12, color: th.coverInk }}>♡</div>
+                </div>
+                <div className="book-card-meta">
+                  <div>
+                    <b style={{ fontSize: 14 }}>{b.title}</b>
+                    <div
+                      style={{
+                        fontSize: 12,
+                        color: "var(--ink-faint)",
+                        marginTop: 3,
+                      }}
                     >
-                      {t(STATUS_KEY[b.status])}
-                    </span>
-                    <h2 className="mt-3 font-hand text-3xl font-bold leading-tight text-ink">
-                      {b.title}
-                    </h2>
-                    <p className="mt-2 text-sm text-ink-soft">
                       {t("pagesCount", { count: pages })}
-                    </p>
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        )}
+                    </div>
+                  </div>
+                  <div style={{ display: "flex", gap: 8 }}>
+                    <Link href={`/books/${b.id}`} className="icon-btn">
+                      ✎
+                    </Link>
+                    <Link href={`/books/${b.id}`} className="icon-btn go">
+                      →
+                    </Link>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+
+          <Link href="/books/new" className="new-book-card">
+            <div
+              className="feature-icon rose"
+              style={{ width: 56, height: 56, fontSize: 22 }}
+            >
+              +
+            </div>
+            <div
+              className="script"
+              style={{ fontSize: 26, color: "var(--ink-soft)" }}
+            >
+              {t("newCardTitle")}
+            </div>
+            <div
+              style={{
+                fontSize: 12.5,
+                color: "var(--ink-faint)",
+                maxWidth: "24ch",
+                lineHeight: 1.5,
+              }}
+            >
+              {t("newCardSub")}
+            </div>
+          </Link>
+        </div>
       </main>
-    </div>
+    </>
   );
 }

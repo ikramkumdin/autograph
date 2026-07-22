@@ -116,7 +116,11 @@
     "statusDraft": "ረቂቅ",
     "statusOpen": "ክፍት",
     "statusClosed": "ዝግ",
-    "open": "ክፈት"
+    "open": "ክፈት",
+    "lead": "የእርስዎ ትዝታዎች",
+    "tagline": "አንዱን ይፍጠሩ ከጓደኞችዎ ጋር ያጋሩ።",
+    "newCardTitle": "አዲስ መጽሐፍ ይጀምሩ",
+    "newCardSub": "ለትምህርት ቤት ጓደኞች፣ ለሥራ ባልደረቦች፣ ወይም ለማይረሳው ጉዞ።"
   },
   "NewBook": {
     "title": "መጽሐፍ ይፍጠሩ",

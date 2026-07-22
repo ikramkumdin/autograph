@@ -116,7 +116,11 @@
     "statusDraft": "Draft",
     "statusOpen": "Open",
     "statusClosed": "Closed",
-    "open": "Open"
+    "open": "Open",
+    "lead": "your keepsakes",
+    "tagline": "Create one and share it with friends.",
+    "newCardTitle": "Start a new book",
+    "newCardSub": "For school friends, coworkers, or that one unforgettable trip."
   },
   "NewBook": {
     "title": "Create a book",
