@@ -212,13 +212,15 @@ export default function ResponsesView({
                         {t("addToBook")}
                       </button>
                     )}
-                    <Link
-                      className="btn-dark"
-                      href={`/books/${bookId}/view`}
-                      style={{ fontSize: 12.5, padding: "10px 20px" }}
-                    >
-                      {t("viewInBook")} →
-                    </Link>
+                    {selected.status === "approved" && (
+                      <Link
+                        className="btn-dark"
+                        href={`/books/${bookId}/view?entry=${selected.id}`}
+                        style={{ fontSize: 12.5, padding: "10px 20px" }}
+                      >
+                        {t("viewInBook")} →
+                      </Link>
+                    )}
                   </div>
                 </div>
 

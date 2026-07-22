@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 
 export type FriendPage = {
+  id: string;
   name: string;
   answers: { label: string; value: string }[];
   photos: string[];
@@ -42,14 +43,15 @@ export default function BookViewer({
   title,
   questions,
   pages,
+  initialEntryId,
 }: {
   owner: Owner;
   title: string;
   questions: string[];
   pages: FriendPage[];
+  initialEntryId?: string;
 }) {
   const t = useTranslations("Book");
-  const [flipped, setFlipped] = useState(0);
 
   // Flatten to logical pages, then pair into two-faced sheets.
   const flat: Descriptor[] = [
@@ -63,6 +65,12 @@ export default function BookViewer({
   for (let i = 0; i < flat.length; i += 2) {
     sheets.push({ front: flat[i], back: flat[i + 1] });
   }
+
+  // Open directly to a requested friend's page (deep link from Responses).
+  const j = initialEntryId ? pages.findIndex((p) => p.id === initialEntryId) : -1;
+  const initialFlipped =
+    j < 0 ? 0 : Math.min(Math.ceil((3 + j) / 2), sheets.length);
+  const [flipped, setFlipped] = useState(initialFlipped);
 
   const next = () => setFlipped((f) => Math.min(f + 1, sheets.length));
   const prev = () => setFlipped((f) => Math.max(f - 1, 0));

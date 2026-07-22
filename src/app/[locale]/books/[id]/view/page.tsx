@@ -9,10 +9,13 @@ type Loc = Record<string, string | undefined>;
 
 export default async function BookViewPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ locale: string; id: string }>;
+  searchParams: Promise<{ entry?: string }>;
 }) {
   const { locale, id } = await params;
+  const { entry } = await searchParams;
   setRequestLocale(locale);
   const user = await requireUser(locale);
 
@@ -73,11 +76,13 @@ export default async function BookViewPage({
 
   const pages: FriendPage[] = (
     (entries ?? []) as {
+      id: string;
       signer_name: string;
       answers: { question_id: string; value: string }[];
       media: { kind: string; storage_path: string; meta: Record<string, unknown> }[];
     }[]
   ).map((e) => ({
+    id: e.id,
     name: e.signer_name,
     answers: (e.answers ?? [])
       .map((a) => ({ label: qLabel.get(a.question_id) ?? "", value: String(a.value ?? "").trim() }))
@@ -119,6 +124,7 @@ export default async function BookViewPage({
         }}
         questions={baseQuestions}
         pages={pages}
+        initialEntryId={entry}
       />
     </div>
   );
