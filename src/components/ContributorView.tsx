@@ -62,11 +62,14 @@ export default async function ContributorView({
     sub,
     motto,
   };
-  const note = inviteLabel ? t("inviteFor", { label: inviteLabel }) : book.title;
+  // Strip a leading "for " so a label like "For Lilisho" doesn't read
+  // "A page for For Lilisho".
+  const cleanLabel = inviteLabel?.replace(/^for\s+/i, "").trim();
+  const note = cleanLabel ? t("inviteFor", { label: cleanLabel }) : book.title;
 
   return (
     <div style={{ background: "var(--paper-warm)", minHeight: "100vh" }}>
-      <PublicNav note={note} hideSignIn />
+      <PublicNav note={note} noteClassName="invite-tag" hideSignIn />
       <InviteFlow
         locale={locale}
         book={book}

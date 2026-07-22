@@ -8,9 +8,11 @@ import { routing } from "@/i18n/routing";
 // The design's public nav (landing + auth pages) — logo, language dropdown, Sign In.
 export default function PublicNav({
   note,
+  noteClassName = "nav-note",
   hideSignIn = false,
 }: {
   note?: string;
+  noteClassName?: string;
   hideSignIn?: boolean;
 } = {}) {
   const c = useTranslations("Common");
@@ -26,7 +28,7 @@ export default function PublicNav({
         አutograph <span className="logo-heart">♡</span>
       </Link>
       <div className="nav-actions">
-        {note && <span className="nav-note">{note}</span>}
+        {note && <span className={noteClassName}>{note}</span>}
         <div style={{ position: "relative" }}>
           <button className="pill" onClick={() => setOpen((o) => !o)}>
             🌐 {label} <span className="caret">▾</span>
