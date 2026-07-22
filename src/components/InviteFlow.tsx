@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect, useRef, useState } from "react";
+import { startTransition, useActionState, useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { submitEntry, type SignState } from "@/lib/sign-actions";
 import { downscaleImage, svgToPngFile } from "@/lib/image";
@@ -226,7 +226,7 @@ export default function InviteFlow({
       else if (it.kind === "sticker" && it.emoji) stickerEmojis.push(it.emoji);
     }
     if (stickerEmojis.length) fd.set("stickers_page", stickerEmojis.join(","));
-    dispatch(fd);
+    startTransition(() => dispatch(fd));
   }
 
   // ================= STEP 0 — MEET =================
