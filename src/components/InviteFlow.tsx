@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useRef, useState } from "react";
+import { useActionState, useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { submitEntry, type SignState } from "@/lib/sign-actions";
 import { downscaleImage } from "@/lib/image";
@@ -27,6 +27,8 @@ type Item = {
 
 const STICKER_EMOJIS = ["🌸", "✨", "🦋", "🌙", "☀️", "🍃", "💌", "🎀"];
 const MAX_PHOTOS = 3;
+const MAX_NOTES = 4;
+const MAX_STICKERS = 4;
 
 export default function InviteFlow({
   locale,
@@ -63,7 +65,71 @@ export default function InviteFlow({
   const canvasRef = useRef<HTMLDivElement>(null);
   const drag = useRef<{ id: number; sx: number; sy: number; ox: number; oy: number } | null>(null);
 
+  // --- draft autosave (survives refresh) ---
+  const draftKey = `autograph:draft:${book.id}:${inviteId ?? "public"}`;
+  const restored = useRef(false);
+  const saveReady = useRef(false);
+
+  useEffect(() => {
+    if (restored.current) return;
+    restored.current = true;
+    try {
+      const raw = localStorage.getItem(draftKey);
+      if (!raw) return;
+      const d = JSON.parse(raw) as {
+        answers?: Record<string, string>;
+        items?: Item[];
+        step?: number;
+        qi?: number;
+      };
+      /* eslint-disable react-hooks/set-state-in-effect */
+      if (d.answers) setAnswers(d.answers);
+      if (Array.isArray(d.items)) {
+        setItems(d.items);
+        nextId.current = d.items.reduce((m, i) => Math.max(m, i.id), 0) + 1;
+      }
+      if (d.step === 1 || d.step === 2) setStep(d.step);
+      if (typeof d.qi === "number") setQi(d.qi);
+      /* eslint-enable react-hooks/set-state-in-effect */
+    } catch {
+      /* ignore malformed draft */
+    }
+  }, [draftKey]);
+
+  useEffect(() => {
+    // Skip the first run so we don't clobber a stored draft before restore.
+    if (!saveReady.current) {
+      saveReady.current = true;
+      return;
+    }
+    try {
+      // Photos hold File objects / blob URLs that can't be serialized; persist
+      // only the text-based decorations.
+      const persistItems = items
+        .filter((i) => i.kind === "note" || i.kind === "sticker")
+        .map(({ id, kind, x, y, rot, text, emoji }) => ({ id, kind, x, y, rot, text, emoji }));
+      localStorage.setItem(
+        draftKey,
+        JSON.stringify({ answers, items: persistItems, step, qi }),
+      );
+    } catch {
+      /* storage full / unavailable — ignore */
+    }
+  }, [answers, items, step, qi, draftKey]);
+
+  useEffect(() => {
+    if (state.sent) {
+      try {
+        localStorage.removeItem(draftKey);
+      } catch {
+        /* ignore */
+      }
+    }
+  }, [state.sent, draftKey]);
+
   const ownerName = owner.name || book.title;
+  const noteCount = items.filter((i) => i.kind === "note").length;
+  const stickerCount = items.filter((i) => i.kind === "sticker").length;
 
   // ---- thank-you ----
   if (state.sent) {
@@ -372,9 +438,12 @@ export default function InviteFlow({
           <button
             type="button"
             className="tool"
+            disabled={noteCount >= MAX_NOTES}
             onClick={() =>
+              noteCount < MAX_NOTES &&
               addItem({ kind: "note", text: "", x: 200, y: 200, rot: 2 })
             }
+            style={{ opacity: noteCount >= MAX_NOTES ? 0.45 : 1, cursor: noteCount >= MAX_NOTES ? "default" : "pointer" }}
           >
             <div style={{ fontSize: 16 }}>✎</div>
             <div style={{ font: "500 11px var(--font-body)", color: "var(--ink-mute)", marginTop: 4 }}>
@@ -382,12 +451,20 @@ export default function InviteFlow({
             </div>
           </button>
         </div>
-        <div style={{ font: "600 13px var(--font-body)", marginTop: 8 }}>{t("stickersLabel")}</div>
-        <div className="sticker-tray">
+        <div style={{ font: "600 13px var(--font-body)", marginTop: 8 }}>
+          {t("stickersLabel")} · {stickerCount}/{MAX_STICKERS}
+        </div>
+        <div
+          className="sticker-tray"
+          style={{ opacity: stickerCount >= MAX_STICKERS ? 0.45 : 1 }}
+        >
           {STICKER_EMOJIS.map((em) => (
             <span
               key={em}
-              onClick={() => addItem({ kind: "sticker", emoji: em, x: 60, y: 200, rot: Math.round((em.charCodeAt(0) % 24) - 12) })}
+              onClick={() =>
+                stickerCount < MAX_STICKERS &&
+                addItem({ kind: "sticker", emoji: em, x: 60, y: 200, rot: Math.round((em.charCodeAt(0) % 24) - 12) })
+              }
             >
               {em}
             </span>
