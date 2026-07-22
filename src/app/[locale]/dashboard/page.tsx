@@ -4,6 +4,7 @@ import AppNav from "@/components/AppNav";
 import { requireUser } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { getTheme } from "@/lib/themes";
+import { getOwnerAvatar } from "@/lib/avatar";
 
 type BookRow = {
   id: string;
@@ -33,7 +34,8 @@ export default async function Dashboard({
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  await requireUser(locale);
+  const user = await requireUser(locale);
+  const avatarUrl = await getOwnerAvatar(user.id);
 
   const supabase = await createClient();
   const { data } = await supabase
@@ -66,7 +68,7 @@ export default async function Dashboard({
 
   return (
     <>
-      <AppNav locale={locale} />
+      <AppNav locale={locale} avatarUrl={avatarUrl} />
       <main className="page-bg" style={{ padding: "40px 48px 56px" }}>
         <div className="books-head">
           <div>

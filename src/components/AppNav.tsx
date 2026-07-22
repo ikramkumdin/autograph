@@ -7,7 +7,13 @@ import { routing } from "@/i18n/routing";
 import { signOut } from "@/lib/actions";
 
 // The design's signed-in nav (app-nav): logo, language dropdown, log out, avatar.
-export default function AppNav({ locale }: { locale: string }) {
+export default function AppNav({
+  locale,
+  avatarUrl,
+}: {
+  locale: string;
+  avatarUrl?: string | null;
+}) {
   const c = useTranslations("Common");
   const active = useLocale();
   const router = useRouter();
@@ -69,7 +75,18 @@ export default function AppNav({ locale }: { locale: string }) {
             {c("logout")}
           </button>
         </form>
-        <div className="avatar" />
+        <div
+          className="avatar"
+          style={
+            avatarUrl
+              ? {
+                  backgroundImage: `url(${avatarUrl})`,
+                  backgroundSize: "cover",
+                  backgroundPosition: "center",
+                }
+              : undefined
+          }
+        />
       </div>
     </header>
   );

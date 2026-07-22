@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import PublicNav from "@/components/PublicNav";
 import { THEMES, DECO } from "@/lib/landingThemes";
+import { decoStyle as cssStringToObject } from "@/lib/deco";
 
 export default function DesignHome() {
   const t = useTranslations("Landing");
@@ -297,19 +298,4 @@ export default function DesignHome() {
       </footer>
     </div>
   );
-}
-
-// Convert an inline CSS string (from the design DECO data) to a style object.
-function cssStringToObject(css: string): React.CSSProperties {
-  const out: Record<string, string> = {};
-  for (const decl of css.split(";")) {
-    const idx = decl.indexOf(":");
-    if (idx === -1) continue;
-    const prop = decl.slice(0, idx).trim();
-    const val = decl.slice(idx + 1).trim();
-    if (!prop) continue;
-    const camel = prop.replace(/-([a-z])/g, (_, c) => c.toUpperCase());
-    out[camel] = val;
-  }
-  return out as React.CSSProperties;
 }
