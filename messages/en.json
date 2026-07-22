@@ -290,5 +290,27 @@
     "empty": "No pages yet — share your book to collect memories!",
     "backToBook": "Back to book",
     "pending": "{n} awaiting your approval"
+  },
+  "Responses": {
+    "tabSetup": "Setup",
+    "tabResponses": "Responses",
+    "tabBook": "The book",
+    "byPerson": "By person",
+    "byQuestion": "By question",
+    "export": "Export answers",
+    "searchPeople": "Search people…",
+    "inBook": "In book",
+    "new": "New",
+    "hidden": "Hidden",
+    "answers": "{n, plural, =1 {1 answer} other {# answers}}",
+    "signedOn": "signed {date}",
+    "hideFromBook": "Hide from book",
+    "addToBook": "Add to book",
+    "viewInBook": "View page in book",
+    "empty": "No responses yet — share your book to collect memories!",
+    "noneSelected": "Select someone to see their page.",
+    "photoTag": "photo",
+    "noteTag": "note",
+    "count": "{n} responses"
   }
 }

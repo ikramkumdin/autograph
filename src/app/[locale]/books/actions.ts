@@ -91,6 +91,25 @@ export async function createInvite(
 }
 
 const QUESTION_TYPES = ["text", "long_text", "date", "choice"] as const;
+const ENTRY_STATUSES = ["pending", "approved", "hidden"] as const;
+
+// Owner moderates a friend's submission: add to the book, or hide it.
+export async function setEntryStatus(
+  locale: string,
+  bookId: string,
+  entryId: string,
+  status: (typeof ENTRY_STATUSES)[number],
+) {
+  if (!ENTRY_STATUSES.includes(status)) return;
+  const supabase = await createClient();
+  await supabase
+    .from("entries")
+    .update({ status })
+    .eq("id", entryId)
+    .eq("book_id", bookId);
+  revalidatePath(`/${locale}/books/${bookId}/responses`);
+  revalidatePath(`/${locale}/books/${bookId}/view`);
+}
 
 export async function addQuestion(
   locale: string,

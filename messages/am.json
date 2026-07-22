@@ -290,5 +290,27 @@
     "empty": "እስካሁን ገጽ የለም — ትዝታዎችን ለመሰብሰብ መጽሐፍዎን ያጋሩ!",
     "backToBook": "ወደ መጽሐፉ ተመለስ",
     "pending": "{n} ማጽደቅዎን በመጠበቅ ላይ"
+  },
+  "Responses": {
+    "tabSetup": "ማዘጋጀት",
+    "tabResponses": "ምላሾች",
+    "tabBook": "መጽሐፉ",
+    "byPerson": "በሰው",
+    "byQuestion": "በጥያቄ",
+    "export": "መልሶችን አውርድ",
+    "searchPeople": "ሰዎችን ይፈልጉ…",
+    "inBook": "በመጽሐፉ ውስጥ",
+    "new": "አዲስ",
+    "hidden": "ተደብቋል",
+    "answers": "{n, plural, =1 {1 መልስ} other {# መልሶች}}",
+    "signedOn": "የተፈረመው {date}",
+    "hideFromBook": "ከመጽሐፉ ደብቅ",
+    "addToBook": "ወደ መጽሐፉ ጨምር",
+    "viewInBook": "ገጹን በመጽሐፉ ውስጥ ይመልከቱ",
+    "empty": "እስካሁን ምላሽ የለም — ትዝታዎችን ለመሰብሰብ መጽሐፍዎን ያጋሩ!",
+    "noneSelected": "ገጻቸውን ለማየት አንድ ሰው ይምረጡ።",
+    "photoTag": "ፎቶ",
+    "noteTag": "ማስታወሻ",
+    "count": "{n} ምላሾች"
   }
 }

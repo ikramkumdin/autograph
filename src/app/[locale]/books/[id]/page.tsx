@@ -107,6 +107,7 @@ export default async function BookEditor({
   const c = await getTranslations("Common");
   const d = await getTranslations("Dashboard");
   const bk = await getTranslations("Book");
+  const rs = await getTranslations("Responses");
 
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
   const shareUrl = `${siteUrl}/${book.default_locale}/b/${book.share_slug}`;
@@ -197,6 +198,13 @@ export default async function BookEditor({
             ← {t("backToBooks")}
           </Link>
           <div style={{ display: "flex", gap: 10 }}>
+            <Link
+              href={`/books/${book.id}/responses`}
+              className="btn-outline"
+              style={{ padding: "9px 22px", fontSize: 13 }}
+            >
+              {rs("tabResponses")}
+            </Link>
             <Link
               href={`/books/${book.id}/view`}
               className="btn-outline"
