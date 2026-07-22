@@ -278,10 +278,12 @@ export async function saveIntro(
   // Replace the answers to the intro questions.
   const { data: introQs } = await supabase
     .from("questions")
-    .select("id")
+    .select("id, position")
     .eq("book_id", bookId)
-    .eq("is_intro", true);
-  const qIds = (introQs ?? []).map((q) => q.id as string);
+    .eq("is_intro", true)
+    .order("position");
+  const qRows = (introQs ?? []) as { id: string; position: number }[];
+  const qIds = qRows.map((q) => q.id);
 
   if (qIds.length) {
     await supabase.from("answers").delete().eq("entry_id", entryId).in(
@@ -297,6 +299,18 @@ export async function saveIntro(
       .filter((r) => r.value.length > 0);
     if (rows.length) await supabase.from("answers").insert(rows);
   }
+
+  // Denormalize a public intro blurb onto the book so anonymous friends can see
+  // it (RLS blocks anon from reading intro answers directly). Position 2 is the
+  // seeded "A little about me" prompt.
+  const aboutQid = qRows.find((q) => q.position === 2)?.id ?? qRows[2]?.id;
+  const introText = aboutQid
+    ? String(formData.get(`q_${aboutQid}`) ?? "").trim()
+    : "";
+  await supabase
+    .from("books")
+    .update({ intro_text: introText || null })
+    .eq("id", bookId);
 
   // Optional photo upload.
   const photo = formData.get("photo");
@@ -317,6 +331,11 @@ export async function saveIntro(
         kind: "photo",
         storage_path: pub.publicUrl,
       });
+      // Public cover mirror so friends see the owner's photo (RLS-safe).
+      await supabase
+        .from("books")
+        .update({ cover_url: pub.publicUrl })
+        .eq("id", bookId);
     }
   }
 
