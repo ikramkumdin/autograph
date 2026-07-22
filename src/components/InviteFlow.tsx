@@ -3,6 +3,7 @@
 import { useActionState, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { submitEntry, type SignState } from "@/lib/sign-actions";
+import { downscaleImage } from "@/lib/image";
 import type { SignQuestion } from "@/components/SignForm";
 
 type Owner = {
@@ -84,19 +85,22 @@ export default function InviteFlow({
   function addItem(it: Omit<Item, "id">) {
     setItems((prev) => [...prev, { ...it, id: nextId.current++ }]);
   }
-  function addFiles(files: FileList | null) {
+  async function addFiles(files: FileList | null) {
     if (!files) return;
-    [...files].forEach((f, k) => {
-      if (!f.type.startsWith("image/")) return;
+    let k = 0;
+    for (const f of [...files]) {
+      if (!f.type.startsWith("image/")) continue;
+      const small = await downscaleImage(f);
       addItem({
         kind: "photo",
-        file: f,
-        url: URL.createObjectURL(f),
+        file: small,
+        url: URL.createObjectURL(small),
         x: 150 + k * 26,
         y: 120 + k * 26,
         rot: Math.round((k % 2 ? 1 : -1) * 3),
       });
-    });
+      k++;
+    }
   }
   function onDown(id: number, e: React.PointerEvent) {
     e.preventDefault();

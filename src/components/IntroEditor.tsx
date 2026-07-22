@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { saveIntro } from "@/app/[locale]/books/actions";
+import { downscaleImage } from "@/lib/image";
 
 export type IntroField = {
   id: string;
@@ -34,9 +35,15 @@ export default function IntroEditor({
   const set = (id: string, v: string) =>
     setVals((prev) => ({ ...prev, [id]: v }));
 
-  function onFile(e: React.ChangeEvent<HTMLInputElement>) {
+  async function onFile(e: React.ChangeEvent<HTMLInputElement>) {
     const f = e.target.files?.[0];
-    if (f) setPhoto(URL.createObjectURL(f));
+    if (!f) return;
+    const small = await downscaleImage(f);
+    // Put the compressed image back into the input so the form submits it.
+    const dt = new DataTransfer();
+    dt.items.add(small);
+    if (fileRef.current) fileRef.current.files = dt.files;
+    setPhoto(URL.createObjectURL(small));
   }
 
   // Positional roles (intro questions are seeded in a fixed order).
