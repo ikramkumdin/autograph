@@ -231,3 +231,11 @@ body {
     animation: none;
   }
 }
+
+/* Hide the native disclosure triangle on the design's "Add a question" toggle. */
+summary.q-add {
+  list-style: none;
+}
+summary.q-add::-webkit-details-marker {
+  display: none;
+}

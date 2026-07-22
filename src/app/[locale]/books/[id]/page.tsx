@@ -2,13 +2,12 @@ import { notFound } from "next/navigation";
 import QRCode from "qrcode";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import AppHeader from "@/components/AppHeader";
+import AppNav from "@/components/AppNav";
 import CopyButton from "@/components/CopyButton";
-import EditorTabs from "@/components/EditorTabs";
 import QuestionBuilder from "@/components/QuestionBuilder";
 import QuestionList from "@/components/QuestionList";
-import ThemedSurface from "@/components/ThemedSurface";
 import { requireUser } from "@/lib/auth";
+import { getOwnerAvatar } from "@/lib/avatar";
 import { createClient } from "@/lib/supabase/server";
 import {
   createInvite,
@@ -32,6 +31,7 @@ type Book = {
 };
 
 const STATUSES = ["draft", "open", "closed"] as const;
+const STAR_LEFT = ["6%", "34%", "62%", "88%"];
 
 export default async function BookEditor({
   params,
@@ -104,52 +104,7 @@ export default async function BookEditor({
   const shareUrl = `${siteUrl}/${book.default_locale}/b/${book.share_slug}`;
   const qr = await QRCode.toDataURL(shareUrl, { margin: 1, width: 220 });
   const text = (p: Loc) => p?.[book.default_locale] ?? p?.en ?? p?.am ?? "";
-
-  const introPanel = (
-    <section>
-      <p className="mb-3 text-sm text-ink-soft">{t("introHint")}</p>
-      {hasIntro ? (
-        <div className="rounded-2xl border border-black/10 bg-paper-2 p-5 card-lift">
-          <div className="flex items-center gap-3">
-            {introPhoto && (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={introPhoto}
-                alt=""
-                className="h-14 w-14 rounded-full border-2 border-white object-cover"
-              />
-            )}
-            <span className="font-hand text-2xl font-bold text-ink">
-              {introEntry!.signer_name}
-            </span>
-            <Link
-              href={`/books/${book.id}/intro`}
-              className="ml-auto rounded-full border border-black/15 px-4 py-1.5 text-sm font-medium text-ink-soft hover:text-ink"
-            >
-              {t("introEdit")}
-            </Link>
-          </div>
-          {introFilled.length > 0 && (
-            <dl className="mt-3 space-y-2">
-              {introFilled.map((r, i) => (
-                <div key={i}>
-                  <dt className="text-xs text-ink-soft">{text(r.prompt)}</dt>
-                  <dd className="text-ink">{r.answer}</dd>
-                </div>
-              ))}
-            </dl>
-          )}
-        </div>
-      ) : (
-        <Link
-          href={`/books/${book.id}/intro`}
-          className="card-lift inline-flex rounded-full border border-black/15 bg-paper-2 px-4 py-2 text-sm font-medium text-ink hover:bg-ink hover:text-paper-2"
-        >
-          {t("introEdit")} →
-        </Link>
-      )}
-    </section>
-  );
+  const avatarUrl = introPhoto ?? (await getOwnerAvatar(user.id));
 
   const typeLabel: Record<QType, string> = {
     text: t("qTypeText"),
@@ -157,7 +112,6 @@ export default async function BookEditor({
     date: t("qTypeDate"),
     choice: t("qTypeChoice"),
   };
-
   const questionItems = (questions ?? []).map((q: Question) => ({
     id: q.id,
     label: text(q.prompt),
@@ -165,180 +119,369 @@ export default async function BookEditor({
     required: q.required,
   }));
 
-  const questionsPanel = (
-    <section>
-      <p className="mb-3 text-sm text-ink-soft">{t("questionsHint")}</p>
-      <QuestionBuilder
-        locale={locale}
-        bookId={book.id}
-        defaultLocale={book.default_locale}
-      />
-      <div className="mt-4">
-        <QuestionList
-          key={questionItems.map((q) => q.id).join("|")}
-          locale={locale}
-          bookId={book.id}
-          items={questionItems}
-        />
-      </div>
-    </section>
-  );
-
-  const invitesPanel = (
-    <section>
-      <p className="mb-3 text-sm text-ink-soft">{t("invitesHint")}</p>
-      <form
-        action={createInvite.bind(null, locale, book.id)}
-        className="mb-4 flex gap-2"
-      >
-        <input
-          name="label"
-          required
-          maxLength={60}
-          placeholder={t("inviteLabelPlaceholder")}
-          className="flex-1 rounded-xl border border-black/15 bg-paper-2 px-4 py-2.5 text-ink outline-none focus:border-ink/40"
-        />
-        <button className="card-lift rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-paper-2">
-          + {t("addInvite")}
-        </button>
-      </form>
-      {(invites ?? []).length === 0 ? (
-        <p className="text-sm text-ink-soft">{t("noInvites")}</p>
-      ) : (
-        <ul className="space-y-2">
-          {(invites as Invite[]).map((inv) => {
-            const inviteUrl = `${siteUrl}/${book.default_locale}/i/${inv.token}`;
-            return (
-              <li
-                key={inv.id}
-                className="flex flex-wrap items-center gap-3 rounded-lg border border-black/10 bg-paper-2 px-4 py-2.5"
-              >
-                <span className="font-hand text-xl font-bold text-ink">
-                  {inv.label}
-                </span>
-                <code className="text-xs text-ink-soft">/i/{inv.token}</code>
-                <div className="ml-auto flex items-center gap-2">
-                  <CopyButton value={inviteUrl} label={t("copyLink")} />
-                  <form action={revokeInvite.bind(null, locale, book.id, inv.id)}>
-                    <button className="rounded-full border border-black/15 px-3 py-1.5 text-sm text-ink-soft hover:text-rose">
-                      {t("revoke")}
-                    </button>
-                  </form>
-                </div>
-              </li>
-            );
-          })}
-        </ul>
-      )}
-    </section>
-  );
-
-  const sharePanel = (
-    <section className="space-y-6">
-      <div>
-        <p className="mb-2 text-sm text-ink-soft">{t("statusHint")}</p>
-        <div className="inline-flex gap-2">
-          {STATUSES.map((s) => (
-            <form key={s} action={setBookStatus.bind(null, locale, book.id, s)}>
-              <button
-                className={`rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${
-                  book.status === s
-                    ? "bg-ink text-paper-2"
-                    : "border border-black/15 bg-paper-2 text-ink-soft hover:text-ink"
-                }`}
-              >
-                {d(
-                  s === "draft"
-                    ? "statusDraft"
-                    : s === "open"
-                      ? "statusOpen"
-                      : "statusClosed",
-                )}
-              </button>
-            </form>
-          ))}
-        </div>
-      </div>
-      <div className="rounded-2xl border border-black/10 bg-paper-2 p-5 card-lift">
-        <p className="mb-3 text-sm text-ink-soft">{t("shareHint")}</p>
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={qr}
-            alt={t("qrAlt")}
-            width={120}
-            height={120}
-            className="h-28 w-28 rounded-lg border border-black/10 bg-white"
-          />
-          <div className="flex-1">
-            <code className="block break-all rounded-lg bg-ink/5 px-3 py-2 text-sm text-ink">
-              {shareUrl}
-            </code>
-            <div className="mt-2">
-              <CopyButton value={shareUrl} label={t("copyLink")} />
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-
-  const tabs = [
-    { id: "intro", label: t("tabIntro"), done: hasIntro },
-    { id: "questions", label: t("tabQuestions"), done: true },
-    { id: "invites", label: t("tabInvites"), done: (invites ?? []).length > 0 },
-    { id: "share", label: t("tabShare"), done: book.status === "open" },
+  const steps = [
+    { label: t("tabIntro"), done: hasIntro },
+    { label: t("tabQuestions"), done: (questions ?? []).length > 0 },
+    { label: t("tabInvites"), done: (invites ?? []).length > 0 },
+    { label: t("tabShare"), done: book.status === "open" },
   ];
+  const doneCount = steps.filter((s) => s.done).length;
+  const allDone = doneCount === steps.length;
+
+  const statusNote =
+    book.status === "open"
+      ? d("statusOpen")
+      : book.status === "closed"
+        ? d("statusClosed")
+        : d("statusDraft");
 
   return (
-    <ThemedSurface themeId={book.theme} className="flex flex-1 flex-col bg-paper text-ink">
-      <AppHeader locale={locale} />
-      <main className="mx-auto w-full max-w-3xl px-5 pb-24">
-        <div className="flex items-center justify-between">
-          <Link href="/dashboard" className="text-sm text-ink-soft hover:text-ink">
+    <>
+      <AppNav
+        locale={locale}
+        avatarUrl={avatarUrl}
+        note={`${book.title} · ${statusNote}`}
+      />
+      <main
+        className="page-bg"
+        style={{
+          padding: "32px 48px 80px",
+          display: "flex",
+          flexDirection: "column",
+          gap: 28,
+        }}
+      >
+        {/* top actions */}
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+          }}
+        >
+          <Link
+            href="/dashboard"
+            style={{ color: "var(--rose)", fontSize: 14, fontWeight: 500 }}
+          >
             ← {t("backToBooks")}
           </Link>
           <Link
             href={`/books/${book.id}/theme`}
-            className="rounded-full border border-black/15 px-3 py-1.5 text-sm text-ink-soft hover:text-ink"
+            className="btn-outline"
+            style={{ padding: "9px 22px", fontSize: 13 }}
           >
             {t("changeTheme")}
           </Link>
         </div>
 
-        {/* Title (always editable) */}
-        <form
-          action={updateBookTitle.bind(null, locale, book.id)}
-          className="mt-3 mb-7 flex items-end gap-3"
-        >
-          <div className="flex-1">
-            <label className="text-sm font-medium text-ink-soft">
-              {t("titleLabel")}
-            </label>
+        {/* title */}
+        <section>
+          <div className="label">{t("titleLabel")}</div>
+          <form
+            action={updateBookTitle.bind(null, locale, book.id)}
+            className="title-row"
+          >
             <input
+              className="title-input"
               name="title"
               defaultValue={book.title}
               maxLength={80}
-              className="mt-1 w-full rounded-xl border border-black/15 bg-paper-2 px-4 py-2.5 font-hand text-3xl font-bold text-ink outline-none focus:border-ink/40"
             />
-          </div>
-          <button className="card-lift rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-paper-2">
-            {c("save")}
-          </button>
-        </form>
+            <button
+              className="btn-rose"
+              type="submit"
+              style={{ border: "none", cursor: "pointer", padding: "15px 34px" }}
+            >
+              {c("save")}
+            </button>
+          </form>
+        </section>
 
-        <EditorTabs
-          tabs={tabs}
-          setupLabel={t("setupTitle")}
-          readyLabel={t("ready")}
-          panels={{
-            intro: introPanel,
-            questions: questionsPanel,
-            invites: invitesPanel,
-            share: sharePanel,
-          }}
-        />
+        {/* tracker */}
+        <section className="tracker">
+          <div className="tracker-top">
+            <div className="script" style={{ fontSize: 26 }}>
+              <span style={{ color: "#c9a53c" }}>★</span>{" "}
+              {allDone ? t("ready") : t("setupTitle")}
+            </div>
+            <span
+              className="chip-tag"
+              style={{
+                background: "#fff",
+                border: "1px solid var(--line-strong)",
+                fontSize: 13,
+                fontWeight: 600,
+                padding: "6px 16px",
+              }}
+            >
+              {doneCount}/{steps.length}
+            </span>
+          </div>
+          <div className="tracker-line">
+            {steps.map((s, i) => (
+              <div
+                key={i}
+                className="tracker-star"
+                style={{
+                  left: STAR_LEFT[i],
+                  ...(s.done
+                    ? {}
+                    : {
+                        background: "#efe7db",
+                        borderColor: "#e0d5c4",
+                        color: "#c4b8a5",
+                      }),
+                }}
+              >
+                ★
+              </div>
+            ))}
+            <div style={{ position: "absolute", right: 2, top: 2, fontSize: 18 }}>
+              ⚑
+            </div>
+          </div>
+          <div style={{ display: "flex", marginTop: 4, fontSize: 13 }}>
+            {steps.map((s, i) => (
+              <div
+                key={i}
+                style={{
+                  width: "12%",
+                  marginLeft: i === 0 ? "2%" : i === 3 ? "14%" : "16%",
+                  textAlign: "center",
+                  fontWeight: s.done ? 600 : 400,
+                  color: s.done ? "var(--ink)" : "var(--ink-faint)",
+                }}
+              >
+                {s.label}
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* intro */}
+        <section>
+          <div className="label" style={{ fontSize: 13.5, marginBottom: 12 }}>
+            {t("introHint")}
+          </div>
+          <div className="card" style={{ padding: "30px 36px" }}>
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: 16,
+                marginBottom: introFilled.length ? 22 : 0,
+              }}
+            >
+              <div
+                className="avatar"
+                style={{
+                  width: 56,
+                  height: 56,
+                  borderWidth: 2,
+                  ...(introPhoto
+                    ? {
+                        backgroundImage: `url(${introPhoto})`,
+                        backgroundSize: "cover",
+                        backgroundPosition: "center",
+                      }
+                    : {}),
+                }}
+              />
+              <div className="script" style={{ fontSize: 30 }}>
+                {introEntry?.signer_name || book.title}
+              </div>
+              <Link
+                className="btn-outline"
+                href={`/books/${book.id}/intro`}
+                style={{ marginLeft: "auto", padding: "10px 24px", fontSize: 13 }}
+              >
+                {t("introEdit")} →
+              </Link>
+            </div>
+            {introFilled.length > 0 && (
+              <div
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: "1fr 1fr",
+                  gap: "18px 40px",
+                }}
+              >
+                {introFilled.map((r, i) => (
+                  <div key={i}>
+                    <div
+                      className="label"
+                      style={{ color: "#a5998a", marginBottom: 3 }}
+                    >
+                      {text(r.prompt)}
+                    </div>
+                    <div
+                      style={{
+                        fontSize: 15,
+                        lineHeight: 1.6,
+                        color: "var(--ink-soft)",
+                      }}
+                    >
+                      {r.answer}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </section>
+
+        {/* questions */}
+        <section>
+          <div className="label" style={{ fontSize: 13.5, marginBottom: 12 }}>
+            {t("questionsHint")}
+          </div>
+          <QuestionBuilder
+            locale={locale}
+            bookId={book.id}
+            defaultLocale={book.default_locale}
+          />
+          <QuestionList
+            key={questionItems.map((q) => q.id).join("|")}
+            locale={locale}
+            bookId={book.id}
+            items={questionItems}
+          />
+        </section>
+
+        {/* invites */}
+        <section>
+          <div className="label" style={{ fontSize: 13.5, marginBottom: 12 }}>
+            {t("invitesHint")}
+          </div>
+          <form
+            action={createInvite.bind(null, locale, book.id)}
+            style={{ display: "flex", gap: 10, marginBottom: 14 }}
+          >
+            <input
+              name="label"
+              required
+              maxLength={60}
+              placeholder={t("inviteLabelPlaceholder")}
+              className="input"
+              style={{ flex: 1 }}
+            />
+            <button
+              className="btn-rose"
+              type="submit"
+              style={{ border: "none", cursor: "pointer", whiteSpace: "nowrap" }}
+            >
+              + {t("addInvite")}
+            </button>
+          </form>
+          {(invites ?? []).length === 0 ? (
+            <p style={{ fontSize: 13.5, color: "var(--ink-faint)" }}>
+              {t("noInvites")}
+            </p>
+          ) : (
+            <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+              {(invites as Invite[]).map((inv) => {
+                const inviteUrl = `${siteUrl}/${book.default_locale}/i/${inv.token}`;
+                return (
+                  <div key={inv.id} className="q-row">
+                    <span className="q" style={{ fontWeight: 500 }}>
+                      {inv.label}
+                    </span>
+                    <code style={{ fontSize: 12, color: "var(--ink-faint)" }}>
+                      /i/{inv.token}
+                    </code>
+                    <span className="spacer" />
+                    <CopyButton value={inviteUrl} label={t("copyLink")} />
+                    <form action={revokeInvite.bind(null, locale, book.id, inv.id)}>
+                      <button
+                        className="chip-tag"
+                        type="submit"
+                        style={{ cursor: "pointer" }}
+                      >
+                        {t("revoke")}
+                      </button>
+                    </form>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </section>
+
+        {/* share + status */}
+        <section>
+          <div className="label" style={{ fontSize: 13.5, marginBottom: 12 }}>
+            {t("statusHint")}
+          </div>
+          <div className="filters">
+            {STATUSES.map((s) => (
+              <form key={s} action={setBookStatus.bind(null, locale, book.id, s)}>
+                <button
+                  type="submit"
+                  className={`filter${book.status === s ? " active" : ""}`}
+                  style={{ cursor: "pointer" }}
+                >
+                  {d(
+                    s === "draft"
+                      ? "statusDraft"
+                      : s === "open"
+                        ? "statusOpen"
+                        : "statusClosed",
+                  )}
+                </button>
+              </form>
+            ))}
+          </div>
+          <div
+            className="card"
+            style={{ padding: "26px 30px", marginTop: 16 }}
+          >
+            <div style={{ fontSize: 13.5, color: "var(--ink-faint)", marginBottom: 16 }}>
+              {t("shareHint")}
+            </div>
+            <div
+              style={{
+                display: "flex",
+                gap: 24,
+                alignItems: "center",
+                flexWrap: "wrap",
+              }}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={qr}
+                alt={t("qrAlt")}
+                width={120}
+                height={120}
+                style={{
+                  width: 120,
+                  height: 120,
+                  borderRadius: 12,
+                  border: "1px solid var(--line)",
+                  background: "#fff",
+                }}
+              />
+              <div style={{ flex: "1 1 260px" }}>
+                <code
+                  style={{
+                    display: "block",
+                    wordBreak: "break-all",
+                    background: "var(--paper-card)",
+                    borderRadius: 10,
+                    padding: "10px 14px",
+                    fontSize: 13,
+                    color: "var(--ink)",
+                  }}
+                >
+                  {shareUrl}
+                </code>
+                <div style={{ marginTop: 10 }}>
+                  <CopyButton value={shareUrl} label={t("copyLink")} />
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
       </main>
-    </ThemedSurface>
+    </>
   );
 }

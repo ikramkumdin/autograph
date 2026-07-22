@@ -64,9 +64,9 @@ export default function QuestionList({
   }
 
   return (
-    <ol className="space-y-2">
+    <div className="q-rows">
       {items.map((q, i) => (
-        <li
+        <div
           key={q.id}
           draggable
           onDragStart={() => setDragId(q.id)}
@@ -78,35 +78,32 @@ export default function QuestionList({
             setDragId(null);
             persist(items);
           }}
-          className={`flex items-center gap-2 rounded-lg border border-black/10 bg-paper-2 px-3 py-2.5 ${
-            dragId === q.id ? "opacity-50" : ""
-          }`}
+          className="q-row"
+          style={{ opacity: dragId === q.id ? 0.5 : 1 }}
         >
-          <span
-            className="cursor-grab select-none text-lg leading-none text-ink-soft"
-            aria-hidden
-            title="Drag to reorder"
-          >
+          <span className="grip" title="Drag to reorder" aria-hidden>
             ⠿
           </span>
-          <span className="font-hand text-xl text-ink-soft">{i + 1}.</span>
-          <span className="min-w-0 flex-1 truncate text-ink">{q.label}</span>
-          <span className="rounded-full bg-ink/5 px-2 py-0.5 text-xs text-ink-soft">
-            {q.typeLabel}
-          </span>
-          {q.required && (
-            <span className="rounded-full bg-rose/20 px-2 py-0.5 text-xs text-ink-soft">
-              {t("required")}
-            </span>
-          )}
-          {/* touch / keyboard fallback */}
-          <span className="flex flex-col leading-none">
+          <span className="num">{i + 1}.</span>
+          <span className="q">{q.label}</span>
+          <span className="spacer" />
+          <span className="chip-tag">{q.typeLabel}</span>
+          {q.required && <span className="chip-req">{t("required")}</span>}
+          <span
+            style={{
+              color: "#a5998a",
+              fontSize: 11,
+              display: "flex",
+              flexDirection: "column",
+              lineHeight: 1,
+            }}
+          >
             <button
               type="button"
               onClick={() => nudge(i, -1)}
               disabled={i === 0}
               aria-label="Move up"
-              className="px-1 text-xs text-ink-soft hover:text-ink disabled:opacity-30"
+              style={{ opacity: i === 0 ? 0.3 : 1 }}
             >
               ▲
             </button>
@@ -115,7 +112,7 @@ export default function QuestionList({
               onClick={() => nudge(i, 1)}
               disabled={i === items.length - 1}
               aria-label="Move down"
-              className="px-1 text-xs text-ink-soft hover:text-ink disabled:opacity-30"
+              style={{ opacity: i === items.length - 1 ? 0.3 : 1 }}
             >
               ▼
             </button>
@@ -125,12 +122,13 @@ export default function QuestionList({
             onClick={() => remove(q.id)}
             aria-label={t("qDelete")}
             title={t("qDelete")}
-            className="rounded-full border border-black/15 px-2 py-0.5 text-sm text-ink-soft hover:text-rose"
+            className="icon-btn"
+            style={{ width: 28, height: 28, fontSize: 11 }}
           >
             ✕
           </button>
-        </li>
+        </div>
       ))}
-    </ol>
+    </div>
   );
 }

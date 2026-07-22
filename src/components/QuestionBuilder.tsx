@@ -24,66 +24,70 @@ export default function QuestionBuilder({
   const [type, setType] = useState<string>("text");
 
   return (
-    <details className="mt-4 rounded-2xl border border-dashed border-black/25 bg-paper-2/60 p-4">
-      <summary className="cursor-pointer font-hand text-2xl font-bold text-ink">
-        + {t("qNew")}
+    <details style={{ marginBottom: 16 }}>
+      <summary
+        className="q-add"
+        style={{ width: "100%", cursor: "pointer", listStyle: "none" }}
+      >
+        <span style={{ color: "var(--rose)", fontSize: 13 }}>▸</span> +{" "}
+        {t("qNew")}
       </summary>
       <form
         action={addQuestion.bind(null, locale, bookId, defaultLocale)}
-        className="mt-4 flex flex-col gap-3"
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          gap: 14,
+          marginTop: 14,
+        }}
+        className="card"
       >
-        <div className="flex flex-col gap-1.5">
-          <label className="text-sm font-medium text-ink-soft">
-            {t("qPrompt")}
-          </label>
-          <input
-            name="prompt"
-            required
-            maxLength={200}
-            className="rounded-xl border border-black/15 bg-white px-4 py-2.5 text-ink outline-none focus:border-ink/40"
-          />
-        </div>
+        <div style={{ padding: "22px 24px", display: "grid", gap: 14 }}>
+          <div>
+            <div className="label">{t("qPrompt")}</div>
+            <input name="prompt" required maxLength={200} className="input" />
+          </div>
 
-        <div className="flex flex-wrap items-center gap-4">
-          <div className="flex flex-col gap-1.5">
-            <label className="text-sm font-medium text-ink-soft">
-              {t("qType")}
-            </label>
-            <select
-              name="type"
-              value={type}
-              onChange={(e) => setType(e.target.value)}
-              className="rounded-xl border border-black/15 bg-white px-3 py-2.5 text-ink outline-none focus:border-ink/40"
+          <div
+            style={{ display: "flex", flexWrap: "wrap", alignItems: "flex-end", gap: 18 }}
+          >
+            <div>
+              <div className="label">{t("qType")}</div>
+              <select
+                name="type"
+                value={type}
+                onChange={(e) => setType(e.target.value)}
+                className="input"
+                style={{ minWidth: 170 }}
+              >
+                {TYPES.map((ty) => (
+                  <option key={ty.value} value={ty.value}>
+                    {t(ty.key)}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <label
+              style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 14, paddingBottom: 12 }}
             >
-              {TYPES.map((ty) => (
-                <option key={ty.value} value={ty.value}>
-                  {t(ty.key)}
-                </option>
-              ))}
-            </select>
-          </div>
-          <label className="mt-6 flex items-center gap-2 text-sm text-ink">
-            <input type="checkbox" name="required" className="h-4 w-4" />
-            {t("qRequired")}
-          </label>
-        </div>
-
-        {type === "choice" && (
-          <div className="flex flex-col gap-1.5">
-            <label className="text-sm font-medium text-ink-soft">
-              {t("qOptions")}
+              <input type="checkbox" name="required" /> {t("qRequired")}
             </label>
-            <textarea
-              name="options"
-              rows={3}
-              className="rounded-xl border border-black/15 bg-white px-4 py-2.5 text-ink outline-none focus:border-ink/40"
-            />
           </div>
-        )}
 
-        <button className="card-lift mt-1 self-start rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-paper-2">
-          {t("qAdd")}
-        </button>
+          {type === "choice" && (
+            <div>
+              <div className="label">{t("qOptions")}</div>
+              <textarea name="options" rows={3} className="input" />
+            </div>
+          )}
+
+          <button
+            className="btn-rose"
+            style={{ border: "none", cursor: "pointer", alignSelf: "flex-start" }}
+          >
+            {t("qAdd")}
+          </button>
+        </div>
       </form>
     </details>
   );

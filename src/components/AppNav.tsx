@@ -10,9 +10,11 @@ import { signOut } from "@/lib/actions";
 export default function AppNav({
   locale,
   avatarUrl,
+  note,
 }: {
   locale: string;
   avatarUrl?: string | null;
+  note?: string;
 }) {
   const c = useTranslations("Common");
   const active = useLocale();
@@ -27,6 +29,7 @@ export default function AppNav({
         አutograph <span className="logo-heart">♡</span>
       </Link>
       <div className="nav-right">
+        {note && <span className="nav-note">{note}</span>}
         <div style={{ position: "relative" }}>
           <button className="pill-white" onClick={() => setOpen((o) => !o)}>
             <span className="globe">🌐</span> {label}{" "}
