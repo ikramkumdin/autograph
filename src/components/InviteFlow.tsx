@@ -5,7 +5,13 @@ import { useTranslations } from "next-intl";
 import { submitEntry, type SignState } from "@/lib/sign-actions";
 import type { SignQuestion } from "@/components/SignForm";
 
-type Owner = { name: string; photo?: string | null; about?: string | null };
+type Owner = {
+  name: string;
+  photo?: string | null;
+  about?: string | null;
+  sub?: string | null;
+  motto?: string | null;
+};
 type Item = {
   id: number;
   kind: "photo" | "note" | "sticker";
@@ -206,12 +212,27 @@ export default function InviteFlow({
                   }}
                 />
               </figure>
-              {owner.about && (
-                <div className="script" style={{ fontSize: 19, lineHeight: 1.55, color: "var(--ink-soft)" }}>
-                  {owner.about}
+              {owner.sub && (
+                <div className="script" style={{ fontSize: 19, lineHeight: 1.45, color: "var(--ink-soft)" }}>
+                  {owner.sub}
                 </div>
               )}
             </div>
+            {owner.about && (
+              <div className="script" style={{ fontSize: 19, lineHeight: 1.55, color: "var(--ink-soft)", marginTop: 16 }}>
+                {owner.about}
+              </div>
+            )}
+            {owner.motto && (
+              <div
+                className="sticky-note"
+                style={{ position: "static", transform: "rotate(1.5deg)", marginTop: 18, width: "78%", padding: "12px 14px" }}
+              >
+                <div className="script" style={{ fontSize: 17, lineHeight: 1.4, color: "var(--rose-deep)" }}>
+                  “{owner.motto}”
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </main>

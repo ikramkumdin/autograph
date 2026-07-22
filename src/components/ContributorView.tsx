@@ -37,10 +37,30 @@ export default async function ContributorView({
       .maybeSingle<{ signer_name: string }>(),
   ]);
 
+  let about: string | null = null;
+  let sub: string | null = null;
+  let motto: string | null = null;
+  if (b?.intro_text) {
+    try {
+      const j = JSON.parse(b.intro_text) as {
+        age?: string;
+        about?: string;
+        favorites?: string;
+        motto?: string;
+      };
+      about = j.about || null;
+      motto = j.motto || null;
+      sub = [j.age, j.favorites].filter(Boolean).join(" · ") || null;
+    } catch {
+      about = b.intro_text; // legacy plain-text blurb
+    }
+  }
   const owner = {
     name: intro?.signer_name ?? "",
     photo: b?.cover_url ?? null,
-    about: b?.intro_text ?? null,
+    about,
+    sub,
+    motto,
   };
   const note = inviteLabel ? t("inviteFor", { label: inviteLabel }) : book.title;
 

@@ -1,7 +1,6 @@
 @import "tailwindcss";
 @import "./design/styles.css";
 @import "./design/pages.css";
-@import "./design/invite.css";
 
 /* Named font faces so embedded design markup (which references these families
    literally) renders with our self-hosted files. */

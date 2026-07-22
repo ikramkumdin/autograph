@@ -300,16 +300,23 @@ export async function saveIntro(
     if (rows.length) await supabase.from("answers").insert(rows);
   }
 
-  // Denormalize a public intro blurb onto the book so anonymous friends can see
-  // it (RLS blocks anon from reading intro answers directly). Position 2 is the
-  // seeded "A little about me" prompt.
-  const aboutQid = qRows.find((q) => q.position === 2)?.id ?? qRows[2]?.id;
-  const introText = aboutQid
-    ? String(formData.get(`q_${aboutQid}`) ?? "").trim()
-    : "";
+  // Denormalize the intro onto the public book row so anonymous friends can see
+  // it on the "Meet" step (RLS blocks anon from reading intro answers directly).
+  // Seeded intro order: 0 name, 1 age, 2 about, 3 favorites, 4 motto.
+  const ansAt = (pos: number) => {
+    const id = qRows.find((q) => q.position === pos)?.id ?? qRows[pos]?.id;
+    return id ? String(formData.get(`q_${id}`) ?? "").trim() : "";
+  };
+  const introBlob = {
+    age: ansAt(1),
+    about: ansAt(2),
+    favorites: ansAt(3),
+    motto: ansAt(4),
+  };
+  const hasAny = Object.values(introBlob).some(Boolean);
   await supabase
     .from("books")
-    .update({ intro_text: introText || null })
+    .update({ intro_text: hasAny ? JSON.stringify(introBlob) : null })
     .eq("id", bookId);
 
   // Optional photo upload.
