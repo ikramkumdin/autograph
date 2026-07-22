@@ -269,6 +269,9 @@
     "createOne": "Create one with your email →",
     "lastStep": "last step — beautify the book ♡",
     "yourPageTag": "your page",
-    "sending": "Adding…"
+    "sending": "Adding…",
+    "avatars": "Avatars",
+    "posters": "Posters",
+    "noPhoto": "No photo? Pick one instead"
   }
 }

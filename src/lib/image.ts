@@ -36,3 +36,31 @@ export async function downscaleImage(
     return file;
   }
 }
+
+// Rasterize an inline SVG string to a PNG File (for built-in avatars/posters).
+export async function svgToPngFile(
+  svg: string,
+  name: string,
+  scale = 2,
+): Promise<File> {
+  const url = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+  const img = new Image();
+  await new Promise<void>((resolve, reject) => {
+    img.onload = () => resolve();
+    img.onerror = () => reject(new Error("svg load failed"));
+    img.src = url;
+  });
+  const w = (img.naturalWidth || 160) * scale;
+  const h = (img.naturalHeight || 160) * scale;
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) throw new Error("no canvas context");
+  ctx.drawImage(img, 0, 0, w, h);
+  const blob = await new Promise<Blob | null>((resolve) =>
+    canvas.toBlob(resolve, "image/png"),
+  );
+  if (!blob) throw new Error("encode failed");
+  return new File([blob], name, { type: "image/png" });
+}

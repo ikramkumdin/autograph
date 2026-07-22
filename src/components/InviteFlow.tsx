@@ -3,7 +3,8 @@
 import { useActionState, useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { submitEntry, type SignState } from "@/lib/sign-actions";
-import { downscaleImage } from "@/lib/image";
+import { downscaleImage, svgToPngFile } from "@/lib/image";
+import { AVATARS, POSTERS, svgDataUrl } from "@/lib/presets";
 import type { SignQuestion } from "@/components/SignForm";
 
 type Owner = {
@@ -171,6 +172,22 @@ export default function InviteFlow({
         rot: Math.round((slot % 2 ? 1 : -1) * 3),
       });
       slot++;
+    }
+  }
+  async function addPreset(svg: string, kind: "avatar" | "poster") {
+    if (photoCount >= MAX_PHOTOS) return;
+    try {
+      const file = await svgToPngFile(svg, `${kind}.png`);
+      addItem({
+        kind: "photo",
+        file,
+        url: URL.createObjectURL(file),
+        x: 150,
+        y: 130,
+        rot: kind === "poster" ? -2 : 3,
+      });
+    } catch {
+      /* ignore rasterization failure */
     }
   }
   function onDown(id: number, e: React.PointerEvent) {
@@ -468,6 +485,47 @@ export default function InviteFlow({
             >
               {em}
             </span>
+          ))}
+        </div>
+        <div style={{ font: "600 13px var(--font-body)", marginTop: 8 }}>
+          {t("noPhoto")}
+        </div>
+        <div style={{ font: "500 11px var(--font-body)", color: "var(--ink-mute)" }}>
+          {t("avatars")}
+        </div>
+        <div
+          className="sticker-tray"
+          style={{ opacity: photoCount >= MAX_PHOTOS ? 0.45 : 1 }}
+        >
+          {AVATARS.map((a) => (
+            <button
+              key={a.id}
+              type="button"
+              onClick={() => addPreset(a.svg, "avatar")}
+              style={{ border: "none", background: "none", padding: 0, cursor: "pointer", lineHeight: 0 }}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={svgDataUrl(a.svg)} alt="" width={40} height={40} style={{ borderRadius: 8, display: "block" }} />
+            </button>
+          ))}
+        </div>
+        <div style={{ font: "500 11px var(--font-body)", color: "var(--ink-mute)" }}>
+          {t("posters")}
+        </div>
+        <div
+          className="sticker-tray"
+          style={{ opacity: photoCount >= MAX_PHOTOS ? 0.45 : 1 }}
+        >
+          {POSTERS.map((p) => (
+            <button
+              key={p.id}
+              type="button"
+              onClick={() => addPreset(p.svg, "poster")}
+              style={{ border: "none", background: "none", padding: 0, cursor: "pointer", lineHeight: 0 }}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={svgDataUrl(p.svg)} alt="" width={34} height={44} style={{ borderRadius: 6, display: "block" }} />
+            </button>
           ))}
         </div>
         <div className="tip">{t("dragTip")}</div>
