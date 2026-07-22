@@ -178,7 +178,14 @@
     "qOptions": "Options (one per line)",
     "qRequired": "Required",
     "qAdd": "Add question",
-    "qDelete": "Delete"
+    "qDelete": "Delete",
+    "introEditTitle": "Edit intro page",
+    "photoHint": "Your photo appears on the first page of the book.",
+    "uploadNew": "Upload a new one",
+    "saveChanges": "Save changes",
+    "livePreview": "Live preview — page 1",
+    "optional": "optional",
+    "belongsTo": "This book belongs to"
   },
   "Sign": {
     "heading": "Sign this book",
