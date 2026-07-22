@@ -273,5 +273,22 @@
     "avatars": "አምሳያዎች",
     "posters": "ፖስተሮች",
     "noPhoto": "ፎቶ የለም? በምትኩ አንዱን ይምረጡ"
+  },
+  "Book": {
+    "viewBook": "መጽሐፉን ይመልከቱ",
+    "invited": "የመታሰቢያ መጽሐፍዎ ♡",
+    "tapToOpen": "ለመክፈት ይንኩ →",
+    "belongsTo": "ይህ መጽሐፍ የሚከተለው ሰው ነው",
+    "questionsTitle": "ከመጻፍዎ በፊት ♡",
+    "questionsSub": "እያንዳንዱ ጓደኛ የሚመልሳቸው ጥያቄዎች",
+    "theEnd": "ፍጻሜ ♡",
+    "madeWith": "በአUTOGRAPH የተሰራ",
+    "prev": "ቀዳሚ",
+    "next": "ቀጣይ",
+    "page": "ገጽ {n} ከ {total}",
+    "cover": "ሽፋን",
+    "empty": "እስካሁን ገጽ የለም — ትዝታዎችን ለመሰብሰብ መጽሐፍዎን ያጋሩ!",
+    "backToBook": "ወደ መጽሐፉ ተመለስ",
+    "pending": "{n} ማጽደቅዎን በመጠበቅ ላይ"
   }
 }

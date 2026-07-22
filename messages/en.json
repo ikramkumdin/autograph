@@ -273,5 +273,22 @@
     "avatars": "Avatars",
     "posters": "Posters",
     "noPhoto": "No photo? Pick one instead"
+  },
+  "Book": {
+    "viewBook": "Preview the book",
+    "invited": "Your keepsake book ♡",
+    "tapToOpen": "Tap to open →",
+    "belongsTo": "This book belongs to",
+    "questionsTitle": "Before you write ♡",
+    "questionsSub": "the questions each friend answers",
+    "theEnd": "the end ♡",
+    "madeWith": "MADE WITH አUTOGRAPH",
+    "prev": "Previous",
+    "next": "Next",
+    "page": "Page {n} of {total}",
+    "cover": "Cover",
+    "empty": "No pages yet — share your book to collect memories!",
+    "backToBook": "Back to book",
+    "pending": "{n} awaiting your approval"
   }
 }
