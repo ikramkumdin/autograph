@@ -8,6 +8,7 @@ import { THEMES, DECO } from "@/lib/landingThemes";
 
 export default function DesignHome() {
   const t = useTranslations("Landing");
+  const td = useTranslations("ThemeDesc");
   const [selected, setSelected] = useState(0);
 
   const theme = THEMES[selected];
@@ -22,8 +23,27 @@ export default function DesignHome() {
     background: theme.phone.bg,
   } as React.CSSProperties;
 
+  // Selecting a theme re-skins the whole page via the shared tokens.
+  const pageVars = {
+    "--paper": theme.phone.bg,
+    "--paper-warm": theme.phone.bg,
+    "--paper-card": theme.phone.chip,
+    "--ink": theme.phone.ink,
+    "--ink-soft": theme.phone.ink,
+    "--ink-mute": theme.phone.sub,
+    "--ink-faint": theme.phone.sub,
+    "--rose": theme.phone.accent,
+    "--rose-deep": theme.phone.accent,
+    "--line": "rgba(120,90,60,.14)",
+    "--line-strong": "rgba(120,90,60,.22)",
+    background: "var(--paper)",
+    color: "var(--ink)",
+    minHeight: "100vh",
+    transition: "background .35s",
+  } as React.CSSProperties;
+
   return (
-    <>
+    <div style={pageVars}>
       <PublicNav />
 
       {/* HERO */}
@@ -118,13 +138,10 @@ export default function DesignHome() {
                 </div>
                 <div className="phone-body">
                   <div className="phone-title">
-                    Let&apos;s create something beautiful{" "}
-                    <span className="accent">♡</span>
+                    {t("phoneTitle")} <span className="accent">♡</span>
                   </div>
-                  <div className="phone-sub">Choose a theme for</div>
-                  <div className="script phone-name accent">
-                    Maya&apos;s Autograph Book
-                  </div>
+                  <div className="phone-sub">{t("phoneChoose")}</div>
+                  <div className="script phone-name accent">{t("phoneName")}</div>
                   <figure className="polaroid phone-polaroid">
                     <span className="tape" />
                     <div
@@ -138,53 +155,52 @@ export default function DesignHome() {
                   </figure>
                   <ul className="phone-feats">
                     <li>
-                      <span className="chip">?</span> Answer fun questions
+                      <span className="chip">?</span> {t("pf1")}
                     </li>
                     <li>
-                      <span className="chip">▣</span> Share photos, quotes &amp;
-                      more
+                      <span className="chip">▣</span> {t("pf2")}
                     </li>
                     <li>
-                      <span className="chip">✎</span> Leave your best wishes
+                      <span className="chip">✎</span> {t("pf3")}
                     </li>
                   </ul>
-                  <button className="phone-cta">Choose a Template</button>
-                  <div className="phone-skip">I&apos;ll decide later</div>
+                  <button className="phone-cta">{t("phoneCta")}</button>
+                  <div className="phone-skip">{t("phoneSkip")}</div>
                 </div>
               </div>
             </div>
             <div className="whats-inside">
-              <h3>What&apos;s inside?</h3>
+              <h3>{t("whatsInside")}</h3>
               <div className="inside-grid">
                 <div>
                   <span className="icon">?</span>
-                  <b>Questions</b>
-                  <small>Fun &amp; thoughtful questions</small>
+                  <b>{t("wiQuestions")}</b>
+                  <small>{t("wiQuestionsD")}</small>
                 </div>
                 <div>
                   <span className="icon">▣</span>
-                  <b>Photos</b>
-                  <small>Add your favorite moments</small>
+                  <b>{t("wiPhotos")}</b>
+                  <small>{t("wiPhotosD")}</small>
                 </div>
                 <div>
                   <span className="icon">✻</span>
-                  <b>Quotes</b>
-                  <small>Inspire with your favorite words</small>
+                  <b>{t("wiQuotes")}</b>
+                  <small>{t("wiQuotesD")}</small>
                 </div>
                 <div>
                   <span className="icon">▤</span>
-                  <b>Posters</b>
-                  <small>Creative posters &amp; designs</small>
+                  <b>{t("wiPosters")}</b>
+                  <small>{t("wiPostersD")}</small>
                 </div>
                 <div>
                   <span className="icon">♡</span>
-                  <b>Best Wishes</b>
-                  <small>Leave your kind messages</small>
+                  <b>{t("wiWishes")}</b>
+                  <small>{t("wiWishesD")}</small>
                 </div>
                 <div>
                   <span className="icon">✎</span>
-                  <b>Doodles</b>
-                  <small>Draw, doodle &amp; express</small>
+                  <b>{t("wiDoodles")}</b>
+                  <small>{t("wiDoodlesD")}</small>
                 </div>
               </div>
             </div>
@@ -219,9 +235,9 @@ export default function DesignHome() {
                       ♡
                     </div>
                   </div>
-                  <div className="card-meta">
+                  <div className="card-meta" style={{ color: "#4a4238" }}>
                     <b>{th.name}</b>
-                    <div>{th.desc}</div>
+                    <div style={{ color: "#8a8177" }}>{td(th.id)}</div>
                   </div>
                   <div className="dots">
                     {th.dots.map((d, k) => (
@@ -262,7 +278,7 @@ export default function DesignHome() {
           {t("madeWith")} ♡
         </span>
       </footer>
-    </>
+    </div>
   );
 }
 
