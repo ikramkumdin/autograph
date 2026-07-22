@@ -338,13 +338,22 @@ export async function saveIntro(
         kind: "photo",
         storage_path: pub.publicUrl,
       });
-      // Public cover mirror so friends see the owner's photo (RLS-safe).
-      await supabase
-        .from("books")
-        .update({ cover_url: pub.publicUrl })
-        .eq("id", bookId);
     }
   }
+
+  // Mirror the current intro photo onto the public book row so friends see it.
+  // Runs even when no new file was uploaded this save (file inputs don't
+  // resubmit the previously chosen file).
+  const { data: photoRow } = await supabase
+    .from("media")
+    .select("storage_path")
+    .eq("entry_id", entryId)
+    .eq("kind", "photo")
+    .maybeSingle();
+  await supabase
+    .from("books")
+    .update({ cover_url: photoRow?.storage_path ?? null })
+    .eq("id", bookId);
 
   revalidatePath(`/${locale}/books/${bookId}/intro`);
   redirect({ href: `/books/${bookId}`, locale });
