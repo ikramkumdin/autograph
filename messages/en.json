@@ -185,7 +185,9 @@
     "saveChanges": "Save changes",
     "livePreview": "Live preview — page 1",
     "optional": "optional",
-    "belongsTo": "This book belongs to"
+    "belongsTo": "This book belongs to",
+    "extraQuestions": "Extra questions just for this friend",
+    "inviteQrAlt": "QR code for this invite"
   },
   "Sign": {
     "heading": "Sign this book",

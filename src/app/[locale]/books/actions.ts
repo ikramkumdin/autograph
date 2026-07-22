@@ -140,6 +140,57 @@ export async function addQuestion(
   revalidatePath(`/${locale}/books/${bookId}`);
 }
 
+// Like addQuestion, but tied to one invite — shown only to that friend.
+export async function addInviteQuestion(
+  locale: string,
+  bookId: string,
+  inviteId: string,
+  defaultLocale: string,
+  formData: FormData,
+) {
+  const supabase = await createClient();
+  const prompt = String(formData.get("prompt") ?? "").trim();
+  if (!prompt) return;
+
+  const rawType = String(formData.get("type") ?? "text");
+  const type = (QUESTION_TYPES as readonly string[]).includes(rawType)
+    ? rawType
+    : "text";
+  const required = formData.get("required") === "on";
+
+  const key = defaultLocale === "am" ? "am" : "en";
+  const promptJson: Record<string, string> = { [key]: prompt };
+
+  let options: { [k: string]: string }[] | null = null;
+  if (type === "choice") {
+    options = String(formData.get("options") ?? "")
+      .split("\n")
+      .map((o) => o.trim())
+      .filter(Boolean)
+      .map((o) => ({ [key]: o }));
+    if (options.length === 0) options = null;
+  }
+
+  const { count } = await supabase
+    .from("questions")
+    .select("*", { count: "exact", head: true })
+    .eq("book_id", bookId)
+    .eq("invite_id", inviteId);
+
+  // Offset keeps per-invite questions after the base ones when ordered.
+  await supabase.from("questions").insert({
+    book_id: bookId,
+    invite_id: inviteId,
+    prompt: promptJson,
+    type,
+    required,
+    options,
+    is_intro: false,
+    position: 1000 + (count ?? 0),
+  });
+  revalidatePath(`/${locale}/books/${bookId}`);
+}
+
 export async function reorderQuestions(
   locale: string,
   bookId: string,

@@ -185,7 +185,9 @@
     "saveChanges": "ለውጦችን አስቀምጥ",
     "livePreview": "በቀጥታ ቅድመ-እይታ — ገጽ 1",
     "optional": "አማራጭ",
-    "belongsTo": "ይህ መጽሐፍ የሚከተለው ሰው ነው"
+    "belongsTo": "ይህ መጽሐፍ የሚከተለው ሰው ነው",
+    "extraQuestions": "ለዚህ ጓደኛ ብቻ ተጨማሪ ጥያቄዎች",
+    "inviteQrAlt": "የዚህ ግብዣ QR ኮድ"
   },
   "Sign": {
     "heading": "መጽሐፉን ይፈርሙ",

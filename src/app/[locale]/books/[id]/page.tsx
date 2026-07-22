@@ -4,6 +4,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import AppNav from "@/components/AppNav";
 import CopyButton from "@/components/CopyButton";
+import InviteQuestions from "@/components/InviteQuestions";
 import QuestionBuilder from "@/components/QuestionBuilder";
 import QuestionList from "@/components/QuestionList";
 import { requireUser } from "@/lib/auth";
@@ -18,7 +19,13 @@ import {
 
 type Loc = Record<string, string | undefined>;
 type QType = "text" | "long_text" | "date" | "choice";
-type Question = { id: string; prompt: Loc; required: boolean; type: QType };
+type Question = {
+  id: string;
+  prompt: Loc;
+  required: boolean;
+  type: QType;
+  invite_id: string | null;
+};
 type Invite = { id: string; label: string; token: string; status: string };
 type Book = {
   id: string;
@@ -55,7 +62,7 @@ export default async function BookEditor({
     await Promise.all([
       supabase
         .from("questions")
-        .select("id, prompt, required, type")
+        .select("id, prompt, required, type, invite_id")
         .eq("book_id", id)
         .eq("is_intro", false)
         .order("position"),
@@ -112,12 +119,35 @@ export default async function BookEditor({
     date: t("qTypeDate"),
     choice: t("qTypeChoice"),
   };
-  const questionItems = (questions ?? []).map((q: Question) => ({
-    id: q.id,
-    label: text(q.prompt),
-    typeLabel: typeLabel[q.type],
-    required: q.required,
-  }));
+  const allQuestions = (questions ?? []) as Question[];
+  const questionItems = allQuestions
+    .filter((q) => !q.invite_id)
+    .map((q) => ({
+      id: q.id,
+      label: text(q.prompt),
+      typeLabel: typeLabel[q.type],
+      required: q.required,
+    }));
+  // Per-invite extra questions, grouped by invite id.
+  const inviteQuestions = new Map<
+    string,
+    { id: string; label: string; typeLabel: string }[]
+  >();
+  for (const q of allQuestions) {
+    if (!q.invite_id) continue;
+    const arr = inviteQuestions.get(q.invite_id) ?? [];
+    arr.push({ id: q.id, label: text(q.prompt), typeLabel: typeLabel[q.type] });
+    inviteQuestions.set(q.invite_id, arr);
+  }
+  // A QR code for each invite link.
+  const inviteList = (invites ?? []) as Invite[];
+  const inviteQrs = new Map<string, string>();
+  await Promise.all(
+    inviteList.map(async (inv) => {
+      const url = `${siteUrl}/${book.default_locale}/i/${inv.token}`;
+      inviteQrs.set(inv.id, await QRCode.toDataURL(url, { margin: 1, width: 200 }));
+    }),
+  );
 
   const steps = [
     { label: t("tabIntro"), done: hasIntro },
@@ -373,33 +403,94 @@ export default async function BookEditor({
               + {t("addInvite")}
             </button>
           </form>
-          {(invites ?? []).length === 0 ? (
+          {inviteList.length === 0 ? (
             <p style={{ fontSize: 13.5, color: "var(--ink-faint)" }}>
               {t("noInvites")}
             </p>
           ) : (
-            <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-              {(invites as Invite[]).map((inv) => {
+            <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+              {inviteList.map((inv) => {
                 const inviteUrl = `${siteUrl}/${book.default_locale}/i/${inv.token}`;
                 return (
-                  <div key={inv.id} className="q-row">
-                    <span className="q" style={{ fontWeight: 500 }}>
-                      {inv.label}
-                    </span>
-                    <code style={{ fontSize: 12, color: "var(--ink-faint)" }}>
-                      /i/{inv.token}
-                    </code>
-                    <span className="spacer" />
-                    <CopyButton value={inviteUrl} label={t("copyLink")} />
-                    <form action={revokeInvite.bind(null, locale, book.id, inv.id)}>
-                      <button
-                        className="chip-tag"
-                        type="submit"
-                        style={{ cursor: "pointer" }}
+                  <div key={inv.id} className="card" style={{ padding: "20px 24px" }}>
+                    <div
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        gap: 12,
+                        flexWrap: "wrap",
+                      }}
+                    >
+                      <span className="script" style={{ fontSize: 24 }}>
+                        {inv.label}
+                      </span>
+                      <span className="spacer" />
+                      <CopyButton value={inviteUrl} label={t("copyLink")} />
+                      <form
+                        action={revokeInvite.bind(null, locale, book.id, inv.id)}
                       >
-                        {t("revoke")}
-                      </button>
-                    </form>
+                        <button
+                          className="chip-tag"
+                          type="submit"
+                          style={{ cursor: "pointer" }}
+                        >
+                          {t("revoke")}
+                        </button>
+                      </form>
+                    </div>
+                    <div
+                      style={{
+                        display: "flex",
+                        gap: 20,
+                        marginTop: 14,
+                        alignItems: "flex-start",
+                        flexWrap: "wrap",
+                      }}
+                    >
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={inviteQrs.get(inv.id)}
+                        alt={t("inviteQrAlt")}
+                        width={104}
+                        height={104}
+                        style={{
+                          width: 104,
+                          height: 104,
+                          borderRadius: 12,
+                          border: "1px solid var(--line)",
+                          background: "#fff",
+                          flex: "none",
+                        }}
+                      />
+                      <div style={{ flex: "1 1 260px", minWidth: 240 }}>
+                        <code
+                          style={{
+                            display: "block",
+                            wordBreak: "break-all",
+                            background: "var(--paper-card)",
+                            borderRadius: 10,
+                            padding: "9px 13px",
+                            fontSize: 12.5,
+                            color: "var(--ink)",
+                          }}
+                        >
+                          {inviteUrl}
+                        </code>
+                        <div
+                          className="label"
+                          style={{ marginTop: 14, marginBottom: 0 }}
+                        >
+                          {t("extraQuestions")}
+                        </div>
+                        <InviteQuestions
+                          locale={locale}
+                          bookId={book.id}
+                          inviteId={inv.id}
+                          defaultLocale={book.default_locale}
+                          items={inviteQuestions.get(inv.id) ?? []}
+                        />
+                      </div>
+                    </div>
                   </div>
                 );
               })}
