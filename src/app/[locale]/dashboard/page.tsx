@@ -42,6 +42,26 @@ export default async function Dashboard({
     .order("created_at", { ascending: false });
   const books = (data ?? []) as BookRow[];
 
+  // The owner's photo (set on the intro edit page) doubles as each book's cover.
+  const introPhotos = new Map<string, string>();
+  if (books.length) {
+    const { data: intros } = await supabase
+      .from("entries")
+      .select("book_id, media(kind, storage_path)")
+      .eq("is_intro", true)
+      .in(
+        "book_id",
+        books.map((b) => b.id),
+      );
+    for (const e of (intros ?? []) as {
+      book_id: string;
+      media: { kind: string; storage_path: string }[];
+    }[]) {
+      const p = (e.media ?? []).find((m) => m.kind === "photo")?.storage_path;
+      if (p) introPhotos.set(e.book_id, p);
+    }
+  }
+
   const t = await getTranslations("Dashboard");
 
   return (
@@ -63,19 +83,69 @@ export default async function Dashboard({
           {books.map((b) => {
             const th = getTheme(b.theme);
             const pages = b.entries?.[0]?.count ?? 0;
+            const photo = introPhotos.get(b.id);
+            const inkColor = photo ? "#fff" : th.coverInk;
             return (
               <article key={b.id} className="book-card">
                 <div
                   className="book-cover-thumb"
                   style={{ background: th.coverBg }}
                 >
-                  <span className="badge-open" style={BADGE_STYLE[b.status]}>
+                  {photo && (
+                    <>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={photo}
+                        alt=""
+                        style={{
+                          position: "absolute",
+                          inset: 0,
+                          width: "100%",
+                          height: "100%",
+                          objectFit: "cover",
+                        }}
+                      />
+                      <div
+                        style={{
+                          position: "absolute",
+                          inset: 0,
+                          background:
+                            "linear-gradient(180deg,rgba(0,0,0,.12),rgba(0,0,0,.55))",
+                        }}
+                      />
+                    </>
+                  )}
+                  <span
+                    className="badge-open"
+                    style={{
+                      ...BADGE_STYLE[b.status],
+                      position: "relative",
+                      zIndex: 1,
+                    }}
+                  >
                     {t(STATUS_KEY[b.status])}
                   </span>
-                  <div className="title" style={{ color: th.coverInk }}>
+                  <div
+                    className="title"
+                    style={{
+                      color: inkColor,
+                      position: "relative",
+                      zIndex: 1,
+                      textShadow: photo ? "0 2px 10px rgba(0,0,0,.55)" : undefined,
+                    }}
+                  >
                     {b.title}
                   </div>
-                  <div style={{ fontSize: 12, color: th.coverInk }}>♡</div>
+                  <div
+                    style={{
+                      fontSize: 12,
+                      color: inkColor,
+                      position: "relative",
+                      zIndex: 1,
+                    }}
+                  >
+                    ♡
+                  </div>
                 </div>
                 <div className="book-card-meta">
                   <div>
