@@ -142,17 +142,34 @@ export default function DesignHome() {
                   </div>
                   <div className="phone-sub">{t("phoneChoose")}</div>
                   <div className="script phone-name accent">{t("phoneName")}</div>
-                  <figure className="polaroid phone-polaroid">
-                    <span className="tape" />
+                  {/* live preview of the selected template's actual cover style */}
+                  <div
+                    className="cover"
+                    style={{
+                      background: theme.cover,
+                      width: 150,
+                      height: 200,
+                      marginTop: 12,
+                    }}
+                  >
+                    {(DECO[theme.id] || []).map(([txt, css], k) => (
+                      <div key={k} className="deco" style={cssStringToObject(css)}>
+                        {txt}
+                      </div>
+                    ))}
                     <div
-                      className="photo"
-                      style={{
-                        backgroundImage: "url(/design/maya.png)",
-                        backgroundSize: "cover",
-                        backgroundPosition: "center",
-                      }}
-                    />
-                  </figure>
+                      className="cover-text"
+                      style={{ color: theme.ink, whiteSpace: "pre-line" }}
+                    >
+                      {theme.coverText}
+                    </div>
+                    <div
+                      className="cover-heart"
+                      style={{ color: theme.glyphColor }}
+                    >
+                      ♡
+                    </div>
+                  </div>
                   <ul className="phone-feats">
                     <li>
                       <span className="chip">?</span> {t("pf1")}
