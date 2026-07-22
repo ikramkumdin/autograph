@@ -6,7 +6,13 @@ import { Link, useRouter, usePathname } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 
 // The design's public nav (landing + auth pages) — logo, language dropdown, Sign In.
-export default function PublicNav() {
+export default function PublicNav({
+  note,
+  hideSignIn = false,
+}: {
+  note?: string;
+  hideSignIn?: boolean;
+} = {}) {
   const c = useTranslations("Common");
   const locale = useLocale();
   const router = useRouter();
@@ -20,6 +26,7 @@ export default function PublicNav() {
         አutograph <span className="logo-heart">♡</span>
       </Link>
       <div className="nav-actions">
+        {note && <span className="nav-note">{note}</span>}
         <div style={{ position: "relative" }}>
           <button className="pill" onClick={() => setOpen((o) => !o)}>
             🌐 {label} <span className="caret">▾</span>
@@ -62,9 +69,11 @@ export default function PublicNav() {
             </div>
           )}
         </div>
-        <Link href="/login" className="pill">
-          {c("signIn")}
-        </Link>
+        {!hideSignIn && (
+          <Link href="/login" className="pill">
+            {c("signIn")}
+          </Link>
+        )}
       </div>
     </header>
   );

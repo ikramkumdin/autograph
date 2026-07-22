@@ -218,6 +218,20 @@
     "next": "Next",
     "signTitle": "Sign your name",
     "signBody": "Last page! Leave your name so they know it's you.",
-    "finish": "Add my page to the book"
+    "finish": "Add my page to the book",
+    "addYourMessage": "Add Your Message",
+    "addMore": "Add more (optional)",
+    "photo": "Photo",
+    "quote": "Quote",
+    "poster": "Poster",
+    "wishes": "Best wishes",
+    "doodle": "Doodle",
+    "messages": "Messages",
+    "contributors": "Contributors",
+    "tagline": "Memories, words & wishes that will stay forever.",
+    "beforeWrite": "Before you write ♡",
+    "beforeWriteSub": "A few things they'd love to know…",
+    "thenAdd": "…then add a photo, quote or doodle ✎",
+    "writeAnswer": "Write your answer…"
   }
 }

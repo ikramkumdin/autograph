@@ -77,7 +77,7 @@ export default async function LocaleLayout({
       lang={locale}
       className={`${poppins.variable} ${playfair.variable} ${caveat.variable} ${notoEthiopic.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
+      <body className="min-h-full flex flex-col" suppressHydrationWarning>
         <NextIntlClientProvider>{children}</NextIntlClientProvider>
       </body>
     </html>

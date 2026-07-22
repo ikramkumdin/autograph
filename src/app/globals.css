@@ -239,3 +239,18 @@ summary.q-add {
 summary.q-add::-webkit-details-marker {
   display: none;
 }
+
+/* Friend-facing contributor page layout (design contributor.html). */
+.contributor-grid {
+  display: grid;
+  grid-template-columns: 460px 1fr;
+  gap: 28px;
+  padding: 0 48px 48px;
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .contributor-grid {
+    grid-template-columns: 1fr;
+    padding: 0 20px 40px;
+  }
+}

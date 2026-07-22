@@ -218,6 +218,20 @@
     "next": "ቀጥል",
     "signTitle": "ስምዎን ይፈርሙ",
     "signBody": "የመጨረሻ ገጽ! ማን እንደሆኑ እንዲያውቁ ስምዎን ይተዉ።",
-    "finish": "ገጼን ወደ መጽሐፉ ጨምር"
+    "finish": "ገጼን ወደ መጽሐፉ ጨምር",
+    "addYourMessage": "መልእክትዎን ያክሉ",
+    "addMore": "ተጨማሪ ያክሉ (አማራጭ)",
+    "photo": "ፎቶ",
+    "quote": "ጥቅስ",
+    "poster": "ፖስተር",
+    "wishes": "መልካም ምኞት",
+    "doodle": "ሥዕል",
+    "messages": "መልእክቶች",
+    "contributors": "አስተዋጽኦ አድራጊዎች",
+    "tagline": "ለዘላለም የሚቆዩ ትዝታዎች፣ ቃላትና ምኞቶች።",
+    "beforeWrite": "ከመጻፍዎ በፊት ♡",
+    "beforeWriteSub": "ማወቅ የሚፈልጓቸው ጥቂት ነገሮች…",
+    "thenAdd": "…ከዚያም ፎቶ፣ ጥቅስ ወይም ሥዕል ያክሉ ✎",
+    "writeAnswer": "መልስዎን ይጻፉ…"
   }
 }
