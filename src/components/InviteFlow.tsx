@@ -26,6 +26,7 @@ type Item = {
 };
 
 const STICKER_EMOJIS = ["🌸", "✨", "🦋", "🌙", "☀️", "🍃", "💌", "🎀"];
+const MAX_PHOTOS = 3;
 
 export default function InviteFlow({
   locale,
@@ -85,21 +86,25 @@ export default function InviteFlow({
   function addItem(it: Omit<Item, "id">) {
     setItems((prev) => [...prev, { ...it, id: nextId.current++ }]);
   }
+  const photoCount = items.filter((i) => i.kind === "photo").length;
+
   async function addFiles(files: FileList | null) {
     if (!files) return;
-    let k = 0;
+    const current = items.filter((i) => i.kind === "photo").length;
+    let slot = current;
     for (const f of [...files]) {
       if (!f.type.startsWith("image/")) continue;
+      if (slot >= MAX_PHOTOS) break; // at most 3 photos per page
       const small = await downscaleImage(f);
       addItem({
         kind: "photo",
         file: small,
         url: URL.createObjectURL(small),
-        x: 150 + k * 26,
-        y: 120 + k * 26,
-        rot: Math.round((k % 2 ? 1 : -1) * 3),
+        x: 150 + (slot - current) * 26,
+        y: 120 + (slot - current) * 26,
+        rot: Math.round((slot % 2 ? 1 : -1) * 3),
       });
-      k++;
+      slot++;
     }
   }
   function onDown(id: number, e: React.PointerEvent) {
@@ -340,7 +345,7 @@ export default function InviteFlow({
             {t("uploadAnything")}
           </div>
           <div style={{ fontSize: 11.5, color: "var(--ink-faint)", marginTop: 4, lineHeight: 1.5 }}>
-            {t("uploadHint")}
+            {t("uploadHint")} · {photoCount}/{MAX_PHOTOS}
           </div>
           <input
             ref={fileRef}
@@ -352,7 +357,13 @@ export default function InviteFlow({
           />
         </label>
         <div className="tool-grid">
-          <button type="button" className="tool" onClick={() => fileRef.current?.click()}>
+          <button
+            type="button"
+            className="tool"
+            disabled={photoCount >= MAX_PHOTOS}
+            onClick={() => fileRef.current?.click()}
+            style={{ opacity: photoCount >= MAX_PHOTOS ? 0.45 : 1, cursor: photoCount >= MAX_PHOTOS ? "default" : "pointer" }}
+          >
             <div style={{ fontSize: 16 }}>▣</div>
             <div style={{ font: "500 11px var(--font-body)", color: "var(--ink-mute)", marginTop: 4 }}>
               {s("photo")}
