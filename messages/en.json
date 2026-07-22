@@ -51,7 +51,12 @@
     "safe1": "Private & Secure",
     "safe2": "You're in control",
     "safe3": "Download anytime",
-    "madeWith": "Made with"
+    "madeWith": "Made with",
+    "templatesHeading": "Choose Your Autograph Book Template",
+    "templatesSub": "Pick a style that matches the vibe you love!",
+    "startTitle": "You can change your theme anytime",
+    "startSub": "All your messages and memories will stay safe.",
+    "startBtn": "Start My Book"
   },
   "Auth": {
     "title": "Sign in",
@@ -63,7 +68,11 @@
     "sentTitle": "Check your inbox!",
     "sentBody": "We sent a magic link to {email}. Open it on this device to sign in.",
     "error": "Hmm, that didn't work. Please try again.",
-    "invalidEmail": "Please enter a valid email."
+    "invalidEmail": "Please enter a valid email.",
+    "newHere": "New here? Your book is created with your first sign-in.",
+    "resend": "Resend link",
+    "goBack": "Go back",
+    "footnote": "no passwords, just memories ✎"
   },
   "Dashboard": {
     "title": "My books",
