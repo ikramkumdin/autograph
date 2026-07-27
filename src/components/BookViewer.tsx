@@ -37,9 +37,10 @@ type Descriptor =
   | { type: "friend"; chunk: Chunk }
   | { type: "blank" };
 
-// A friend's page(s): the answers (paginated only if there are many), with all
-// their photos/posters/notes shown together at the END of the writing page.
-const ANSWERS_PER_PAGE = 3;
+// A friend's contribution is distributed across pages — a little writing and a
+// little media on each — so nothing is crammed onto a single page.
+const ANSWERS_PER_PAGE = 2;
+const MEDIA_PER_PAGE = 1;
 function chunkFriend(p: FriendPage): Chunk[] {
   const base = { id: p.id, name: p.name };
   const media: Media[] = [
@@ -47,20 +48,23 @@ function chunkFriend(p: FriendPage): Chunk[] {
     ...p.quotes.map((text) => ({ t: "quote", text }) as Media),
   ];
 
-  // Split answers into pages; the media + stickers ride along on the last page.
-  const answerPages: { label: string; value: string }[][] = [];
-  for (let i = 0; i < p.answers.length; i += ANSWERS_PER_PAGE) {
-    answerPages.push(p.answers.slice(i, i + ANSWERS_PER_PAGE));
+  const chunks: Chunk[] = [];
+  let ai = 0;
+  let mi = 0;
+  while (ai < p.answers.length || mi < media.length) {
+    const answers = p.answers.slice(ai, ai + ANSWERS_PER_PAGE);
+    ai += ANSWERS_PER_PAGE;
+    const pageMedia = media.slice(mi, mi + MEDIA_PER_PAGE);
+    mi += MEDIA_PER_PAGE;
+    chunks.push({ ...base, first: chunks.length === 0, answers, media: pageMedia, stickers: [] });
   }
-  if (answerPages.length === 0) answerPages.push([]);
-
-  return answerPages.map((answers, idx) => ({
-    ...base,
-    first: idx === 0,
-    answers,
-    media: idx === answerPages.length - 1 ? media : [],
-    stickers: idx === answerPages.length - 1 ? p.stickers : [],
-  }));
+  if (chunks.length === 0) {
+    chunks.push({ ...base, first: true, answers: [], media: [], stickers: [] });
+  }
+  if (p.stickers.length > 0) {
+    chunks[chunks.length - 1].stickers = p.stickers;
+  }
+  return chunks;
 }
 
 const STICKER_GLYPH: Record<string, string> = {
