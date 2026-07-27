@@ -19,16 +19,14 @@ type Owner = {
   motto?: string | null;
 };
 
-type Item =
-  | { kind: "answer"; label: string; value: string }
-  | { kind: "photo"; src: string }
-  | { kind: "quote"; text: string };
+type Media = { t: "photo"; src: string } | { t: "quote"; text: string };
 
 type Chunk = {
   id: string;
   name: string;
   first: boolean;
-  items: Item[];
+  answers: { label: string; value: string }[];
+  media: Media[];
   stickers: string[];
 };
 
@@ -39,27 +37,45 @@ type Descriptor =
   | { type: "friend"; chunk: Chunk }
   | { type: "blank" };
 
-// Split one friend's full contribution into book-page-sized chunks so long
-// pages (many answers, several photos/notes) flow across multiple pages.
-const ITEMS_PER_PAGE = 3;
+// A friend's pages: answers first (paginated), then their photos/posters/notes
+// grouped together on trailing "scrapbook" page(s) — not one item per page.
+const ANSWERS_PER_PAGE = 3;
+const MEDIA_PER_PAGE = 4;
 function chunkFriend(p: FriendPage): Chunk[] {
-  const items: Item[] = [
-    ...p.answers.map((a) => ({ kind: "answer", label: a.label, value: a.value }) as Item),
-    ...p.photos.map((src) => ({ kind: "photo", src }) as Item),
-    ...p.quotes.map((text) => ({ kind: "quote", text }) as Item),
-  ];
-  const chunks: Item[][] = [];
-  for (let i = 0; i < items.length; i += ITEMS_PER_PAGE) {
-    chunks.push(items.slice(i, i + ITEMS_PER_PAGE));
+  const base = { id: p.id, name: p.name };
+  const chunks: Chunk[] = [];
+  const mk = (partial: Partial<Chunk>): Chunk => ({
+    ...base,
+    first: chunks.length === 0,
+    answers: [],
+    media: [],
+    stickers: [],
+    ...partial,
+  });
+
+  for (let i = 0; i < p.answers.length; i += ANSWERS_PER_PAGE) {
+    chunks.push(mk({ answers: p.answers.slice(i, i + ANSWERS_PER_PAGE) }));
   }
-  if (chunks.length === 0) chunks.push([]);
-  return chunks.map((c, idx) => ({
-    id: p.id,
-    name: p.name,
-    first: idx === 0,
-    items: c,
-    stickers: idx === 0 ? p.stickers : [],
-  }));
+
+  const media: Media[] = [
+    ...p.photos.map((src) => ({ t: "photo", src }) as Media),
+    ...p.quotes.map((text) => ({ t: "quote", text }) as Media),
+  ];
+  if (media.length > 0) {
+    for (let i = 0; i < media.length; i += MEDIA_PER_PAGE) {
+      chunks.push(
+        mk({
+          media: media.slice(i, i + MEDIA_PER_PAGE),
+          stickers: i === 0 ? p.stickers : [],
+        }),
+      );
+    }
+  } else if (p.stickers.length > 0) {
+    chunks.push(mk({ stickers: p.stickers }));
+  }
+
+  if (chunks.length === 0) chunks.push(mk({}));
+  return chunks;
 }
 
 const STICKER_GLYPH: Record<string, string> = {
@@ -223,46 +239,53 @@ export default function BookViewer({
               {c.name} · cont’d
             </div>
           )}
-          {c.items.map((it, i) => {
-            if (it.kind === "answer") {
-              return (
-                <div key={i} style={{ marginTop: 12 }}>
-                  <div className="answer-q">{it.label}</div>
-                  <div
-                    className="script"
-                    style={{ fontSize: 19, lineHeight: 1.35, color: "var(--ink-soft)", marginTop: 2 }}
-                  >
-                    {it.value}
-                  </div>
-                </div>
-              );
-            }
-            if (it.kind === "photo") {
-              return (
-                <figure
-                  key={i}
-                  className="polaroid"
-                  style={{ position: "static", width: 120, padding: "8px 8px 20px", transform: "rotate(2deg)", marginTop: 12 }}
-                >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={it.src} alt="" style={{ width: "100%", aspectRatio: "1", objectFit: "cover", display: "block" }} />
-                </figure>
-              );
-            }
-            return (
+          {c.answers.map((a, i) => (
+            <div key={i} style={{ marginTop: 12 }}>
+              <div className="answer-q">{a.label}</div>
               <div
-                key={i}
-                className="sticky-note"
-                style={{ position: "static", transform: "rotate(-1.5deg)", marginTop: 12, width: "80%", padding: "12px 16px" }}
+                className="script"
+                style={{ fontSize: 19, lineHeight: 1.35, color: "var(--ink-soft)", marginTop: 2 }}
               >
-                <div className="script" style={{ fontSize: 18, lineHeight: 1.4, color: "var(--rose-deep)" }}>
-                  “{it.text}”
-                </div>
+                {a.value}
               </div>
-            );
-          })}
+            </div>
+          ))}
+          {c.media.length > 0 && (
+            <div
+              style={{
+                display: "flex",
+                flexWrap: "wrap",
+                gap: 14,
+                alignItems: "flex-end",
+                marginTop: 16,
+              }}
+            >
+              {c.media.map((m, i) =>
+                m.t === "photo" ? (
+                  <figure
+                    key={i}
+                    className="polaroid"
+                    style={{ position: "static", width: 108, padding: "7px 7px 18px", transform: `rotate(${i % 2 ? 2 : -2}deg)` }}
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={m.src} alt="" style={{ width: "100%", aspectRatio: "1", objectFit: "cover", display: "block" }} />
+                  </figure>
+                ) : (
+                  <div
+                    key={i}
+                    className="sticky-note"
+                    style={{ position: "static", transform: `rotate(${i % 2 ? -1.5 : 1.5}deg)`, padding: "12px 14px", width: "auto", maxWidth: 190 }}
+                  >
+                    <div className="script" style={{ fontSize: 18, lineHeight: 1.35, color: "var(--rose-deep)" }}>
+                      “{m.text}”
+                    </div>
+                  </div>
+                ),
+              )}
+            </div>
+          )}
           {c.stickers.length > 0 && (
-            <div style={{ marginTop: 12, fontSize: 22, letterSpacing: 6, color: "var(--rose)" }}>
+            <div style={{ marginTop: 14, fontSize: 24, letterSpacing: 8, color: "var(--rose)" }}>
               {c.stickers.map(glyph).join(" ")}
             </div>
           )}
