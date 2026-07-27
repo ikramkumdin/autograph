@@ -37,45 +37,30 @@ type Descriptor =
   | { type: "friend"; chunk: Chunk }
   | { type: "blank" };
 
-// A friend's pages: answers first (paginated), then their photos/posters/notes
-// grouped together on trailing "scrapbook" page(s) — not one item per page.
+// A friend's page(s): the answers (paginated only if there are many), with all
+// their photos/posters/notes shown together at the END of the writing page.
 const ANSWERS_PER_PAGE = 3;
-const MEDIA_PER_PAGE = 4;
 function chunkFriend(p: FriendPage): Chunk[] {
   const base = { id: p.id, name: p.name };
-  const chunks: Chunk[] = [];
-  const mk = (partial: Partial<Chunk>): Chunk => ({
-    ...base,
-    first: chunks.length === 0,
-    answers: [],
-    media: [],
-    stickers: [],
-    ...partial,
-  });
-
-  for (let i = 0; i < p.answers.length; i += ANSWERS_PER_PAGE) {
-    chunks.push(mk({ answers: p.answers.slice(i, i + ANSWERS_PER_PAGE) }));
-  }
-
   const media: Media[] = [
     ...p.photos.map((src) => ({ t: "photo", src }) as Media),
     ...p.quotes.map((text) => ({ t: "quote", text }) as Media),
   ];
-  if (media.length > 0) {
-    for (let i = 0; i < media.length; i += MEDIA_PER_PAGE) {
-      chunks.push(
-        mk({
-          media: media.slice(i, i + MEDIA_PER_PAGE),
-          stickers: i === 0 ? p.stickers : [],
-        }),
-      );
-    }
-  } else if (p.stickers.length > 0) {
-    chunks.push(mk({ stickers: p.stickers }));
-  }
 
-  if (chunks.length === 0) chunks.push(mk({}));
-  return chunks;
+  // Split answers into pages; the media + stickers ride along on the last page.
+  const answerPages: { label: string; value: string }[][] = [];
+  for (let i = 0; i < p.answers.length; i += ANSWERS_PER_PAGE) {
+    answerPages.push(p.answers.slice(i, i + ANSWERS_PER_PAGE));
+  }
+  if (answerPages.length === 0) answerPages.push([]);
+
+  return answerPages.map((answers, idx) => ({
+    ...base,
+    first: idx === 0,
+    answers,
+    media: idx === answerPages.length - 1 ? media : [],
+    stickers: idx === answerPages.length - 1 ? p.stickers : [],
+  }));
 }
 
 const STICKER_GLYPH: Record<string, string> = {

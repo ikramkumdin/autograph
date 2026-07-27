@@ -128,6 +128,32 @@ export default function InviteFlow({
     }
   }, [state.sent, draftKey]);
 
+  // Drag placed items around the canvas (window listeners so a fast drag that
+  // leaves the item still tracks).
+  useEffect(() => {
+    function move(e: PointerEvent) {
+      const d = drag.current;
+      if (!d) return;
+      const el = canvasRef.current;
+      const rect = el?.getBoundingClientRect();
+      const scale = rect && el ? rect.width / (el.offsetWidth || 1) : 1;
+      const nx = d.ox + (e.clientX - d.sx) / scale;
+      const ny = d.oy + (e.clientY - d.sy) / scale;
+      setItems((prev) =>
+        prev.map((i) => (i.id === d.id ? { ...i, x: nx, y: ny } : i)),
+      );
+    }
+    function up() {
+      drag.current = null;
+    }
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", up);
+    return () => {
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", up);
+    };
+  }, []);
+
   const ownerName = owner.name || book.title;
   const noteCount = items.filter((i) => i.kind === "note").length;
   const stickerCount = items.filter((i) => i.kind === "sticker").length;
@@ -194,20 +220,7 @@ export default function InviteFlow({
     e.preventDefault();
     const it = items.find((i) => i.id === id);
     if (!it) return;
-    (e.target as HTMLElement).setPointerCapture?.(e.pointerId);
     drag.current = { id, sx: e.clientX, sy: e.clientY, ox: it.x, oy: it.y };
-  }
-  function onMove(e: React.PointerEvent) {
-    const d = drag.current;
-    if (!d) return;
-    const rect = canvasRef.current?.getBoundingClientRect();
-    const scale = rect ? rect.width / (canvasRef.current?.offsetWidth || 1) : 1;
-    const nx = d.ox + (e.clientX - d.sx) / scale;
-    const ny = d.oy + (e.clientY - d.sy) / scale;
-    setItems((prev) => prev.map((i) => (i.id === d.id ? { ...i, x: nx, y: ny } : i)));
-  }
-  function onUp() {
-    drag.current = null;
   }
 
   function submit() {
@@ -551,13 +564,7 @@ export default function InviteFlow({
           </div>
         </div>
 
-        <div
-          className="page-canvas"
-          ref={canvasRef}
-          onPointerMove={onMove}
-          onPointerUp={onUp}
-          onPointerLeave={onUp}
-        >
+        <div className="page-canvas" ref={canvasRef}>
           <div style={{ position: "absolute", top: 24, left: 32 }} className="script">
             <span style={{ fontSize: 26, color: "#6b5f4c" }}>
               {t("pageTitle", { name: (answers["__name__"] ?? "").trim() || "…" })}{" "}
