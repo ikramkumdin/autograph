@@ -19,12 +19,48 @@ type Owner = {
   motto?: string | null;
 };
 
+type Item =
+  | { kind: "answer"; label: string; value: string }
+  | { kind: "photo"; src: string }
+  | { kind: "quote"; text: string };
+
+type Chunk = {
+  id: string;
+  name: string;
+  first: boolean;
+  items: Item[];
+  stickers: string[];
+};
+
 type Descriptor =
   | { type: "cover" }
   | { type: "intro" }
   | { type: "questions" }
-  | { type: "friend"; page: FriendPage }
+  | { type: "friend"; chunk: Chunk }
   | { type: "blank" };
+
+// Split one friend's full contribution into book-page-sized chunks so long
+// pages (many answers, several photos/notes) flow across multiple pages.
+const ITEMS_PER_PAGE = 3;
+function chunkFriend(p: FriendPage): Chunk[] {
+  const items: Item[] = [
+    ...p.answers.map((a) => ({ kind: "answer", label: a.label, value: a.value }) as Item),
+    ...p.photos.map((src) => ({ kind: "photo", src }) as Item),
+    ...p.quotes.map((text) => ({ kind: "quote", text }) as Item),
+  ];
+  const chunks: Item[][] = [];
+  for (let i = 0; i < items.length; i += ITEMS_PER_PAGE) {
+    chunks.push(items.slice(i, i + ITEMS_PER_PAGE));
+  }
+  if (chunks.length === 0) chunks.push([]);
+  return chunks.map((c, idx) => ({
+    id: p.id,
+    name: p.name,
+    first: idx === 0,
+    items: c,
+    stickers: idx === 0 ? p.stickers : [],
+  }));
+}
 
 const STICKER_GLYPH: Record<string, string> = {
   star: "★",
@@ -58,7 +94,9 @@ export default function BookViewer({
     { type: "cover" },
     { type: "intro" },
     { type: "questions" },
-    ...pages.map((page) => ({ type: "friend", page }) as Descriptor),
+    ...pages.flatMap((page) =>
+      chunkFriend(page).map((chunk) => ({ type: "friend", chunk }) as Descriptor),
+    ),
   ];
   if (flat.length % 2 !== 0) flat.push({ type: "blank" });
   const sheets: { front: Descriptor; back: Descriptor }[] = [];
@@ -66,10 +104,12 @@ export default function BookViewer({
     sheets.push({ front: flat[i], back: flat[i + 1] });
   }
 
-  // Open directly to a requested friend's page (deep link from Responses).
-  const j = initialEntryId ? pages.findIndex((p) => p.id === initialEntryId) : -1;
+  // Open directly to a requested friend's first page (deep link from Responses).
+  const target = initialEntryId
+    ? flat.findIndex((d) => d.type === "friend" && d.chunk.id === initialEntryId)
+    : -1;
   const initialFlipped =
-    j < 0 ? 0 : Math.min(Math.ceil((3 + j) / 2), sheets.length);
+    target < 0 ? 0 : Math.min(Math.ceil(target / 2), sheets.length);
   const [flipped, setFlipped] = useState(initialFlipped);
 
   const next = () => setFlipped((f) => Math.min(f + 1, sheets.length));
@@ -171,47 +211,59 @@ export default function BookViewer({
       );
     }
     if (d.type === "friend") {
-      const p = d.page;
-      const primary = p.answers[0];
-      const rest = p.answers.slice(1, 3);
+      const c = d.chunk;
       return (
         <>
-          <div className="script" style={{ fontSize: 21, color: "#a08a6f" }}>
-            from {p.name} ♡
-          </div>
-          {primary && (
-            <div className="script" style={{ fontSize: 23, lineHeight: 1.4, color: "var(--ink-soft)", marginTop: 10 }}>
-              {primary.value}
+          {c.first ? (
+            <div className="script" style={{ fontSize: 21, color: "#a08a6f" }}>
+              from {c.name} ♡
+            </div>
+          ) : (
+            <div style={{ font: "500 11px var(--font-body)", color: "#a5998a" }}>
+              {c.name} · cont’d
             </div>
           )}
-          {p.photos[0] && (
-            <figure
-              className="polaroid"
-              style={{ position: "static", width: 130, padding: "8px 8px 22px", transform: "rotate(2deg)", marginTop: 14 }}
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={p.photos[0]} alt="" style={{ width: "100%", aspectRatio: "1", objectFit: "cover", display: "block" }} />
-            </figure>
-          )}
-          {rest.map((a, i) => (
-            <div key={i} style={{ marginTop: 12 }}>
-              <div style={{ font: "500 11px var(--font-body)", color: "#a5998a" }}>{a.label}</div>
-              <div style={{ fontSize: 14, lineHeight: 1.5, color: "var(--ink-soft)" }}>{a.value}</div>
-            </div>
-          ))}
-          {p.quotes[0] && (
-            <div
-              className="sticky-note"
-              style={{ position: "static", transform: "rotate(-1.5deg)", marginTop: 16, width: "80%", padding: "12px 16px" }}
-            >
-              <div className="script" style={{ fontSize: 18, lineHeight: 1.4, color: "var(--rose-deep)" }}>
-                “{p.quotes[0]}”
+          {c.items.map((it, i) => {
+            if (it.kind === "answer") {
+              return (
+                <div key={i} style={{ marginTop: 12 }}>
+                  <div className="answer-q">{it.label}</div>
+                  <div
+                    className="script"
+                    style={{ fontSize: 19, lineHeight: 1.35, color: "var(--ink-soft)", marginTop: 2 }}
+                  >
+                    {it.value}
+                  </div>
+                </div>
+              );
+            }
+            if (it.kind === "photo") {
+              return (
+                <figure
+                  key={i}
+                  className="polaroid"
+                  style={{ position: "static", width: 120, padding: "8px 8px 20px", transform: "rotate(2deg)", marginTop: 12 }}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={it.src} alt="" style={{ width: "100%", aspectRatio: "1", objectFit: "cover", display: "block" }} />
+                </figure>
+              );
+            }
+            return (
+              <div
+                key={i}
+                className="sticky-note"
+                style={{ position: "static", transform: "rotate(-1.5deg)", marginTop: 12, width: "80%", padding: "12px 16px" }}
+              >
+                <div className="script" style={{ fontSize: 18, lineHeight: 1.4, color: "var(--rose-deep)" }}>
+                  “{it.text}”
+                </div>
               </div>
-            </div>
-          )}
-          {p.stickers.length > 0 && (
+            );
+          })}
+          {c.stickers.length > 0 && (
             <div style={{ marginTop: 12, fontSize: 22, letterSpacing: 6, color: "var(--rose)" }}>
-              {p.stickers.map(glyph).join(" ")}
+              {c.stickers.map(glyph).join(" ")}
             </div>
           )}
         </>
