@@ -1,11 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, useRouter, usePathname } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 
-// The design's public nav (landing + auth pages) — logo, language dropdown, Sign In.
+const NAMES: Record<string, string> = { en: "English", am: "አማርኛ" };
+
+// The public nav (landing + auth pages): logo, language menu, Sign In.
 export default function PublicNav({
   note,
   noteClassName = "nav-note",
@@ -20,55 +22,68 @@ export default function PublicNav({
   const router = useRouter();
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const label = locale === "am" ? "አማርኛ" : "English";
+  const box = useRef<HTMLDivElement>(null);
+
+  // Close on a click outside or on Escape.
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: PointerEvent) => {
+      if (box.current && !box.current.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("pointerdown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  function choose(l: string) {
+    setOpen(false);
+    // Keep the query (e.g. the chosen cover) when switching language.
+    const query = Object.fromEntries(new URLSearchParams(window.location.search));
+    router.replace({ pathname, query }, { locale: l });
+  }
 
   return (
     <header className="nav">
       <Link href="/" className="logo">
-        አutograph <span className="logo-heart">♡</span>
+        አutograph
       </Link>
       <div className="nav-actions">
         {note && <span className={noteClassName}>{note}</span>}
-        <div style={{ position: "relative" }}>
-          <button className="pill" onClick={() => setOpen((o) => !o)}>
-            🌐 {label} <span className="caret">▾</span>
+        <div className="lang" ref={box}>
+          <button
+            type="button"
+            className="pill"
+            aria-haspopup="listbox"
+            aria-expanded={open}
+            aria-label={c("language")}
+            onClick={() => setOpen((o) => !o)}
+          >
+            <span className="lang-full">{NAMES[locale]}</span>
+            <span className="lang-short">{locale === "am" ? "አማ" : "EN"}</span>
+            <span className="caret" aria-hidden="true">▾</span>
           </button>
           {open && (
-            <div
-              style={{
-                position: "absolute",
-                right: 0,
-                top: "110%",
-                zIndex: 30,
-                background: "#fff",
-                border: "1px solid var(--line)",
-                borderRadius: 12,
-                boxShadow: "0 12px 28px rgba(90,70,55,.18)",
-                overflow: "hidden",
-                minWidth: 140,
-              }}
-            >
+            <ul className="lang-menu" role="listbox" aria-label={c("language")}>
               {routing.locales.map((l) => (
-                <button
-                  key={l}
-                  onClick={() => {
-                    setOpen(false);
-                    router.replace(pathname, { locale: l });
-                  }}
-                  style={{
-                    display: "block",
-                    width: "100%",
-                    textAlign: "left",
-                    padding: "10px 16px",
-                    background: l === locale ? "#f6ede2" : "#fff",
-                    color: "var(--ink)",
-                    fontSize: 14,
-                  }}
-                >
-                  {l === "am" ? "አማርኛ" : "English"}
-                </button>
+                <li key={l}>
+                  <button
+                    type="button"
+                    role="option"
+                    aria-selected={l === locale}
+                    lang={l}
+                    onClick={() => choose(l)}
+                  >
+                    {NAMES[l]}
+                  </button>
+                </li>
               ))}
-            </div>
+            </ul>
           )}
         </div>
         {!hideSignIn && (

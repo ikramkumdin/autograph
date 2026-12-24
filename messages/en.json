@@ -105,7 +105,9 @@
     "newHere": "New here? Your book is created with your first sign-in.",
     "resend": "Resend link",
     "goBack": "Go back",
-    "footnote": "no passwords, just memories ✎"
+    "footnote": "no passwords, just memories ✎",
+    "yourCover": "Your book's cover: {name}",
+    "change": "Change"
   },
   "Dashboard": {
     "title": "My books",
@@ -312,5 +314,45 @@
     "photoTag": "photo",
     "noteTag": "note",
     "count": "{n} responses"
+  },
+  "Home": {
+    "heroTitle": "The book your friends sign before you part ways",
+    "heroPhoto": "Photo: friends signing the book",
+    "ctaSee": "See the covers",
+    "bookHeading": "A page from someone you'll miss",
+    "bookSub": "Your page comes first. Then every friend fills one of their own: answers, a photo, a wish and their signature.",
+    "owner": "Maya",
+    "aboutTitle": "About me",
+    "about": "Coffee first, then everything else. I laugh too loud and always lose at cards.",
+    "caption": "me, last summer",
+    "friendName": "Sara",
+    "q1": "How we met",
+    "a1": "First day of grade 9. You lent me a pen and never got it back.",
+    "q2": "Favourite memory",
+    "a2": "Getting lost on the way to Entoto and not caring at all.",
+    "q3": "What I like about you",
+    "a3": "You remember everyone's birthday.",
+    "wish": "Don't change. Call me when you're famous!",
+    "ownerPhoto": "Photo: the book's owner",
+    "friendPhoto": "Photo: a friend",
+    "coversHeading": "Choose a cover",
+    "coversSub": "A cover changes only your book. Pick one now; you can change it later.",
+    "coverWord": "Autographs",
+    "chosen": "chosen",
+    "startWith": "Start my book with {name}",
+    "later": "Decide later",
+    "insideHeading": "What friends can leave"
+  },
+  "ThemeName": {
+    "simple": "Simple & Elegant",
+    "pastel": "Dreamy Pastel",
+    "dark": "Dark & Gold",
+    "scrapbook": "Scrapbook",
+    "floral": "Floral Garden",
+    "collage": "Photo Collage",
+    "galaxy": "Galaxy Vibes",
+    "boho": "Boho Soul",
+    "minimal": "Minimal Black & White",
+    "kids": "Kids & Fun"
   }
 }

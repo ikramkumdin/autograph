@@ -7,8 +7,8 @@
   --line-strong: #e2d7c6;
   --ink: #2e2a26;
   --ink-soft: #4a4238;
-  --ink-mute: #6b6156;
-  --ink-faint: #8a8177;
+  --ink-mute: #574e45;
+  --ink-faint: #665c51;
   --rose: #c0685e;
   --rose-deep: #8f4238;
   --rose-tint: #f6ddd6;
@@ -16,9 +16,9 @@
   --gold-tint: #f3e6cf;
   --page-cream: #fbf4e6;
   --page-edge: #e4d5b8;
-  --font-body: 'Poppins', sans-serif;
-  --font-display: 'Playfair Display', serif;
-  --font-script: 'Caveat', cursive;
+  --font-body: 'Poppins', 'Noto Sans Ethiopic', sans-serif;
+  --font-display: 'Playfair Display', 'Noto Sans Ethiopic', serif;
+  --font-script: 'Caveat', 'Noto Sans Ethiopic', cursive;
 }
 
 * { box-sizing: border-box; margin: 0; }

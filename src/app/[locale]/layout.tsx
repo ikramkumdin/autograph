@@ -48,9 +48,21 @@ const notoEthiopic = localFont({
   ],
 });
 
+const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://autograph-six.vercel.app";
+const DESC = "A keepsake book your friends sign before you part ways.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE),
   title: "Autograph",
-  description: "A keepsake book your friends sign before you part ways.",
+  description: DESC,
+  // A preview picture when the link is shared in a chat or on social media.
+  openGraph: {
+    title: "Autograph",
+    description: DESC,
+    type: "website",
+    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "An open autograph book signed by a friend" }],
+  },
+  twitter: { card: "summary_large_image", title: "Autograph", description: DESC, images: ["/og.jpg"] },
 };
 
 // Pre-render both locales at build time.

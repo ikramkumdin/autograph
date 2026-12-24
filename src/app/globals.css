@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "./design/styles.css";
 @import "./design/pages.css";
+@import "./design/landing.css";
 
 /* Named font faces so embedded design markup (which references these families
    literally) renders with our self-hosted files. */
@@ -22,7 +23,7 @@
   --color-paper: #faf6f1;
   --color-paper-2: #fdfaf5;
   --color-ink: #2e2a26;
-  --color-ink-soft: #8a8177;
+  --color-ink-soft: #665c51;
   --color-rose: #c0685e;
   --color-rose-deep: #b45f55;
   --color-sky: #5b7a94;
