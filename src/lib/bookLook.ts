@@ -28,18 +28,6 @@ export const BOOK_LOOKS: BookLook[] = [
   { id: "kids", cover: "linear-gradient(165deg,#f5c84c,#e9a92d)", material: "cloth", foil: "#2c4a7a", titleFont: "script", page: "#fffaf0", ink: "#1f4fa0", ribbon: "#e0566b" },
 ];
 
-// Your own photos. Put the files in /public/photos and set the paths here.
-// While a path is null, a plain labelled frame stands in for the photo.
-export const PHOTOS: {
-  hero: string | null;
-  owner: string | null;
-  friend: string | null;
-} = {
-  hero: null,
-  owner: null,
-  friend: null,
-};
-
 const KEY = "autograph.cover";
 
 const EVENT = "autograph-cover";

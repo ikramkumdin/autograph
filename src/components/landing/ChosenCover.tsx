@@ -22,7 +22,7 @@ export default function ChosenCover({ theme }: { theme?: string }) {
   return (
     <div className="chosen-cover">
       <div className="chosen-cover-book">
-        <ClosedBook look={BOOK_LOOKS[i]} title={h("coverWord")} />
+        <ClosedBook look={BOOK_LOOKS[i]} title={h("coverWord")} width={44} />
       </div>
       <div>
         <div>{a("yourCover", { name: tn(THEMES[i].id) })}</div>

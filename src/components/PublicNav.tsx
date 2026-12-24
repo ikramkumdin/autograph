@@ -51,7 +51,7 @@ export default function PublicNav({
   return (
     <header className="nav">
       <Link href="/" className="logo">
-        አutograph
+        Autograph
       </Link>
       <div className="nav-actions">
         {note && <span className={noteClassName}>{note}</span>}
