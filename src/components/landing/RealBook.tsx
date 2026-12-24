@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import type { BookLook } from "@/lib/bookLook";
+import { CoverArt } from "./CoverArt";
 
 // ─── small hand-drawn bits ───
 
@@ -99,9 +100,9 @@ export function Polaroid({
   );
 }
 
-// ─── a closed book in 3D, for picking a cover ───
+// ─── a closed hardcover, standing at a slight angle (cover picker) ───
 
-export function ClosedBook({ look, title, width = 140 }: { look: BookLook; title: string; width?: number }) {
+export function ClosedBook({ look, width = 172 }: { look: BookLook; title?: string; width?: number }) {
   return (
     <span className="c3-wrap" style={{ "--bw": `${width}px` } as CSSProperties} aria-hidden="true">
       <span className="c3-shadow" />
@@ -109,14 +110,13 @@ export function ClosedBook({ look, title, width = 140 }: { look: BookLook; title
         <span className="c3-back" style={{ background: look.cover }} />
         <span className="c3-spine" style={{ background: look.cover }} />
         <span className="c3-pages" />
-        <span className="c3-front" style={{ background: look.cover }}>
+        <span className="c3-front">
+          <svg className="c3-art" viewBox="0 0 100 136" preserveAspectRatio="none">
+            <CoverArt id={look.id} />
+          </svg>
           <span className="c3-grain" />
           <span className="c3-sheen" />
           <span className="c3-hinge" />
-          <span className="c3-title" style={{ color: look.foil }}>
-            {title}
-          </span>
-          <span className="c3-ribbon" style={{ background: look.ribbon }} />
         </span>
       </span>
     </span>

@@ -183,6 +183,7 @@ export default function DesignHome() {
       {/* ── covers ── */}
       <section className="lx-covers" id="covers">
         <div className="lx-head">
+          <div className="lx-eyebrow">{h("coversEyebrow")}</div>
           <h2>{h("coversHeading")}</h2>
           <p>{h("coversSub")}</p>
         </div>
@@ -196,22 +197,27 @@ export default function DesignHome() {
               className={`lx-cover${i === selected ? " is-on" : ""}`}
               onClick={() => saveCover(i)}
             >
-              <ClosedBook look={BOOK_LOOKS[i]} title={h("coverWord")} />
-              <span className="lx-cover-name">
-                {tn(th.id)}
-                {i === selected && <span className="lx-chosen"> · {h("chosen")}</span>}
-              </span>
+              {i === selected && (
+                <span className="lx-check" aria-hidden="true">✓</span>
+              )}
+              <ClosedBook look={BOOK_LOOKS[i]} />
+              <span className="lx-cover-name">{tn(th.id)}</span>
               <span className="lx-cover-desc">{td(th.id)}</span>
             </button>
           ))}
         </div>
         <div className="lx-start">
-          <Link href={{ pathname: "/login", query: { theme: themeId } }} className="btn-p">
-            {h("startWith", { name: tn(themeId) })}
-          </Link>
-          <Link href="/login" className="lx-link">
-            {h("later")}
-          </Link>
+          <span className="lx-start-note">
+            <i aria-hidden="true">i</i> {h("changeNote")}
+          </span>
+          <span className="lx-start-btns">
+            <Link href="/login" className="lx-link">
+              {h("later")}
+            </Link>
+            <Link href={{ pathname: "/login", query: { theme: themeId } }} className="btn-p">
+              {h("startWith", { name: tn(themeId) })} <span aria-hidden="true">→</span>
+            </Link>
+          </span>
         </div>
       </section>
 

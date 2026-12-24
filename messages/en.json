@@ -353,13 +353,15 @@
     "congrats": "Congrats, Maya!",
     "collageNote": "We'll miss you so much",
     "collageBy": "your class",
-    "coversHeading": "Choose a cover",
-    "coversSub": "A cover changes only your book. Pick one now; you can change it later.",
+    "coversHeading": "Choose the cover that feels like your story",
+    "coversSub": "A cover changes only your book, never your friends' pages.",
     "coverWord": "Autograph",
     "chosen": "chosen",
     "startWith": "Start my book with {name}",
     "later": "Decide later",
-    "howHeading": "How it works"
+    "howHeading": "How it works",
+    "coversEyebrow": "Make it yours",
+    "changeNote": "You can change it anytime"
   },
   "ThemeName": {
     "simple": "Simple & Elegant",

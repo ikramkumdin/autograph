@@ -353,13 +353,15 @@
     "congrats": "እንኳን ደስ አለሽ፣ ማያ!",
     "collageNote": "በጣም እንናፍቅሻለን",
     "collageBy": "የክፍል ጓደኞችሽ",
-    "coversHeading": "ሽፋን ይምረጡ",
-    "coversSub": "ሽፋኑ የሚቀይረው መጽሐፍዎን ብቻ ነው። አሁን ይምረጡ፤ በኋላም መቀየር ይችላሉ።",
+    "coversHeading": "ታሪክዎን የሚመስለውን ሽፋን ይምረጡ",
+    "coversSub": "ሽፋኑ የሚቀይረው መጽሐፍዎን ብቻ ነው፤ የጓደኞችዎን ገጾች አይነካም።",
     "coverWord": "Autograph",
     "chosen": "ተመርጧል",
     "startWith": "መጽሐፌን በ«{name}» ልጀምር",
     "later": "በኋላ እወስናለሁ",
-    "howHeading": "እንዴት ይሠራል"
+    "howHeading": "እንዴት ይሠራል",
+    "coversEyebrow": "የራስዎ ያድርጉት",
+    "changeNote": "በማንኛውም ጊዜ መቀየር ይችላሉ"
   },
   "ThemeName": {
     "simple": "ቀላልና ውብ",

@@ -17,7 +17,6 @@ export default function BookThemePicker({
   name?: string;
   defaultValue?: string;
 }) {
-  const h = useTranslations("Home");
   const tn = useTranslations("ThemeName");
   const td = useTranslations("ThemeDesc");
   const start = BOOK_THEMES.findIndex((t) => t.id === defaultValue);
@@ -41,11 +40,9 @@ export default function BookThemePicker({
               saveCover(i);
             }}
           >
-            <ClosedBook look={BOOK_LOOKS[i]} title={h("coverWord")} />
-            <span className="lx-cover-name">
-              {tn(th.id)}
-              {i === sel && <span className="lx-chosen"> · {h("chosen")}</span>}
-            </span>
+            {i === sel && <span className="lx-check" aria-hidden="true">✓</span>}
+            <ClosedBook look={BOOK_LOOKS[i]} />
+            <span className="lx-cover-name">{tn(th.id)}</span>
             <span className="lx-cover-desc">{td(th.id)}</span>
           </button>
         ))}
