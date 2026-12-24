@@ -76,6 +76,9 @@
 .note .by.big { padding-left: 4%; font-size: 1.15em; }
 .pol.hb-pol-a { position: absolute; left: 22%; bottom: 8%; width: 46%; }
 .pol.hb-pol-top { position: absolute; right: -7%; top: -20%; width: 25%; z-index: 3; }
+.hb-avatar { position: absolute; z-index: 4; width: 26%; aspect-ratio: 1; border-radius: 50%; object-fit: cover; border: 4px solid #fff; box-shadow: 0 10px 20px -8px rgba(40,20,70,.5); }
+.hb-avatar-sara { left: 68%; top: 42%; }
+.hb-avatar-ahmed { right: 5%; top: 33%; }
 .pen { position: absolute; width: 34px; height: auto; filter: drop-shadow(-6px 10px 8px rgba(40,20,70,.35)); z-index: 4; }
 
 /* polaroids */

@@ -92,6 +92,8 @@ export default function DesignHome() {
               <div className="hb-cover" />
               <div className="hb-pages">
                 <div className="hb-page hb-left">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img className="hb-avatar hb-avatar-sara" src="/photos/avatar-sara.jpg" alt="" />
                   <p className="note m-dancing" style={{ color: "#5b2f9e", left: "12%", top: "12%" }}>
                     {h("n1")} <Heart color="#7d4cc4" size={24} />
                     <span className="by">— {h("n1by")}</span>
@@ -99,6 +101,8 @@ export default function DesignHome() {
                   <Polaroid className="hb-pol-a" src={P("fields")} caption={h("ph3")} tilt={-7} tape="pink" />
                 </div>
                 <div className="hb-page hb-right">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img className="hb-avatar hb-avatar-ahmed" src="/photos/avatar-ahmed.jpg" alt="" />
                   <p className="note m-kalam" style={{ color: "#2a4fa0", left: "12%", top: "16%", maxWidth: "52%" }}>
                     {h("n2")}
                     <span className="by">— {h("n2by")}</span>
@@ -107,7 +111,7 @@ export default function DesignHome() {
                     {h("n3")}
                     <span className="by big">{h("n3by")}</span>
                   </p>
-                  <Heart color="#d9608a" size={28} style={{ position: "absolute", right: "12%", top: "40%" }} />
+                  <Heart color="#d9608a" size={28} style={{ position: "absolute", right: "14%", top: "62%" }} />
                 </div>
               </div>
               <Polaroid className="hb-pol-top" src={P("sunset")} caption={h("ph1")} tilt={5} tape="cream" />
